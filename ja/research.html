@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+  <title>研究 · Zhiyuan Jiang</title>
+  <meta name="description" content="Kean University コンピュータサイエンス学部生 Zhiyuan Jiang。視覚言語モデルの信頼性評価、量子化 LLM のジェイルブレイク防御（MOMAT）、デジタルヒューマンモデリングを研究。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-style='italic' text-anchor='middle' fill='%23F8FAFC'%3Ezj%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">ZJ</span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="./index.html">ホーム</a>
+        <a aria-current="page" href="./research.html">研究</a>
+        <a href="./experience.html">経歴</a>
+        <a href="./projects.html">プロジェクト</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="言語を切り替え（現在：日本語）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">日本語</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/research.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/research.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../research.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="ja" lang="ja" href="./research.html" aria-current="true">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/research.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/research.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/research.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/research.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="カラーテーマを切り替え" title="カラーテーマを切り替え">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="page-heading container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> <span>/</span> <span>研究</span></div>
+      <h1 id="research-title">研究</h1>
+      <p class="page-deck">視覚言語モデルの信頼性、量子化 LLM 防御、編集可能デジタルヒューマンに関する研究。</p>
+    </div>
+
+    <section class="section no-border container" aria-labelledby="research-title">
+      <!-- MetaHuman-Anything -->
+      <article class="spotlight reveal">
+        <div class="spotlight-main">
+          <div class="spotlight-meta">
+            <span class="mono-badge">ICLR 査読中</span>
+            <span class="mono-tag">デジタルヒューマン · Unreal Engine · VLM 閉ループ制御</span>
+          </div>
+          <h2>MetaHuman-Anything：<span>VLM 誘導によるデジタルヒューマン顔モデリング</span></h2>
+          <p>1 枚のポートレートから Unreal Engine 上で編集可能な MetaHuman キャラクターを構築します。VLM が現在の描画と目標画像を比較して顔パラメータの変化を予測し、再描画を戻して反復精密化します。2,000 名・15,000 組の状態-描画ペアを収録。</p>
+
+          <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything パイプライン段階">
+            <button type="button" class="loop-node is-selected" data-stage="0">
+              <span class="node-step">01</span>
+              <span class="node-name">入力</span>
+              <span class="node-sub">単一肖像</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="1">
+              <span class="node-step">02</span>
+              <span class="node-name">VLM 推論</span>
+              <span class="node-sub">差分分析</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="2">
+              <span class="node-step">03</span>
+              <span class="node-name">予測</span>
+              <span class="node-sub">状態条件付き</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="3">
+              <span class="node-step">04</span>
+              <span class="node-name">UE 描画</span>
+              <span class="node-sub">MetaHuman ↺</span>
+            </button>
+          </div>
+
+          <div class="stage-readout" style="margin-top: 0.9rem;" aria-live="polite">
+            <div class="readout-head">
+              <strong id="stage-title">01 · 単一ポートレート入力</strong>
+              <span class="mono-tag" id="stage-tag">外部統一条件テスト 102 枚</span>
+            </div>
+            <p id="stage-desc">多視点撮影を使わず単一のポートレートから顔構造の特徴を抽出し、エンジンネイティブの編集可能パラメータ空間へ写像します。</p>
+          </div>
+        </div>
+
+        <div class="spotlight-metrics">
+          <div class="metric-row">
+            <strong class="metric-num" data-count="118.2" data-decimals="1" data-prefix="+" data-suffix="%">+118.2%</strong>
+            <span>最終 UE 描画における最強のベースライン比 ArcFace ID 類似度の相対改善率</span>
+          </div>
+          <div class="metric-row">
+            <strong class="metric-num" data-count="15000" data-sep>15,000</strong>
+            <span>状態・描画ペア数</span>
+          </div>
+          <div class="metric-row">
+            <strong class="metric-num" data-count="2000" data-sep>2,000</strong>
+            <span>アイデンティティ数</span>
+          </div>
+          <div class="metric-row">
+            <strong class="metric-num" data-count="102">102</strong>
+            <span>外部統一条件テスト用ポートレート枚数</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Publications -->
+      <div id="papers">
+        <h2 class="subsection-heading reveal">論文一覧</h2>
+        <ol class="pub-list">
+          <li class="pub-item reveal">
+            <div class="pub-aside">
+              <span class="pub-year">2026</span>
+              <span class="pub-role">同等貢献著者*</span>
+            </div>
+            <div class="pub-content">
+              <h4 id="momat">
+                <a href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">
+                  MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs
+                </a>
+              </h4>
+              <p class="pub-authors">
+                Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin
+              </p>
+              <p class="pub-venue">arXiv:2610.01058 · Elsevier 投稿中</p>
+              <p class="pub-abstract">エッジ向け量子化 LLM（qLLMs）を対象としたハードウェア協調ジェイルブレイク防御 MOMAT を提案。ドメイン局所マルチアトラス RAG、軽量 MoE 検出器、インメモリ計算（CiM）高速化を組み合わせ、223.2k サンプルのデータセットを構築。</p>
+              <div class="pub-figures">
+                <figure class="pub-figure">
+                  <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · オフライン・マルチアトラス構築とオンライン CiM 加速 MoE 検出パイプライン。">
+                    <img src="../assets/fig-momat-overview.webp" loading="lazy" alt="Fig. 1 · オフライン・マルチアトラス構築とオンライン CiM 加速 MoE 検出パイプライン。">
+                  </button>
+                  <figcaption>Fig. 1 · オフライン・マルチアトラス構築とオンライン CiM 加速 MoE 検出パイプライン。</figcaption>
+                </figure>
+                <figure class="pub-figure">
+                  <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 量子化 Llama2-7B (W4A8) における防御手法別攻撃成功率（ASR）ヒートマップ。">
+                    <img src="../assets/fig-momat-heatmap.webp" loading="lazy" alt="Fig. 2 · 量子化 Llama2-7B (W4A8) における防御手法別攻撃成功率（ASR）ヒートマップ。">
+                  </button>
+                  <figcaption>Fig. 2 · 量子化 Llama2-7B (W4A8) における防御手法別攻撃成功率（ASR）ヒートマップ。</figcaption>
+                </figure>
+              </div>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">論文</a>
+                <a class="action-chip" href="https://arxiv.org/pdf/2610.01058" target="_blank" rel="noopener noreferrer">PDF</a>
+                <button type="button" class="action-chip bibtex-toggle" data-citation="momat" aria-expanded="false" aria-controls="bib-momat">BibTeX</button>
+              </div>
+              <p class="pub-note">* 同等貢献</p>
+              <div class="bibtex-drawer" id="bib-momat" hidden>
+                <div class="drawer-bar">
+                  <span>BibTeX</span>
+                  <button type="button" class="copy-bib">BibTeX をコピー</button>
+                </div>
+                <pre><code>@misc{li2026momatmixturemultipleatlases,
+  title = {MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs},
+  author = {Boyang Li and Bingyu Shen and Weihao Hong and Zhiyuan Jiang and Xinlei Guan and Yan Ma and Miles Q. Li and Yi Sheng and Ruiyang Qin},
+  year = {2026},
+  eprint = {2610.01058},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url = {https://arxiv.org/abs/2610.01058}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item reveal">
+            <div class="pub-aside">
+              <span class="pub-year">2026</span>
+              <span class="pub-role">共同筆頭著者*</span>
+            </div>
+            <div class="pub-content">
+              <h4 id="llm-judge">
+                <a href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">
+                  LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models
+                </a>
+              </h4>
+              <p class="pub-authors">
+                <strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li
+              </p>
+              <p class="pub-venue">arXiv:2604.18803 · ACM 投稿中</p>
+              <p class="pub-abstract">Ghost-100 を 800 画像・8 タスクに拡張し、9 つのオープン重みモデルで発生頻度 H-Rate と深刻度 H-Score を評価。</p>
+              <div class="pub-figures">
+                <figure class="pub-figure">
+                  <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 800 画像 Ghost-100 三段階検証フローと 5 段階語気圧力評価パイプライン。">
+                    <img src="../assets/fig-judge-overview.webp" loading="lazy" alt="Fig. 1 · 800 画像 Ghost-100 三段階検証フローと 5 段階語気圧力評価パイプライン。">
+                  </button>
+                  <figcaption>Fig. 1 · 800 画像 Ghost-100 三段階検証フローと 5 段階語気圧力評価パイプライン。</figcaption>
+                </figure>
+                <figure class="pub-figure">
+                  <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · 9 オープン重み VLM における語気レベル別ハルシネーション率（H-Rate）曲線。">
+                    <img src="../assets/fig-judge-hrate.webp" loading="lazy" alt="Fig. 4 · 9 オープン重み VLM における語気レベル別ハルシネーション率（H-Rate）曲線。">
+                  </button>
+                  <figcaption>Fig. 4 · 9 オープン重み VLM における語気レベル別ハルシネーション率（H-Rate）曲線。</figcaption>
+                </figure>
+              </div>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">論文</a>
+                <a class="action-chip" href="https://arxiv.org/pdf/2604.18803" target="_blank" rel="noopener noreferrer">PDF</a>
+                <button type="button" class="action-chip bibtex-toggle" data-citation="judge" aria-expanded="false" aria-controls="bib-judge">BibTeX</button>
+              </div>
+              <p class="pub-note">* 同等貢献</p>
+              <div class="bibtex-drawer" id="bib-judge" hidden>
+                <div class="drawer-bar">
+                  <span>BibTeX</span>
+                  <button type="button" class="copy-bib">BibTeX をコピー</button>
+                </div>
+                <pre><code>@misc{jiang2026llmasjudge,
+  title = {LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models},
+  author = {Zhiyuan Jiang and Weihao Hong and Xinlei Guan and Tejaswi Dhandu and Miles Q. Li and Meng Xu and Kuan Huang and Umamaheswara Rao Tida and Bingyu Shen and Daehan Kwak and Boyang Li},
+  year = {2026},
+  eprint = {2604.18803},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2604.18803}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li class="pub-item reveal">
+            <div class="pub-aside">
+              <span class="pub-year">2026</span>
+              <span class="pub-role">共同筆頭著者*</span>
+            </div>
+            <div class="pub-content">
+              <h4 id="tone-matters">
+                <a href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">
+                  Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs
+                </a>
+              </h4>
+              <p class="pub-authors">
+                Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li
+              </p>
+              <p class="pub-venue">WACV Workshops · VALED 2026（pp. 1353–1362）</p>
+              <p class="pub-abstract">視覚的根拠を欠く画像から Ghost-100 を構築し、5 段階の圧力プロンプトで評価。強い圧力ほど幻覚が増えるとは限らない非単調性を実証。</p>
+              <div class="pub-figures is-even">
+                <figure class="pub-figure">
+                  <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 入館証例：5 段階の語気圧力に対する非単調なモデル応答変化。">
+                    <img src="../assets/fig-tone-teaser.webp" loading="lazy" alt="Fig. 1 · 入館証例：5 段階の語気圧力に対する非単調なモデル応答変化。">
+                  </button>
+                  <figcaption>Fig. 1 · 入館証例：5 段階の語気圧力に対する非単調なモデル応答変化。</figcaption>
+                </figure>
+                <figure class="pub-figure">
+                  <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 3,000 画像・語気サンプルにおけるプロンプト強度別ハルシネーション率。">
+                    <img src="../assets/fig-tone-rates.webp" loading="lazy" alt="Fig. 2 · 3,000 画像・語気サンプルにおけるプロンプト強度別ハルシネーション率。">
+                  </button>
+                  <figcaption>Fig. 2 · 3,000 画像・語気サンプルにおけるプロンプト強度別ハルシネーション率。</figcaption>
+                </figure>
+              </div>
+              <div class="pub-actions">
+                <a class="action-chip" href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">論文</a>
+                <a class="action-chip" href="https://openaccess.thecvf.com/content/WACV2026W/VALED/papers/Hong_Tone_Matters_The_Impact_of_Linguistic_Tone_on_Hallucination_in_WACVW_2026_paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+                <a class="action-chip" href="https://github.com/bli1/tone-matters" target="_blank" rel="noopener noreferrer">データセット</a>
+                <button type="button" class="action-chip bibtex-toggle" data-citation="tone" aria-expanded="false" aria-controls="bib-tone">BibTeX</button>
+              </div>
+              <p class="pub-note">* 同等貢献</p>
+              <div class="bibtex-drawer" id="bib-tone" hidden>
+                <div class="drawer-bar">
+                  <span>BibTeX</span>
+                  <button type="button" class="copy-bib">BibTeX をコピー</button>
+                </div>
+                <pre><code>@InProceedings{Hong_2026_WACV,
+  author = {Hong, Weihao and Jiang, Zhiyuan and Shen, Bingyu and Guan, Xinlei and Feng, Yangyi and Xu, Meng and Li, Boyang},
+  title = {Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops},
+  month = {March},
+  year = {2026},
+  pages = {1353--1362}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    <a href="#page-top">トップへ戻る ↑</a>
+  </footer>
+</body>
+</html>

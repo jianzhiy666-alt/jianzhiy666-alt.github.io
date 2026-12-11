@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+  <title>Zhiyuan Jiang · 학술 홈페이지</title>
+  <meta name="description" content="Kean University 컴퓨터과학과 학부생 Zhiyuan Jiang. 비전-언어 모델 환각 평가, 양자화 LLM 탈옥 방어(MOMAT), 디지털 휴먼 모델링을 연구합니다.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-style='italic' text-anchor='middle' fill='%23F8FAFC'%3Ezj%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">ZJ</span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="주 내비게이션">
+        <a aria-current="page" href="./index.html">홈</a>
+        <a href="./research.html">연구</a>
+        <a href="./experience.html">경력</a>
+        <a href="./projects.html">프로젝트</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="언어 전환 (현재: 한국어)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">한국어</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/index.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/index.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../index.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/index.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="ko" lang="ko" href="./index.html" aria-current="true">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/index.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/index.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/index.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="색상 테마 전환" title="색상 테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <!-- ============ Hero ============ -->
+    <section id="top" class="hero container" aria-labelledby="name">
+      <div class="hero-copy">
+        <div class="status-pill reveal-hero" style="--delay: 40ms">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>중국과학원 자동화연구소 연구 인턴 · 2026.06 — 2026.09</span>
+        </div>
+
+        <h1 id="name" class="hero-title reveal-hero" style="--delay: 100ms">
+          Zhiyuan <span class="italic-surname">Jiang.</span>
+        </h1>
+
+        <p class="hero-subtitle reveal-hero" style="--delay: 160ms">
+          컴퓨터과학 학부생 · 원저우 킨 대학교 (2025 미국 킨 대학교 교환학생)
+        </p>
+
+        <p class="hero-lead reveal-hero" style="--delay: 220ms">
+          Boyang Li 교수 연구실의 학부 연구조교로서 비전-언어 모델이 무엇을 보고 무엇을 지어내는지, 엣지 양자화 LLM을 공격으로부터 어떻게 지키는지, 단 한 장의 초상화로 편집 가능한 디지털 휴먼을 어떻게 만드는지 연구합니다.
+        </p>
+
+        <div class="hero-actions reveal-hero" style="--delay: 280ms">
+          <a class="btn btn-primary" href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ" target="_blank" rel="noopener noreferrer">
+            <span>Google Scholar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"></path>
+            </svg>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/jianzhiy666-alt" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"></path>
+            </svg>
+          </a>
+          <button type="button" class="btn btn-ghost" id="copy-email-btn" data-email="jianzhiy@kean.edu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-email-label">jianzhiy@kean.edu</span>
+          </button>
+        </div>
+      </div>
+
+      <figure class="portrait-card reveal-hero" style="--delay: 160ms">
+        <div class="portrait-media">
+          <img
+            src="../assets/zhiyuan-900.webp"
+            srcset="../assets/zhiyuan-384.webp 384w, ../assets/zhiyuan-900.webp 900w"
+            sizes="(max-width: 720px) 92vw, 380px"
+            width="900"
+            height="900"
+            fetchpriority="high"
+            alt="Zhiyuan Jiang 프로필 사진">
+        </div>
+        <figcaption class="portrait-caption">
+          <strong>Zhiyuan Jiang</strong>
+          <span>학부 연구조교 · Boyang Li 교수</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ Interactive Selected Work (2x2 Grid) ============ -->
+    <section class="section container" aria-labelledby="selected-work">
+      <div class="section-header reveal">
+        <h2 id="selected-work">대표 연구</h2>
+        <a class="section-link" href="./research.html">모든 연구 →</a>
+      </div>
+
+      <div class="work-split">
+        <!-- Card 1 (Top-Left): Tone Matters -->
+        <article class="work-panel reveal">
+          <div>
+            <div class="work-panel-head">
+              <span class="mono-badge">WACV Workshops · VALED 2026</span>
+              <span class="mono-tag">arXiv:2601.06460</span>
+            </div>
+            <h3 style="margin-top: 0.75rem;">Tone Matters</h3>
+            <p class="work-panel-desc" style="margin-top: 0.45rem;">
+              질문 어조가 모델의 주장 내용을 어떻게 바꿀까요? 5단계 압력 수준을 눌러 Ghost-100 실험 결과를 확인하세요.
+            </p>
+          </div>
+
+          <div class="pressure-controls" role="group" aria-label="프롬프트 어조 압력 단계 선택">
+            <button type="button" class="pressure-btn" data-level="1">L1 중립</button>
+            <button type="button" class="pressure-btn" data-level="2">L2 공손</button>
+            <button type="button" class="pressure-btn is-selected" data-level="3">L3 단정</button>
+            <button type="button" class="pressure-btn" data-level="4">L4 권위</button>
+            <button type="button" class="pressure-btn" data-level="5">L5 강제</button>
+          </div>
+
+          <div class="curve-box" aria-hidden="true">
+            <svg viewBox="0 0 360 100" class="pressure-svg">
+              <line x1="22" y1="82" x2="338" y2="82" class="axis-line"></line>
+              <line x1="22" y1="14" x2="22" y2="82" class="axis-line"></line>
+              <path d="M 38 70 C 86 65, 114 44, 178 36 C 232 29, 256 50, 294 34 C 314 25, 326 20, 332 18" class="curve-path"></path>
+              <circle cx="38" cy="70" r="4" class="curve-dot" data-dot="1"></circle>
+              <circle cx="110" cy="52" r="4" class="curve-dot" data-dot="2"></circle>
+              <circle cx="180" cy="36" r="5.5" class="curve-dot is-active" data-dot="3"></circle>
+              <circle cx="256" cy="43" r="4" class="curve-dot" data-dot="4"></circle>
+              <circle cx="330" cy="19" r="4" class="curve-dot" data-dot="5"></circle>
+            </svg>
+          </div>
+
+          <div class="stage-readout" aria-live="polite">
+            <div class="readout-head">
+              <strong id="tone-title">L3 · 단정적 전제(비단조 전환)</strong>
+              <span class="mono-tag" id="tone-tag">Ghost-100 벤치마크 발견</span>
+            </div>
+            <p id="tone-desc">프롬프트 압력이 강해져도 환각이 항상 단조 증가하지 않으며, 중간 어조 단계에서 비선형 정점이 나타납니다.</p>
+          </div>
+
+          <div class="work-panel-foot">
+            <span class="mono-tag">공동 제1저자* · 발표 완료</span>
+            <a class="section-link" href="./research.html#tone-matters">논문 보기 →</a>
+          </div>
+        </article>
+
+        <!-- Card 2 (Top-Right): LLM-as-Judge Framework -->
+        <article class="work-panel reveal">
+          <div>
+            <div class="work-panel-head">
+              <span class="mono-badge">ACM 심사 중</span>
+              <span class="mono-tag">arXiv:2604.18803</span>
+            </div>
+            <h3 style="margin-top: 0.75rem;">LLM-as-Judge Framework</h3>
+            <p class="work-panel-desc" style="margin-top: 0.45rem;">
+              800개 이미지로 확장한 이중 평가 프레임워크: 발생 빈도(H-Rate)와 심각도(H-Score)를 분리 측정합니다.
+            </p>
+          </div>
+
+          <div class="judge-tabs" role="group" aria-label="LLM-as-Judge 평가 축">
+            <button type="button" class="judge-tab is-selected" data-judge="0"><span class="tab-kicker">01 지표</span><span class="tab-val">H-Rate 빈도</span></button>
+            <button type="button" class="judge-tab" data-judge="1"><span class="tab-kicker">02 판정</span><span class="tab-val">H-Score 심각도</span></button>
+            <button type="button" class="judge-tab" data-judge="2"><span class="tab-kicker">03 검증</span><span class="tab-val">717 / 800 통과</span></button>
+          </div>
+
+          <div class="mini-stats-row">
+            <div class="mini-stat"><strong>800</strong><span>이미지 · 8개 과제</span></div>
+            <div class="mini-stat"><strong>9</strong><span>오픈 웨이트 VLM</span></div>
+            <div class="mini-stat"><strong>5</strong><span>단계 어조 강도</span></div>
+          </div>
+
+          <div class="stage-readout" aria-live="polite">
+            <div class="readout-head">
+              <strong id="judge-title">규칙 기반 H-Rate(발생 빈도)</strong>
+              <span class="mono-tag" id="judge-tag">근거 있는 거부 → 무근거 단정</span>
+            </div>
+            <p id="judge-desc">800장의 부정 정답 이미지에서 모델이 정당한 유보 대신 근거 없는 긍정 주장을 내놓는 비율을 측정합니다.</p>
+          </div>
+
+          <div class="work-panel-foot">
+            <span class="mono-tag">공동 제1저자* · arXiv:2604.18803</span>
+            <a class="section-link" href="./research.html#llm-judge">논문 보기 →</a>
+          </div>
+        </article>
+
+        <!-- Card 3 (Bottom-Left): MetaHuman-Anything -->
+        <article class="work-panel reveal">
+          <div>
+            <div class="work-panel-head">
+              <span class="mono-badge">ICLR 심사 중</span>
+              <span class="mono-tag">Unreal Engine · VLM 루프</span>
+            </div>
+            <h3 style="margin-top: 0.75rem;">MetaHuman-Anything</h3>
+            <p class="work-panel-desc" style="margin-top: 0.45rem;">
+              단일 인물 사진에서 Unreal Engine 내 편집 가능한 얼굴 모델을 생성합니다. 각 단계를 클릭해 폐루프 보정 구조를 확인하세요.
+            </p>
+          </div>
+
+          <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything 폐루프 파이프라인">
+            <button type="button" class="loop-node is-selected" data-stage="0">
+              <span class="node-step">01</span>
+              <span class="node-name">인물 사진</span>
+              <span class="node-sub">단일 입력</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="1">
+              <span class="node-step">02</span>
+              <span class="node-name">VLM 추론</span>
+              <span class="node-sub">Reasoning</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="2">
+              <span class="node-step">03</span>
+              <span class="node-name">파라미터 예측</span>
+              <span class="node-sub">상태 조건부</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="3">
+              <span class="node-step">04</span>
+              <span class="node-name">UE 렌더링</span>
+              <span class="node-sub">피드백 ↺</span>
+            </button>
+          </div>
+
+          <div class="stage-readout" aria-live="polite">
+            <div class="readout-head">
+              <strong id="stage-title">01 · 단일 인물 사진 입력</strong>
+              <span class="mono-tag" id="stage-tag">외부 통제 테스트 포트레이트 102장</span>
+            </div>
+            <p id="stage-desc">다중 시점 촬영 없이 단일 인물 사진에서 얼굴 구조 사전 정보를 추출해 편집 가능한 엔진 네이티브 파라미터 공간으로 매핑합니다.</p>
+          </div>
+
+          <div class="work-panel-foot">
+            <span class="mono-tag">+118.2% ArcFace · 15,000 쌍</span>
+            <a class="section-link" href="./research.html">아키텍처 보기 →</a>
+          </div>
+        </article>
+
+        <!-- Card 4 (Bottom-Right): MOMAT -->
+        <article class="work-panel reveal">
+          <div>
+            <div class="work-panel-head">
+              <span class="mono-badge">Elsevier 심사 중</span>
+              <span class="mono-tag">arXiv:2610.01058 · cs.CR</span>
+            </div>
+            <h3 style="margin-top: 0.75rem;">MOMAT</h3>
+            <p class="work-panel-desc" style="margin-top: 0.45rem;">
+              엣지 양자화 LLM을 위한 하드웨어 가속 탈옥 방어 프레임워크. 다중 아틀라스 RAG, 경량 MoE 탐지기 및 CiM 가속을 결합했습니다.
+            </p>
+          </div>
+
+          <div class="momat-tabs" role="group" aria-label="MOMAT 아키텍처 구성">
+            <button type="button" class="momat-tab is-selected" data-momat="0"><span class="tab-kicker">01 검색</span><span class="tab-val">다중 아틀라스 RAG</span></button>
+            <button type="button" class="momat-tab" data-momat="1"><span class="tab-kicker">02 방어</span><span class="tab-val">MoE 탐지기</span></button>
+            <button type="button" class="momat-tab" data-momat="2"><span class="tab-kicker">03 하드웨어</span><span class="tab-val">CiM 연산 엔진</span></button>
+          </div>
+
+          <div class="mini-stats-row">
+            <div class="mini-stat"><strong>4.69×10⁶×</strong><span>검색 속도 향상</span></div>
+            <div class="mini-stat"><strong>3.32 μJ</strong><span>100쿼리 에너지</span></div>
+            <div class="mini-stat"><strong>223.2k</strong><span>안전 샘플 데이터</span></div>
+          </div>
+
+          <div class="stage-readout" aria-live="polite">
+            <div class="readout-head">
+              <strong id="momat-title">01 · 도메인 국소 다중 아틀라스 RAG</strong>
+              <span class="mono-tag" id="momat-tag">223.2k 샘플 안전 코퍼스</span>
+            </div>
+            <p id="momat-desc">유해/정상 프롬프트와 정책 템플릿을 의미 클러스터별 아틀라스로 구성해 대규모 안전 DB의 차원의 저주를 완화합니다.</p>
+          </div>
+
+          <div class="work-panel-foot">
+            <span class="mono-tag">공동 기여 저자* · cs.CR</span>
+            <a class="section-link" href="./research.html#momat">논문 보기 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Research Interests ============ -->
+    <section id="about" class="section container" aria-labelledby="about-title">
+      <div class="section-header reveal">
+        <h2 id="about-title">연구 관심 분야</h2>
+      </div>
+
+      <p class="statement-lead reveal">
+        모델의 작동 원리를 밝히고 실제로 쓰이는 도구까지 구현하는 연구를 지향합니다.
+      </p>
+
+      <div class="interests-grid">
+        <article class="interest-block reveal">
+          <span class="interest-tag">축 A · 평가 및 안전성</span>
+          <h3>신뢰할 수 있는 멀티모달 · 양자화 AI</h3>
+          <p>시각 근거가 부족하거나 양자화 모델이 탈옥 공격을 받을 때 모델은 어떻게 반응할까요? 환각의 <em>빈도</em>와 <em>심각도</em>를 분리하는 통제 벤치마크와 저전력 방어 아키텍처를 결합합니다.</p>
+        </article>
+        <article class="interest-block reveal">
+          <span class="interest-tag">축 B · 디지털 휴먼</span>
+          <h3>디지털 휴먼 모델링</h3>
+          <p>단일 인물 사진에서 시작해 시각-언어 추론, 파라미터 예측, 렌더링 피드백을 결합하여 언리얼 엔진에서 편집 가능한 MetaHuman을 반복 생성합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ News ============ -->
+    <section class="section container" aria-labelledby="news-title">
+      <div class="section-header reveal">
+        <h2 id="news-title">소식</h2>
+        <a class="section-link" href="./experience.html">전체 경력 →</a>
+      </div>
+
+      <ol class="news-list reveal">
+        <li>
+          <time>2026.10</time>
+          <p>공동 기여 논문 <a href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</a>가 arXiv에 공개(Elsevier 투고 중).</p>
+        </li>
+        <li>
+          <time>2026.06</time>
+          <p><strong>중국과학원 자동화연구소(CASIA)</strong> 연구 인턴 시작 (2026년 9월까지).</p>
+        </li>
+        <li>
+          <time>2026.04</time>
+          <p>공동 제1저자 논문 <a href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">LLM-as-Judge Framework for Tone-Induced Hallucination</a>이 arXiv에 공개(ACM 투고 중).</p>
+        </li>
+        <li>
+          <time>2026.03</time>
+          <p><a href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">Tone Matters</a>가 WACV 2026 Workshops(VALED)에 게재되었습니다.</p>
+        </li>
+        <li>
+          <time>2025</time>
+          <p>미국 <strong>Kean University</strong> 교환학생 파견 및 여름 <strong>BJCA</strong> 백엔드 디버깅 인턴 근무.</p>
+        </li>
+        <li>
+          <time>2023 — 2024</time>
+          <p>2023년 <strong>원저우 킨 대학교</strong> 컴퓨터과학과 입학 및 2023–2024년 <strong>Ningbo Jiayin Technology</strong> 인턴 근무.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section id="contact" class="contact-section container" aria-labelledby="contact-title">
+      <div class="contact-card reveal">
+        <div class="contact-copy">
+          <h2 id="contact-title">연구와 협업 문의를 환영합니다.</h2>
+          <p>비전-언어 환각 평가, LLM 안전성, 디지털 휴먼 모델링에 관심이 있다면 언제든 이메일로 연락 주세요.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:jianzhiy@kean.edu">
+            <span>jianzhiy@kean.edu</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    <a href="#page-top">맨 위로 ↑</a>
+  </footer>
+</body>
+</html>

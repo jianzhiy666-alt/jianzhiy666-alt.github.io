@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+  <title>專案 · Zhiyuan Jiang</title>
+  <meta name="description" content="Zhiyuan Jiang，Kean University 電腦科學大學部學生，研究方向為可信多模態模型、量化大型語言模型安全與數位人建模。代表工作包含 Tone Matters、LLM-as-Judge、MetaHuman-Anything 與 MOMAT。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-style='italic' text-anchor='middle' fill='%23F8FAFC'%3Ezj%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">ZJ</span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./research.html">研究</a>
+        <a href="./experience.html">經歷</a>
+        <a aria-current="page" href="./projects.html">專案</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="切換語言（目前：繁體中文）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">繁體中文</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/projects.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="./projects.html" aria-current="true">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../projects.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/projects.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/projects.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/projects.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/projects.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/projects.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切換深淺色主題" title="切換深淺色主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="page-heading container">
+      <div class="breadcrumb"><a href="./index.html">首頁</a> <span>/</span> <span>專案</span></div>
+      <h1 id="proj-title">專案</h1>
+      <p class="page-deck">圍繞智慧體、安全與軟體開發的實踐。</p>
+    </div>
+
+    <section class="section no-border container" aria-labelledby="proj-title">
+      <div class="project-matrix">
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">AI 智慧體 · TypeScript</span>
+              <a class="project-repo-link" href="https://github.com/jianzhiy666-alt/ai-pocker" target="_blank" rel="noopener noreferrer"><span>GitHub 倉庫</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+            </div>
+            <h3>AI Poker Arena</h3>
+            <p>多個大型語言模型智慧體在德州撲克淘汰賽中對戰，亦支援真人加入，即時展示讀牌、決策與比賽過程。</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="poker">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-pot="底池 420 BB · 轉牌" data-read="AI 推理：對手前位 3-bet 後持續下注，範圍收斂至 AA / KK / AK，先過牌觀察或輕量跟注。">Seat 1 · AI 讀牌</button>
+              <button type="button" class="proj-tab" data-pot="底池 420 BB · 輪到你" data-read="底牌採伺服器隔離保密。可選擇 棄牌 / 過牌 / 跟注 / 加注 / 全下，含 90 秒超時保護。">Seat 3 · 真人座位</button>
+              <button type="button" class="proj-tab" data-pot="第 18 手 · 2 人出局" data-read="AggroBot：「這手牌面我佔盡優勢，別想用小對子偷雞。」（全員思考鏈同步直播）">戰況 · 嘴砲直播</button>
+            </div>
+            <div class="poker-table">
+              <div class="poker-felt-top">
+                <span>6 人淘汰賽 · 即時讀牌</span>
+                <span class="poker-pot">底池 420 BB · 轉牌</span>
+              </div>
+              <div class="poker-cards" aria-hidden="true">
+                <span class="poker-card">A♠</span>
+                <span class="poker-card is-red">K♦</span>
+                <span class="poker-card">J♣</span>
+                <span class="poker-card">7♠</span>
+              </div>
+              <div class="poker-read">AI 推理：對手前位 3-bet 後持續下注，範圍收斂至 AA / KK / AK，先過牌觀察或輕量跟注。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">安全 · Python / Flask</span>
+              <a class="project-repo-link" href="https://github.com/jianzhiy666-alt/totp-mfa-flask" target="_blank" rel="noopener noreferrer"><span>GitHub 倉庫</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+            </div>
+            <h3>TOTP 多因素認證系統</h3>
+            <p>從零實作基於時間的一次性密碼認證，提供 QR Code 註冊、恢復碼、臨時登入鎖定與安全稽核日誌。</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="totp">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-img="../assets/proj-totp-qr.webp" data-caption="TOTP MFA · Google Authenticator 二維碼註冊介面">QR Code 綁定</button>
+              <button type="button" class="proj-tab" data-img="../assets/proj-totp-dash.webp" data-caption="TOTP MFA · 認證狀態與安全稽核日誌總覽">安全稽核總覽</button>
+            </div>
+            <button type="button" class="proj-shot-btn" data-caption="TOTP MFA · Google Authenticator 二維碼註冊介面">
+              <img src="../assets/proj-totp-qr.webp" loading="lazy" alt="TOTP MFA · Google Authenticator 二維碼註冊介面">
+            </button>
+          </div>
+        </article>
+
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">AI 應用</span>
+              <span class="mono-tag">課程 / 原型專案</span>
+            </div>
+            <h3>WeChatBot Assistant</h3>
+            <p>微信場景下的對話助手原型，以聊天為入口，將使用者訊息與 AI 回覆串聯起來，用於常見問答與任務輔助。</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="chat">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-user="把今天 arXiv 這篇摘要整理成 3 點重點" data-bot="已彙整核心方法、資料集規模與關鍵指標對比，需要匯出引用嗎？" data-route="WeChat Webhook → 上下文解析 → LLM 回覆">文獻摘要</button>
+              <button type="button" class="proj-tab" data-user="提醒我今晚九點繳交實驗報告" data-bot="已設定 21:00 微信訊息提醒，屆時會發送檢查清單。" data-route="WeChat 訊息 → 意圖辨識 → 排程佇列">任務提醒</button>
+            </div>
+            <div class="chat-window">
+              <div class="chat-bubble is-user">把今天 arXiv 這篇摘要整理成 3 點重點</div>
+              <div class="chat-bubble is-bot">已彙整核心方法、資料集規模與關鍵指標對比，需要匯出引用嗎？</div>
+              <div class="chat-route">WeChat Webhook → 上下文解析 → LLM 回覆</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">全端</span>
+              <span class="mono-tag">課程 / 原型專案</span>
+            </div>
+            <h3>健身房雙端管理系統</h3>
+            <p>為管理員與會員兩類角色分別設計操作介面，讓兩類使用者各自完成對應功能。</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="gym">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-title="會員端 · Member Portal" data-badge="已登入" data-k1="啟用中" data-v1="有效會籍卡" data-k2="19:00 課程" data-v2="已預約飛輪課" data-k3="第 24 次" data-v3="本月簽到紀錄">會員端視角</button>
+              <button type="button" class="proj-tab" data-title="管理端 · Admin Portal" data-badge="權限隔離" data-k1="148 人次" data-v1="今日入場核銷" data-k2="12 堂排課" data-v2="教練與場地調度" data-k3="4 項提醒" data-v3="續約與操作日誌">管理端視角</button>
+            </div>
+            <div class="portal-box">
+              <div class="portal-head">
+                <span>會員端 · Member Portal</span>
+                <span class="portal-badge">已登入</span>
+              </div>
+              <div class="portal-grid">
+                <div class="portal-tile"><strong>啟用中</strong><span>有效會籍卡</span></div>
+                <div class="portal-tile"><strong>19:00 課程</strong><span>已預約飛輪課</span></div>
+                <div class="portal-tile"><strong>第 24 次</strong><span>本月簽到紀錄</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="projects-footer reveal">
+        <a class="section-link" href="https://github.com/jianzhiy666-alt?tab=repositories" target="_blank" rel="noopener noreferrer">
+          在 GitHub 查看全部專案 →
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    <a href="#page-top">回到頂部 ↑</a>
+  </footer>
+</body>
+</html>
