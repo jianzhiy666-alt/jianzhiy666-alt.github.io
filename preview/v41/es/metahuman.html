@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>MetaHuman-Anything · Zhiyuan Jiang</title>
+  <meta name="description" content="¿Se puede crear una cara editable con un solo retrato? MetaHuman-Anything: Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./index.html">Inicio</a>
+        <a aria-current="page" href="./research.html">Investigación</a>
+        <a href="./experience.html">Trayectoria</a>
+        <a href="./projects.html">Proyectos</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Cambiar idioma (actual: Español)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">ES</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/metahuman.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/metahuman.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../metahuman.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/metahuman.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/metahuman.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/metahuman.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/metahuman.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="es" lang="es" href="./metahuman.html" aria-current="true">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema de color" title="Cambiar tema de color">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main" tabindex="-1" data-paper="mh" class="study mh">
+      <div class="study-banner"><div class="container">
+        <span class="study-art" aria-hidden="true"></span>
+        <div class="study-venue"><a href="./research.html#metahuman">← Investigación</a><span>ICLR · En revisión</span></div>
+        <h1 lang="en">MetaHuman-Anything<span>Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting</span></h1>
+        
+        <nav class="study-actions" aria-label="MetaHuman-Anything">
+          <a href="#experiment">Demo interactiva ↓</a><a href="#figures">Figuras</a>
+        </nav>
+      </div></div>
+      <div class="container">
+        <section class="study-summary">
+          <h2>¿Se puede crear una cara editable con un solo retrato?</h2><p>Convertimos retratos en personajes MetaHuman editables. Un VLM analiza el render actual, predice ajustes de parámetros y refina el rostro iterativamente con un corpus de 15 000 pares en 2 000 identidades.</p>
+        </section>
+        <section id="experiment" aria-label="Demo interactiva">
+          <div class="experiment embedded" id="demo-mh">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-mh-3.webp" alt="Cuatro retratos de Londres. La piel y el pelo son ilustrativos. Todas las mediciones usan la misma apariencia fija." loading="lazy"><img src="../assets/fig-mh-2.webp" alt="Comparación facial, ajuste de parámetros y vista previa mediante un renderizador aprendido." loading="lazy" hidden><img src="../assets/fig-mh-1.webp" alt="Conversión de mallas y edición directa de parámetros de MetaHuman." loading="lazy" hidden><img src="../assets/fig-mh-4.webp" alt="El modelo supera a MICA en 91 de 102 retratos. La media de UE ID-Sim pasa de 0,0747 a 0,1631." loading="lazy" hidden></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">De un único retrato a un rostro editable en Unreal Engine. Haz clic en cada etapa para inspeccionar el bucle cerrado.</p>
+                
+              <div class="loop-diagram" role="group" aria-label="Etapas del pipeline MetaHuman-Anything">
+                <button type="button" class="loop-node is-selected" data-stage="0">
+              <span class="node-step">01</span>
+              <span class="node-name">Retrato</span>
+              <span class="node-sub">Entrada única</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="1">
+              <span class="node-step">02</span>
+              <span class="node-name">VLM</span>
+              <span class="node-sub">Razonamiento</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="2">
+              <span class="node-step">03</span>
+              <span class="node-name">Predicción</span>
+              <span class="node-sub">Parámetros</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="3">
+              <span class="node-step">04</span>
+              <span class="node-name">Vista previa</span>
+              <span class="node-sub">↺</span>
+            </button>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="stage-title">01 · Retrato único de entrada</strong>
+                  <span class="mono-tag" id="stage-tag">102 retratos externos emparejados</span>
+                </div>
+                <p id="stage-desc">Parte de un solo retrato sin captura multivista y proyecta la estructura facial en un espacio paramétrico editable.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">+118,2 % ArcFace · 15 000 pares</span>
+                <a href="#figures" class="section-link">Figuras ↓</a></div>
+            </div>
+          </div>
+        </section>
+        <dl class="outcomes"><div><dt>+118.2%</dt><dd>Ganancia relativa en similitud de identidad ArcFace frente a la mejor línea base en renders finales de UE</dd></div><div><dt>15,000</dt><dd>Pares estado-render</dd></div><div><dt>2,000</dt><dd>Identidades</dd></div><div><dt>102</dt><dd>Retratos externos de prueba con apariencia emparejada</dd></div></dl>
+        <section id="figures" class="study-figures"><h2>Figuras</h2>
+          <div class="plates"><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · Conversión de mallas y edición directa de parámetros de MetaHuman.">
+        <img loading="lazy" src="../assets/fig-mh-1.webp" alt="Fig. 1 · Conversión de mallas y edición directa de parámetros de MetaHuman.">
+      </button><figcaption>Fig. 1 · Conversión de mallas y edición directa de parámetros de MetaHuman.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · Comparación facial, ajuste de parámetros y vista previa mediante un renderizador aprendido.">
+        <img loading="lazy" src="../assets/fig-mh-2.webp" alt="Fig. 2 · Comparación facial, ajuste de parámetros y vista previa mediante un renderizador aprendido.">
+      </button><figcaption>Fig. 2 · Comparación facial, ajuste de parámetros y vista previa mediante un renderizador aprendido.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 3 · Cuatro retratos de Londres. La piel y el pelo son ilustrativos. Todas las mediciones usan la misma apariencia fija.">
+        <img loading="lazy" src="../assets/fig-mh-3.webp" alt="Fig. 3 · Cuatro retratos de Londres. La piel y el pelo son ilustrativos. Todas las mediciones usan la misma apariencia fija.">
+      </button><figcaption>Fig. 3 · Cuatro retratos de Londres. La piel y el pelo son ilustrativos. Todas las mediciones usan la misma apariencia fija.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · El modelo supera a MICA en 91 de 102 retratos. La media de UE ID-Sim pasa de 0,0747 a 0,1631.">
+        <img loading="lazy" src="../assets/fig-mh-4.webp" alt="Fig. 4 · El modelo supera a MICA en 91 de 102 retratos. La media de UE ID-Sim pasa de 0,0747 a 0,1631.">
+      </button><figcaption>Fig. 4 · El modelo supera a MICA en 91 de 102 retratos. La media de UE ID-Sim pasa de 0,0747 a 0,1631.</figcaption></figure></div>
+        </section>
+        
+        <nav class="study-links"><a href="./research.html#metahuman">← Investigación</a><a href="./llm-judge.html">Siguiente estudio <b lang="en">LLM-as-Judge</b> →</a></nav>
+      </div>
+    </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">Volver arriba ↑</a>
+  </footer>
+</body>
+</html>

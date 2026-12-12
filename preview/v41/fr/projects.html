@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>Projets · Zhiyuan Jiang</title>
+  <meta name="description" content="Zhiyuan Jiang, étudiant en informatique à Kean University. Travaux sur les modèles vision-langage, la défense des LLM quantifiés (MOMAT) et les humains numériques.">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="./index.html">Accueil</a>
+        <a href="./research.html">Recherche</a>
+        <a href="./experience.html">Parcours</a>
+        <a aria-current="page" href="./projects.html">Projets</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Changer de langue (actuelle : Français)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">FR</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/projects.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/projects.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../projects.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/projects.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/projects.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="fr" lang="fr" href="./projects.html" aria-current="true">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/projects.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/projects.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer le thème de couleur" title="Changer le thème de couleur">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="page-heading container">
+      <div class="breadcrumb"><a href="./index.html">Accueil</a> <span>/</span> <span>Projets</span></div>
+      <h1 id="proj-title">Projets</h1>
+      <p class="page-deck">Expérimentations en agents IA, sécurité et logiciel.</p>
+    </div>
+
+    <section class="section no-border container" aria-labelledby="proj-title">
+      <div class="project-matrix">
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">Agents IA · TypeScript</span>
+              <a class="project-repo-link" href="https://github.com/jianzhiy666-alt/ai-pocker" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+            </div>
+            <h3>AI Poker Arena</h3>
+            <p>Des agents basés sur des modèles de langage s’affrontent au Texas Hold’em ; les joueurs humains peuvent rejoindre et suivre leurs décisions en direct.</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="poker">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-pot="POT 420 BB · Turn" data-read="Model Read: Villain 3-bet pre and barreled turn—range narrows to AA / KK / AK. Pot-control call or check.">Seat 1 · AI Read</button>
+              <button type="button" class="proj-tab" data-pot="POT 420 BB · Your Turn" data-read="Hole cards stay isolated per device on the server. Choose Fold / Check / Call / Raise / All-in with 90s guard.">Seat 3 · Human Seat</button>
+              <button type="button" class="proj-tab" data-pot="Hand #18 · 2 Eliminated" data-read="AggroBot: &quot;Board favors my range hard—do not try bluffing with low pairs here.&quot; (Live LLM stream)">Live Table Talk</button>
+            </div>
+            <div class="poker-table">
+              <div class="poker-felt-top">
+                <span>6-Seat Knockout · Live Read</span>
+                <span class="poker-pot">POT 420 BB · Turn</span>
+              </div>
+              <div class="poker-cards" aria-hidden="true">
+                <span class="poker-card">A♠</span>
+                <span class="poker-card is-red">K♦</span>
+                <span class="poker-card">J♣</span>
+                <span class="poker-card">7♠</span>
+              </div>
+              <div class="poker-read">Model Read: Villain 3-bet pre and barreled turn—range narrows to AA / KK / AK. Pot-control call or check.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">Sécurité · Python / Flask</span>
+              <a class="project-repo-link" href="https://github.com/jianzhiy666-alt/totp-mfa-flask" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+            </div>
+            <h3>Authentification multifacteur TOTP</h3>
+            <p>Système TOTP complet avec enrôlement QR, codes de secours, verrouillages temporaires et journaux d’audit.</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="totp">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-img="../assets/proj-totp-qr.webp" data-caption="TOTP MFA · Google Authenticator QR enrollment screen">QR Enrollment</button>
+              <button type="button" class="proj-tab" data-img="../assets/proj-totp-dash.webp" data-caption="TOTP MFA · Authenticated session &amp; recent security audit log">Security Overview</button>
+            </div>
+            <button type="button" class="proj-shot-btn" data-caption="TOTP MFA · Google Authenticator QR enrollment screen">
+              <img src="../assets/proj-totp-qr.webp" loading="lazy" alt="TOTP MFA · Google Authenticator QR enrollment screen">
+            </button>
+          </div>
+        </article>
+
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">Application IA</span>
+              <span class="mono-tag">Prototype / Coursework</span>
+            </div>
+            <h3>WeChatBot Assistant</h3>
+            <p>Prototype d’assistant conversationnel reliant les messages WeChat aux réponses IA pour la FAQ et l’assistance.</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="chat">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-user="Summarize this arXiv abstract in 3 takeaways" data-bot="Extracted core method, dataset scale, and key benchmark gains—want the BibTeX entry too?" data-route="WeChat Webhook → Context Router → LLM Reply">Paper Digest</button>
+              <button type="button" class="proj-tab" data-user="Remind me at 9 PM to submit the lab report" data-bot="Scheduled a 21:00 WeChat notification with your submission checklist." data-route="WeChat Msg → Intent Parser → Job Queue">Reminder</button>
+            </div>
+            <div class="chat-window">
+              <div class="chat-bubble is-user">Summarize this arXiv abstract in 3 takeaways</div>
+              <div class="chat-bubble is-bot">Extracted core method, dataset scale, and key benchmark gains—want the BibTeX entry too?</div>
+              <div class="chat-route">WeChat Webhook → Context Router → LLM Reply</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">Full stack</span>
+              <span class="mono-tag">Prototype / Coursework</span>
+            </div>
+            <h3>Gestion de salle de sport</h3>
+            <p>Interfaces distinctes offrant aux membres et au personnel des outils adaptés à chaque rôle.</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="gym">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-title="Member Portal" data-badge="Role: Member" data-k1="Active" data-v1="Monthly pass" data-k2="19:00 Class" data-v2="Spinning booked" data-k3="24 Visits" data-v3="Check-in history">Member View</button>
+              <button type="button" class="proj-tab" data-title="Admin Portal" data-badge="Role: Staff" data-k1="148 Today" data-v1="Desk check-ins" data-k2="12 Classes" data-v2="Trainer roster" data-k3="4 Alerts" data-v3="Renewals &amp; audit">Admin View</button>
+            </div>
+            <div class="portal-box">
+              <div class="portal-head">
+                <span>Member Portal</span>
+                <span class="portal-badge">Role: Member</span>
+              </div>
+              <div class="portal-grid">
+                <div class="portal-tile"><strong>Active</strong><span>Monthly pass</span></div>
+                <div class="portal-tile"><strong>19:00 Class</strong><span>Spinning booked</span></div>
+                <div class="portal-tile"><strong>24 Visits</strong><span>Check-in history</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="projects-footer reveal">
+        <a class="section-link" href="https://github.com/jianzhiy666-alt?tab=repositories" target="_blank" rel="noopener noreferrer">
+          Voir tous les projets sur GitHub →
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">Haut de page ↑</a>
+  </footer>
+</body>
+</html>

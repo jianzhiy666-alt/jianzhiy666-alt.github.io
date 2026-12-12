@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>Tone Matters · Zhiyuan Jiang</title>
+  <meta name="description" content="말투가 바뀌면 모델은 세부 사항을 지어낼까? Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="주 내비게이션">
+        <a href="./index.html">홈</a>
+        <a aria-current="page" href="./research.html">연구</a>
+        <a href="./experience.html">경력</a>
+        <a href="./projects.html">프로젝트</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="언어 전환 (현재: 한국어)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">KO</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/tone-matters.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/tone-matters.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../tone-matters.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/tone-matters.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="ko" lang="ko" href="./tone-matters.html" aria-current="true">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/tone-matters.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/tone-matters.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/tone-matters.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="색상 테마 전환" title="색상 테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main" tabindex="-1" data-paper="tone" class="study tone">
+      <div class="study-banner"><div class="container">
+        <span class="study-art" aria-hidden="true"></span>
+        <div class="study-venue"><a href="./research.html#tone-matters">← 연구</a><span>WACV Workshops · VALED 2026</span></div>
+        <h1 lang="en">Tone Matters<span>The Impact of Linguistic Tone on Hallucination in VLMs</span></h1>
+        <p class="byline" lang="en">Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li <small lang="ko">* 공동 기여</small></p>
+        <nav class="study-actions" aria-label="Tone Matters">
+          <a href="#experiment">데모 ↓</a><a href="#figures">논문 그림</a><a href="https://openaccess.thecvf.com/content/WACV2026W/VALED/papers/Hong_Tone_Matters_The_Impact_of_Linguistic_Tone_on_Hallucination_in_WACVW_2026_paper.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          <a href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+          <a href="#citation">BibTeX</a><a href="https://github.com/bli1/tone-matters" target="_blank" rel="noopener noreferrer">데이터셋 ↗</a>
+        </nav>
+      </div></div>
+      <div class="container">
+        <section class="study-summary">
+          <h2>말투가 바뀌면 모델은 세부 사항을 지어낼까?</h2><p>핵심 시각 근거가 누락된 이미지로 Ghost-100을 구축하고 5단계 압력 프롬프트로 평가해, 강한 압력이 항상 더 많은 환각으로 이어지지 않음을 입증했습니다.</p>
+        </section>
+        <section id="experiment" aria-label="데모">
+          <div class="experiment embedded" id="demo-tone">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-tone-rates.webp" alt="Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률." loading="lazy"></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">질문 어조가 모델의 주장 내용을 어떻게 바꿀까요? 5단계 압력 수준을 눌러 Ghost-100 실험 결과를 확인하세요.</p>
+                
+              <div class="pressure-controls" role="group" aria-label="프롬프트 어조 압력 단계 선택">
+                <button type="button" class="pressure-btn" data-level="1">L1 중립</button>
+            <button type="button" class="pressure-btn" data-level="2">L2 공손</button>
+            <button type="button" class="pressure-btn is-selected" data-level="3">L3 단정</button>
+            <button type="button" class="pressure-btn" data-level="4">L4 권위</button>
+            <button type="button" class="pressure-btn" data-level="5">L5 강제</button>
+              </div>
+
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="tone-title">L3 · 단정적 전제(비단조 전환)</strong>
+                  <span class="mono-tag" id="tone-tag">Ghost-100 벤치마크 발견</span>
+                </div>
+                <p id="tone-desc">프롬프트 압력이 강해져도 환각이 항상 단조 증가하지 않으며, 중간 어조 단계에서 비선형 정점이 나타납니다.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">공동 제1저자* · 발표 완료</span>
+                <a href="#figures" class="section-link">논문 그림 ↓</a></div>
+            </div>
+          </div>
+        </section>
+        
+        <section id="figures" class="study-figures"><h2>논문 그림</h2>
+          <div class="plates"><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 출입증 사례: 5단계 어조 압력에 따른 비단조 환각 응답 예시.">
+        <img loading="lazy" src="../assets/fig-tone-teaser.webp" alt="Fig. 1 · 출입증 사례: 5단계 어조 압력에 따른 비단조 환각 응답 예시.">
+      </button><figcaption>Fig. 1 · 출입증 사례: 5단계 어조 압력에 따른 비단조 환각 응답 예시.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률.">
+        <img loading="lazy" src="../assets/fig-tone-rates.webp" alt="Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률.">
+      </button><figcaption>Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 3 · 5단계 어조에 따른 환각 심각도(HSS).">
+        <img loading="lazy" src="../assets/fig-tone-scores.webp" alt="Fig. 3 · 5단계 어조에 따른 환각 심각도(HSS).">
+      </button><figcaption>Fig. 3 · 5단계 어조에 따른 환각 심각도(HSS).</figcaption></figure></div>
+        </section>
+        <section class="citation" id="citation">
+          <div class="bibtex-drawer"><div class="drawer-bar">
+          <h2>BibTeX</h2><button type="button" class="copy-bib">BibTeX 복사</button>
+          </div><pre><code>@InProceedings{Hong_2026_WACV,
+  author = {Hong, Weihao and Jiang, Zhiyuan and Shen, Bingyu and Guan, Xinlei and Feng, Yangyi and Xu, Meng and Li, Boyang},
+  title = {Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops},
+  month = {March},
+  year = {2026},
+  pages = {1353--1362}
+}</code></pre></div>
+        </section>
+        <nav class="study-links"><a href="./research.html#tone-matters">← 연구</a><a href="./metahuman.html">다음 논문 <b lang="en">MetaHuman-Anything</b> →</a></nav>
+      </div>
+    </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">맨 위로 ↑</a>
+  </footer>
+</body>
+</html>

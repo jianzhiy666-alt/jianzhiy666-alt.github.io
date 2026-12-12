@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>MOMAT · Zhiyuan Jiang</title>
+  <meta name="description" content="量化大模型如何以低功耗防禦越獄攻擊？ MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主導覽">
+        <a href="./index.html">首頁</a>
+        <a aria-current="page" href="./research.html">研究</a>
+        <a href="./experience.html">經歷</a>
+        <a href="./projects.html">專案</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="切換語言（目前：繁體中文）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">繁</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/momat.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="./momat.html" aria-current="true">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../momat.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/momat.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/momat.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/momat.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/momat.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/momat.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切換深淺色主題" title="切換深淺色主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main" tabindex="-1" data-paper="momat" class="study momat">
+      <div class="study-banner"><div class="container">
+        <span class="study-art" aria-hidden="true"></span>
+        <div class="study-venue"><a href="./research.html#momat">← 研究</a><span>Elsevier 在投</span></div>
+        <h1 lang="en">MOMAT<span>Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</span></h1>
+        <p class="byline" lang="en">Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin <small lang="zh-TW">* 同等貢獻</small></p>
+        <nav class="study-actions" aria-label="MOMAT">
+          <a href="#experiment">互動展示 ↓</a><a href="#figures">論文原圖</a><a href="https://arxiv.org/pdf/2610.01058" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          <a href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+          <a href="#citation">BibTeX</a>
+        </nav>
+      </div></div>
+      <div class="container">
+        <section class="study-summary">
+          <h2>量化大模型如何以低功耗防禦越獄攻擊？</h2><p>系統先在多個語義圖譜中檢索相關樣本，再透過混合專家模型判斷風險。存內運算模擬中，100 次查詢的檢索耗能為 3.32 μJ。</p>
+        </section>
+        <section id="experiment" aria-label="互動展示">
+          <div class="experiment embedded" id="demo-momat">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-momat-overview.webp" alt="圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。" loading="lazy"><img src="../assets/fig-momat-heatmap.webp" alt="圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。" loading="lazy" hidden></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">針對邊緣端量化大型語言模型的硬體增強越獄防禦框架，融合分域多圖譜檢索、輕量 MoE 偵測器與存內計算加速。</p>
+                
+              <div class="momat-tabs" role="group" aria-label="MOMAT 架構模組">
+                <button type="button" class="momat-tab is-selected" data-momat="0"><span class="tab-kicker">01 檢索</span><span class="tab-val">多圖譜 RAG</span></button>
+            <button type="button" class="momat-tab" data-momat="1"><span class="tab-kicker">02 偵測</span><span class="tab-val">MoE 防禦器</span></button>
+            <button type="button" class="momat-tab" data-momat="2"><span class="tab-kicker">03 硬體</span><span class="tab-val">CiM 存內計算</span></button>
+              </div>
+
+              <div class="mini-stats-row">
+                <div class="mini-stat"><strong>4.69 × 10⁶</strong><span>存內計算模擬 · 檢索加速比</span></div>
+            <div class="mini-stat"><strong>3.32 μJ</strong><span>百次查詢能耗</span></div>
+            <div class="mini-stat"><strong>223.2k</strong><span>安全樣本資料集</span></div>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="momat-title">01 · 分域多圖譜檢索（Multi-Atlas RAG）</strong>
+                  <span class="mono-tag" id="momat-tag">223.2k 樣本安全語料庫</span>
+                </div>
+                <p id="momat-desc">將有害與良性樣本及策略模板聚簇為多個語義圖譜，避免大型安全庫中的維度災難與語義稀疏問題。</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">共同第一作者* · cs.CR</span>
+                <a href="#figures" class="section-link">論文原圖 ↓</a></div>
+            </div>
+          </div>
+        </section>
+        
+        <section id="figures" class="study-figures"><h2>論文原圖</h2>
+          <div class="plates"><figure>
+      <button type="button" class="pub-figure-btn" data-caption="圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。">
+        <img loading="lazy" src="../assets/fig-momat-overview.webp" alt="圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。">
+      </button><figcaption>圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。">
+        <img loading="lazy" src="../assets/fig-momat-heatmap.webp" alt="圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。">
+      </button><figcaption>圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。</figcaption></figure></div>
+        </section>
+        <section class="citation" id="citation">
+          <div class="bibtex-drawer"><div class="drawer-bar">
+          <h2>BibTeX 引用</h2><button type="button" class="copy-bib">複製引用</button>
+          </div><pre><code>@misc{li2026momatmixturemultipleatlases,
+  title = {MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs},
+  author = {Boyang Li and Bingyu Shen and Weihao Hong and Zhiyuan Jiang and Xinlei Guan and Yan Ma and Miles Q. Li and Yi Sheng and Ruiyang Qin},
+  year = {2026},
+  eprint = {2610.01058},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url = {https://arxiv.org/abs/2610.01058}
+}</code></pre></div>
+        </section>
+        <nav class="study-links"><a href="./research.html#momat">← 研究</a><a href="./tone-matters.html">下一篇 <b lang="en">Tone Matters</b> →</a></nav>
+      </div>
+    </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">回到頂部 ↑</a>
+  </footer>
+</body>
+</html>

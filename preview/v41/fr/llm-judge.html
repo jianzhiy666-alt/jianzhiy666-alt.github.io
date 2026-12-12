@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>LLM-as-Judge · Zhiyuan Jiang</title>
+  <meta name="description" content="Des hallucinations plus fréquentes sont-elles plus graves ? LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="./index.html">Accueil</a>
+        <a aria-current="page" href="./research.html">Recherche</a>
+        <a href="./experience.html">Parcours</a>
+        <a href="./projects.html">Projets</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Changer de langue (actuelle : Français)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">FR</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/llm-judge.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/llm-judge.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../llm-judge.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/llm-judge.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/llm-judge.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="fr" lang="fr" href="./llm-judge.html" aria-current="true">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/llm-judge.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/llm-judge.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer le thème de couleur" title="Changer le thème de couleur">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main" tabindex="-1" data-paper="judge" class="study judge">
+      <div class="study-banner"><div class="container">
+        <span class="study-art" aria-hidden="true"></span>
+        <div class="study-venue"><a href="./research.html#llm-judge">← Recherche</a><span>ACM · Soumis</span></div>
+        <h1 lang="en">LLM-as-Judge<span>Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models</span></h1>
+        <p class="byline" lang="en"><strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li <small lang="fr">* Contribution égale</small></p>
+        <nav class="study-actions" aria-label="LLM-as-Judge">
+          <a href="#experiment">Démo interactive ↓</a><a href="#figures">Figures</a><a href="https://arxiv.org/pdf/2604.18803" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          <a href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+          <a href="#citation">BibTeX</a>
+        </nav>
+      </div></div>
+      <div class="container">
+        <section class="study-summary">
+          <h2>Des hallucinations plus fréquentes sont-elles plus graves ?</h2><p>Gemma-4-E4B-IT affiche le taux moyen le plus bas (2,05 %), et InternVL2.5-8B le score de gravité moyen le plus faible (1,13). Nous avons testé 800 images et cinq tons.</p>
+        </section>
+        <section id="experiment" aria-label="Démo interactive">
+          <div class="experiment embedded" id="demo-judge">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-judge-hrate.webp" alt="Fig. 4 · Évolution du taux d’hallucination (H-Rate) sur 9 VLM ouverts selon le ton." loading="lazy"><img src="../assets/fig-judge-hscore.webp" alt="Fig. 4 · Gravité des hallucinations sur neuf modèles (H-Score, 1–5)." loading="lazy" hidden><img src="../assets/fig-judge-overview.webp" alt="Fig. 1 · Protocole de validation Ghost-100 (800 images) et pression linguistique à 5 niveaux." loading="lazy" hidden></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">Un banc d’essai sur 800 images dissociant la fréquence des hallucinations (H-Rate) de leur gravité (H-Score) sur 9 VLM ouverts.</p>
+                
+              <div class="judge-tabs" role="group" aria-label="Dimensions d’évaluation LLM-as-Judge">
+                <button type="button" class="judge-tab is-selected" data-judge="0"><span class="tab-kicker">01 Règle</span><span class="tab-val">H-Rate</span></button>
+            <button type="button" class="judge-tab" data-judge="1"><span class="tab-kicker">02 Juge</span><span class="tab-val">H-Score (1–5)</span></button>
+            <button type="button" class="judge-tab" data-judge="2"><span class="tab-kicker">03 Audit</span><span class="tab-val">717 / 800 valides</span></button>
+              </div>
+
+              <div class="mini-stats-row">
+                <div class="mini-stat"><strong>800</strong><span>Images · 8 tâches</span></div>
+            <div class="mini-stat"><strong>9</strong><span>VLM ouverts</span></div>
+            <div class="mini-stat"><strong>5</strong><span>Niveaux de ton</span></div>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="judge-title">H-Rate par règles (fréquence)</strong>
+                  <span class="mono-tag" id="judge-tag">Refus fondé → affirmation inventée</span>
+                </div>
+                <p id="judge-desc">Mesure la fréquence à laquelle un VLM quitte le refus justifié pour inventer une affirmation sur 800 images sans cible valide.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">Co-premier auteur* · arXiv:2604.18803</span>
+                <a href="#figures" class="section-link">Figures ↓</a></div>
+            </div>
+          </div>
+        </section>
+        
+        <section id="figures" class="study-figures"><h2>Figures</h2>
+          <div class="plates"><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · Protocole de validation Ghost-100 (800 images) et pression linguistique à 5 niveaux.">
+        <img loading="lazy" src="../assets/fig-judge-overview.webp" alt="Fig. 1 · Protocole de validation Ghost-100 (800 images) et pression linguistique à 5 niveaux.">
+      </button><figcaption>Fig. 1 · Protocole de validation Ghost-100 (800 images) et pression linguistique à 5 niveaux.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · Évolution du taux d’hallucination (H-Rate) sur 9 VLM ouverts selon le ton.">
+        <img loading="lazy" src="../assets/fig-judge-hrate.webp" alt="Fig. 4 · Évolution du taux d’hallucination (H-Rate) sur 9 VLM ouverts selon le ton.">
+      </button><figcaption>Fig. 4 · Évolution du taux d’hallucination (H-Rate) sur 9 VLM ouverts selon le ton.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · Gravité des hallucinations sur neuf modèles (H-Score, 1–5).">
+        <img loading="lazy" src="../assets/fig-judge-hscore.webp" alt="Fig. 4 · Gravité des hallucinations sur neuf modèles (H-Score, 1–5).">
+      </button><figcaption>Fig. 4 · Gravité des hallucinations sur neuf modèles (H-Score, 1–5).</figcaption></figure></div>
+        </section>
+        <section class="citation" id="citation">
+          <div class="bibtex-drawer"><div class="drawer-bar">
+          <h2>BibTeX</h2><button type="button" class="copy-bib">Copier BibTeX</button>
+          </div><pre><code>@misc{jiang2026llmasjudge,
+  title = {LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models},
+  author = {Zhiyuan Jiang and Weihao Hong and Xinlei Guan and Tejaswi Dhandu and Miles Q. Li and Meng Xu and Kuan Huang and Umamaheswara Rao Tida and Bingyu Shen and Daehan Kwak and Boyang Li},
+  year = {2026},
+  eprint = {2604.18803},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2604.18803}
+}</code></pre></div>
+        </section>
+        <nav class="study-links"><a href="./research.html#llm-judge">← Recherche</a><a href="./momat.html">Étude suivante <b lang="en">MOMAT</b> →</a></nav>
+      </div>
+    </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">Haut de page ↑</a>
+  </footer>
+</body>
+</html>

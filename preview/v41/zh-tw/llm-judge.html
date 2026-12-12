@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>LLM-as-Judge · Zhiyuan Jiang</title>
+  <meta name="description" content="幻覺越頻繁，虛構的細節就越嚴重嗎？ LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主導覽">
+        <a href="./index.html">首頁</a>
+        <a aria-current="page" href="./research.html">研究</a>
+        <a href="./experience.html">經歷</a>
+        <a href="./projects.html">專案</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="切換語言（目前：繁體中文）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">繁</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/llm-judge.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="./llm-judge.html" aria-current="true">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../llm-judge.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/llm-judge.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/llm-judge.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/llm-judge.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/llm-judge.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/llm-judge.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切換深淺色主題" title="切換深淺色主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main" tabindex="-1" data-paper="judge" class="study judge">
+      <div class="study-banner"><div class="container">
+        <span class="study-art" aria-hidden="true"></span>
+        <div class="study-venue"><a href="./research.html#llm-judge">← 研究</a><span>ACM 在投</span></div>
+        <h1 lang="en">LLM-as-Judge<span>Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models</span></h1>
+        <p class="byline" lang="en"><strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li <small lang="zh-TW">* 同等貢獻</small></p>
+        <nav class="study-actions" aria-label="LLM-as-Judge">
+          <a href="#experiment">互動展示 ↓</a><a href="#figures">論文原圖</a><a href="https://arxiv.org/pdf/2604.18803" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          <a href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+          <a href="#citation">BibTeX</a>
+        </nav>
+      </div></div>
+      <div class="container">
+        <section class="study-summary">
+          <h2>幻覺越頻繁，虛構的細節就越嚴重嗎？</h2><p>兩者的排名會改變。Gemma-4-E4B-IT 的平均幻覺發生率最低（2.05%），嚴重度最低的則是 InternVL2.5-8B（1.13）。我們以 800 張影像與五種語氣測量這兩個指標。</p>
+        </section>
+        <section id="experiment" aria-label="互動展示">
+          <div class="experiment embedded" id="demo-judge">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-judge-hrate.webp" alt="圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。" loading="lazy"><img src="../assets/fig-judge-hscore.webp" alt="圖 4 · 九個模型的幻覺嚴重程度（H-Score，1–5 分）。" loading="lazy" hidden><img src="../assets/fig-judge-overview.webp" alt="圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。" loading="lazy" hidden></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">擴展至 800 張圖像的評測框架：以規則判定發生率（H-Rate）與大模型裁判嚴重度（H-Score）拆解模型幻覺回應。</p>
+                
+              <div class="judge-tabs" role="group" aria-label="LLM-as-Judge 評測維度">
+                <button type="button" class="judge-tab is-selected" data-judge="0"><span class="tab-kicker">01 指標</span><span class="tab-val">H-Rate 發生率</span></button>
+            <button type="button" class="judge-tab" data-judge="1"><span class="tab-kicker">02 裁判</span><span class="tab-val">H-Score 嚴重度</span></button>
+            <button type="button" class="judge-tab" data-judge="2"><span class="tab-kicker">03 校驗</span><span class="tab-val">717 / 800 合規</span></button>
+              </div>
+
+              <div class="mini-stats-row">
+                <div class="mini-stat"><strong>800</strong><span>測試圖像 · 8 類任務</span></div>
+            <div class="mini-stat"><strong>9</strong><span>開放權重 VLM</span></div>
+            <div class="mini-stat"><strong>5</strong><span>級提示施壓強度</span></div>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="judge-title">規則判定 H-Rate（幻覺發生率）</strong>
+                  <span class="mono-tag" id="judge-tag">正當拒答 → 無依據斷言</span>
+                </div>
+                <p id="judge-desc">在 800 張「負真值」圖像上衡量模型從合理拒答越界為無視覺依據肯定陳述的頻率。</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">共同第一作者* · arXiv:2604.18803</span>
+                <a href="#figures" class="section-link">論文原圖 ↓</a></div>
+            </div>
+          </div>
+        </section>
+        
+        <section id="figures" class="study-figures"><h2>論文原圖</h2>
+          <div class="plates"><figure>
+      <button type="button" class="pub-figure-btn" data-caption="圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。">
+        <img loading="lazy" src="../assets/fig-judge-overview.webp" alt="圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。">
+      </button><figcaption>圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。">
+        <img loading="lazy" src="../assets/fig-judge-hrate.webp" alt="圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。">
+      </button><figcaption>圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="圖 4 · 九個模型的幻覺嚴重程度（H-Score，1–5 分）。">
+        <img loading="lazy" src="../assets/fig-judge-hscore.webp" alt="圖 4 · 九個模型的幻覺嚴重程度（H-Score，1–5 分）。">
+      </button><figcaption>圖 4 · 九個模型的幻覺嚴重程度（H-Score，1–5 分）。</figcaption></figure></div>
+        </section>
+        <section class="citation" id="citation">
+          <div class="bibtex-drawer"><div class="drawer-bar">
+          <h2>BibTeX 引用</h2><button type="button" class="copy-bib">複製引用</button>
+          </div><pre><code>@misc{jiang2026llmasjudge,
+  title = {LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models},
+  author = {Zhiyuan Jiang and Weihao Hong and Xinlei Guan and Tejaswi Dhandu and Miles Q. Li and Meng Xu and Kuan Huang and Umamaheswara Rao Tida and Bingyu Shen and Daehan Kwak and Boyang Li},
+  year = {2026},
+  eprint = {2604.18803},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2604.18803}
+}</code></pre></div>
+        </section>
+        <nav class="study-links"><a href="./research.html#llm-judge">← 研究</a><a href="./momat.html">下一篇 <b lang="en">MOMAT</b> →</a></nav>
+      </div>
+    </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">回到頂部 ↑</a>
+  </footer>
+</body>
+</html>

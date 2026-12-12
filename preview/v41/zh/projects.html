@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>项目 · Zhiyuan Jiang</title>
+  <meta name="description" content="Zhiyuan Jiang，Kean University 计算机科学本科生，研究方向为可信多模态模型、量化大模型安全与数字人建模。代表工作包括 Tone Matters、LLM-as-Judge、MetaHuman-Anything 与 MOMAT。">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./research.html">研究</a>
+        <a href="./experience.html">经历</a>
+        <a aria-current="page" href="./projects.html">项目</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言（当前：简体中文）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">简</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option is-active" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="./projects.html" aria-current="true">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/projects.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../projects.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/projects.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/projects.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/projects.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/projects.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/projects.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="page-heading container">
+      <div class="breadcrumb"><a href="./index.html">首页</a> <span>/</span> <span>项目</span></div>
+      <h1 id="proj-title">项目</h1>
+      <p class="page-deck">围绕智能体、安全与软件开发的实践。</p>
+    </div>
+
+    <section class="section no-border container" aria-labelledby="proj-title">
+      <div class="project-matrix">
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">AI 智能体 · TypeScript</span>
+              <a class="project-repo-link" href="https://github.com/jianzhiy666-alt/ai-pocker" target="_blank" rel="noopener noreferrer"><span>GitHub 仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+            </div>
+            <h3>AI Poker Arena</h3>
+            <p>多个大语言模型智能体在德州扑克淘汰赛中对战，也支持真人加入，实时展示读牌、决策和比赛过程。</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="poker">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-pot="底池 420 BB · 转牌" data-read="AI 推理：对手前位 3-bet 后持续下注，范围收缩至 AA / KK / AK，先过牌观察或轻量跟注。">Seat 1 · AI 读牌</button>
+              <button type="button" class="proj-tab" data-pot="底池 420 BB · 轮到你" data-read="底牌受服务器隔离保密。可选择 弃牌 / 过牌 / 跟注 / 加注 / 全下，90 秒超时自动防卡死。">Seat 3 · 真人座位</button>
+              <button type="button" class="proj-tab" data-pot="第 18 手 · 2 人出局" data-read="AggroBot：「这手牌面我占尽优势，别指望用小对子偷鸡。」（全员 LLM 思考链同步直播）">战况 · 嘴炮直播</button>
+            </div>
+            <div class="poker-table">
+              <div class="poker-felt-top">
+                <span>6 人淘汰赛 · 实时读牌</span>
+                <span class="poker-pot">底池 420 BB · 转牌</span>
+              </div>
+              <div class="poker-cards" aria-hidden="true">
+                <span class="poker-card">A♠</span>
+                <span class="poker-card is-red">K♦</span>
+                <span class="poker-card">J♣</span>
+                <span class="poker-card">7♠</span>
+              </div>
+              <div class="poker-read">AI 推理：对手前位 3-bet 后持续下注，范围收缩至 AA / KK / AK，先过牌观察或轻量跟注。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">安全 · Python / Flask</span>
+              <a class="project-repo-link" href="https://github.com/jianzhiy666-alt/totp-mfa-flask" target="_blank" rel="noopener noreferrer"><span>GitHub 仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+            </div>
+            <h3>TOTP 多因素认证系统</h3>
+            <p>从零实现基于时间的一次性密码认证，提供二维码注册、恢复码、临时登录锁定和安全审计日志。</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="totp">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-img="../assets/proj-totp-qr.webp" data-caption="TOTP MFA · Google Authenticator 二维码绑定界面">二维码绑定</button>
+              <button type="button" class="proj-tab" data-img="../assets/proj-totp-dash.webp" data-caption="TOTP MFA · 登录成功与异常密码审计日志总览">安全审计总览</button>
+            </div>
+            <button type="button" class="proj-shot-btn" data-caption="TOTP MFA · Google Authenticator 二维码绑定界面">
+              <img src="../assets/proj-totp-qr.webp" loading="lazy" alt="TOTP MFA · Google Authenticator 二维码绑定界面">
+            </button>
+          </div>
+        </article>
+
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">AI 应用</span>
+              <span class="mono-tag">课程 / 原型项目</span>
+            </div>
+            <h3>WeChatBot Assistant</h3>
+            <p>微信场景下的对话助手原型，以聊天为入口，把用户消息和 AI 回复串联起来，用于常见问答和任务辅助。</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="chat">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-user="把今天 arXiv 这篇摘要转成 3 条要点" data-bot="已整理核心方法、数据集规模与主要指标对比，需要同步导出引用吗？" data-route="WeChat Webhook → 上下文解析 → LLM 生成回复">文献总结</button>
+              <button type="button" class="proj-tab" data-user="提醒我今晚九点交实验报告" data-bot="已设置 21:00 微信消息提醒，届时会推送提交清单。" data-route="WeChat 消息 → 意图识别 → 定时任务队列">任务提醒</button>
+            </div>
+            <div class="chat-window">
+              <div class="chat-bubble is-user">把今天 arXiv 这篇摘要转成 3 条要点</div>
+              <div class="chat-bubble is-bot">已整理核心方法、数据集规模与主要指标对比，需要同步导出引用吗？</div>
+              <div class="chat-route">WeChat Webhook → 上下文解析 → LLM 生成回复</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-cell reveal">
+          <div>
+            <div class="project-top">
+              <span class="project-stack">全栈</span>
+              <span class="mono-tag">课程 / 原型项目</span>
+            </div>
+            <h3>健身房双端管理系统</h3>
+            <p>为管理员和客户两类角色分别设计操作界面，让两类用户各自完成自己的操作。</p>
+          </div>
+          <div class="proj-stage" data-proj-kind="gym">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-title="会员端 · Member Portal" data-badge="已登录" data-k1="活跃会籍" data-v1="有效会员卡" data-k2="19:00 团课" data-v2="已预约动感单车" data-k3="第 24 次" data-v3="本月签到记录">会员端视角</button>
+              <button type="button" class="proj-tab" data-title="管理端 · Admin Portal" data-badge="角色隔离" data-k1="148 人次" data-v1="今日入场核销" data-k2="12 节排课" data-v2="教练与场地调度" data-k3="4 项告警" data-v3="到期续费与日志">管理端视角</button>
+            </div>
+            <div class="portal-box">
+              <div class="portal-head">
+                <span>会员端 · Member Portal</span>
+                <span class="portal-badge">已登录</span>
+              </div>
+              <div class="portal-grid">
+                <div class="portal-tile"><strong>活跃会籍</strong><span>有效会员卡</span></div>
+                <div class="portal-tile"><strong>19:00 团课</strong><span>已预约动感单车</span></div>
+                <div class="portal-tile"><strong>第 24 次</strong><span>本月签到记录</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="projects-footer reveal">
+        <a class="section-link" href="https://github.com/jianzhiy666-alt?tab=repositories" target="_blank" rel="noopener noreferrer">
+          在 GitHub 查看全部项目 →
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

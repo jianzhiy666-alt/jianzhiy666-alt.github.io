@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>Trayectoria · Zhiyuan Jiang</title>
+  <meta name="description" content="Zhiyuan Jiang, estudiante de informática en Kean University. Investigación sobre modelos visión-lenguaje, defensa en LLM cuantizados (MOMAT) y humanos digitales.">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./index.html">Inicio</a>
+        <a href="./research.html">Investigación</a>
+        <a aria-current="page" href="./experience.html">Trayectoria</a>
+        <a href="./projects.html">Proyectos</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Cambiar idioma (actual: Español)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">ES</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/experience.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/experience.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../experience.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/experience.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/experience.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/experience.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/experience.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="es" lang="es" href="./experience.html" aria-current="true">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema de color" title="Cambiar tema de color">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="page-heading container">
+      <div class="breadcrumb"><a href="./index.html">Inicio</a> <span>/</span> <span>Trayectoria</span></div>
+      <h1 id="exp-title">Trayectoria</h1>
+      <p class="page-deck">Prácticas de investigación, formación y habilidades técnicas.</p>
+    </div>
+
+    <section class="section no-border container" aria-labelledby="exp-title">
+      <ol class="exp-list">
+        <li class="reveal">
+          <div class="exp-meta">
+            <span class="exp-time">2026.06 — 2026.09</span>
+            <span class="exp-kind">Investigación</span>
+          </div>
+          <div class="exp-body">
+            <h2>Institute of Automation, Chinese Academy of Sciences</h2>
+            <p class="exp-role">Becario de investigación</p>
+            <div class="exp-tags">
+              <span class="exp-tag">VLM Hallucination</span>
+              <span class="exp-tag">Digital Humans</span>
+              <span class="exp-tag">Beijing</span>
+            </div>
+          </div>
+          <div class="exp-media">
+            <button type="button" class="exp-photo-btn" data-source="https://www.10100.com/article/45052253" data-caption="Institute of Automation, Chinese Academy of Sciences · Beijing campus">
+              <img src="../assets/exp-casia.webp" loading="lazy" alt="Institute of Automation, Chinese Academy of Sciences · Beijing campus">
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
+            </button>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="exp-meta">
+            <span class="exp-time">Verano 2025</span>
+            <span class="exp-kind">Ingeniería</span>
+          </div>
+          <div class="exp-body">
+            <h2>Beijing Certificate Authority</h2>
+            <p class="exp-org-sub">BJCA</p>
+            <p class="exp-role">Prácticas de depuración backend</p>
+            <div class="exp-tags">
+              <span class="exp-tag">Backend Debugging</span>
+              <span class="exp-tag">PKI / Auth</span>
+              <span class="exp-tag">BJCA</span>
+            </div>
+          </div>
+          <div class="exp-media">
+            <button type="button" class="exp-photo-btn" data-source="https://www.bsam.com.cn/en/article_177.html" data-caption="Beijing Certificate Authority (BJCA)">
+              <img src="../assets/exp-bjca.webp" loading="lazy" alt="Beijing Certificate Authority (BJCA)">
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
+            </button>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="exp-meta">
+            <span class="exp-time">2025</span>
+            <span class="exp-kind">Intercambio</span>
+          </div>
+          <div class="exp-body">
+            <h2>Kean University</h2>
+            <p class="exp-org-sub">Union, NJ, EE. UU. · Programa de intercambio</p>
+            <p class="exp-role">Estudiante de intercambio · Asistente de investigación (Prof. Boyang Li)</p>
+            <div class="exp-tags">
+              <span class="exp-tag">Exchange Program</span>
+              <span class="exp-tag">URA · Prof. Boyang Li</span>
+              <span class="exp-tag">Union, NJ</span>
+            </div>
+          </div>
+          <div class="exp-media">
+            <button type="button" class="exp-photo-btn" data-caption="Kean Hall · Kean University">
+              <img src="../assets/exp-kean.webp" loading="lazy" alt="Kean Hall · Kean University">
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
+            </button>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="exp-meta">
+            <span class="exp-time">2023 — 2024</span>
+            <span class="exp-kind">Prácticas</span>
+          </div>
+          <div class="exp-body">
+            <h2>Ningbo Jiayin Technology</h2>
+            <p class="exp-role">Prácticas</p>
+            <div class="exp-tags">
+              <span class="exp-tag">Software Practice</span>
+              <span class="exp-tag">Ningbo</span>
+            </div>
+          </div>
+          <div class="exp-media">
+            <button type="button" class="exp-photo-btn" data-source="https://www.yyjiayin.com/h-col-101.html" data-caption="Ningbo Jiayin Technology · Ningbo Campus">
+              <img src="../assets/exp-jiayin.webp" loading="lazy" alt="Ningbo Jiayin Technology · Ningbo Campus">
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
+            </button>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="exp-meta">
+            <span class="exp-time">2023 — Actualidad</span>
+            <span class="exp-kind">Grado</span>
+          </div>
+          <div class="exp-body">
+            <h2>Wenzhou-Kean University</h2>
+            <p class="exp-org-sub">B.S. in Computer Science</p>
+            <p class="exp-role">Estudiante de Informática (desde 2023)</p>
+            <div class="exp-tags">
+              <span class="exp-tag">B.S. Computer Science</span>
+              <span class="exp-tag">Wenzhou</span>
+            </div>
+          </div>
+          <div class="exp-media">
+            <button type="button" class="exp-photo-btn" data-source="https://sustainability.wku.edu.cn/about" data-caption="Wenzhou-Kean University · Campus lake">
+              <img src="../assets/exp-wku.webp" loading="lazy" alt="Wenzhou-Kean University · Campus lake">
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
+            </button>
+          </div>
+        </li>
+      </ol>
+
+      <div class="capability-grid reveal">
+        <div class="capability-card">
+          <span class="cap-label">INVESTIGACIÓN Y DESARROLLO</span>
+          <p>Evaluación de alucinaciones VLM · Experimentos de tono · Defensa LLM cuantizada · Humanos digitales · Python · TypeScript · Aplicaciones web</p>
+        </div>
+        <div class="capability-card">
+          <span class="cap-label">IDIOMAS</span>
+          <p>Chino · Inglés · Francés básico</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">Volver arriba ↑</a>
+  </footer>
+</body>
+</html>

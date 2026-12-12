@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" fill="none" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="ice" x1="516" y1="180" x2="662" y2="445" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#7ca3dd" stop-opacity="0"/>
+   <stop offset=".62" stop-color="#81b1ee" stop-opacity=".64"/>
+   <stop offset="1" stop-color="#bbdefc" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="fold" x1="654" y1="220" x2="736" y2="504" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#f6fdff" stop-opacity=".66"/>
+   <stop offset=".53" stop-color="#acccf3" stop-opacity=".4"/>
+   <stop offset="1" stop-color="#678ed4" stop-opacity=".1"/>
+  </linearGradient>
+  <linearGradient id="lip" x1="566" y1="370" x2="600" y2="570" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#f9fdff" stop-opacity=".83"/>
+   <stop offset="1" stop-color="#e9f3ff" stop-opacity=".08"/>
+  </linearGradient>
+  <linearGradient id="edge"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".76"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+ </defs>
+ <path fill="url(#ice)" d="M-20 570C218 553 222 43 607 128S823 440 1010 248V600H-20Z"/>
+ <path fill="url(#fold)" stroke="url(#edge)" d="M-20 469C259 527 303 100 609 240S833 324 1010 70V600H-20Z"/>
+ <path fill="url(#lip)" stroke="url(#edge)" d="M-20 546C307 307 642 590 1010 175V600H-20Z"/>
+</svg>
