@@ -1,0 +1,118 @@
+{
+  "name": "Zhiyuan Jiang · 蒋致远",
+  "intro": "Informatik · Wenzhou-Kean University\nAls Undergraduate Research Assistant bei Prof. Boyang Li erforsche ich Vision-Language-Halluzinationen, die Jailbreak-Abwehr quantisierter LLMs und editierbare digitale Menschen aus Einzelporträts.",
+  "email": "jianzhiy@kean.edu",
+  "links": {
+    "home": "Start",
+    "research": "Forschung",
+    "experience": "Werdegang",
+    "projects": "Projekte"
+  },
+  "papers": {
+    "tone": [
+      "Tone Matters",
+      "tone-matters",
+      "WACV Workshops · VALED 2026 (S. 1353–1362)",
+      "Aufbau von Ghost-100 aus Bildern ohne zentrale Bildbelege unter fünf Druckstufen; stärkerer Druck führte nicht immer zu mehr Halluzinationen."
+    ],
+    "mh": [
+      "MetaHuman-Anything",
+      "metahuman",
+      "ICLR · Eingereicht",
+      "Wir wandeln Porträts in editierbare MetaHuman-Charaktere um. Ein VLM bewertet das aktuelle Rendering, schlägt Parameteränderungen vor und verfeinert iterativ auf Basis von 15.000 Paaren über 2.000 Identitäten."
+    ],
+    "judge": [
+      "LLM-as-Judge",
+      "llm-judge",
+      "arXiv:2604.18803 · Eingereicht bei ACM",
+      "Erweitert Ghost-100 auf 800 Bilder und acht Aufgabenkategorien. Über neun Open-Weight-Modelle misst H-Rate die Häufigkeit und H-Score den Schweregrad."
+    ],
+    "momat": [
+      "MOMAT",
+      "momat",
+      "arXiv:2610.01058 · Eingereicht bei Elsevier",
+      "Präsentiert MOMAT, ein hardwaregestütztes Jailbreak-Abwehrsystem für Edge-quantisierte LLMs mit domänenlokalem Multi-Atlas-RAG, MoE-Detektor, CiM-Beschleunigung und 223,2k-Datensatz."
+    ]
+  },
+  "focus": "Benchmarks entwickeln, um Modellverhalten zu verstehen, und Werkzeuge bauen, die in der Praxis funktionieren.",
+  "details": {
+    "MetaHuman-Anything": {
+      "results": {
+        "+118.2%": "Relativer Zugewinn bei ArcFace-Ähnlichkeit gegenüber der stärksten Baseline auf finalen UE-Renderings",
+        "15,000": "Zustand-Render-Paare",
+        "2,000": "Identitäten",
+        "102": "Externe Testporträts unter einheitlichen Bedingungen"
+      },
+      "figures": [
+        [
+          "Ansätze",
+          "Mesh-Konvertierung und direkte Bearbeitung der MetaHuman-Parameter."
+        ],
+        [
+          "Methode",
+          "Gesichtsvergleich, Parameteränderung und Vorschau mit einem trainierten Renderer."
+        ],
+        [
+          "Porträts",
+          "Vier Londoner Porträts. Haut und Haare sind exemplarisch gestaltet. Für die Messung ist das Erscheinungsbild bei allen Verfahren gleich."
+        ],
+        [
+          "Ähnlichkeit",
+          "Bei 91 von 102 Porträts übertrifft das Modell MICA. Der mittlere UE ID-Sim steigt von 0,0747 auf 0,1631."
+        ]
+      ]
+    },
+    "Tone Matters": "Wie verändert der Tonfall die Behauptungen eines VLMs? Testen Sie fünf Druckstufen auf Ghost-100-Bildern ohne klare Bildbelege.",
+    "LLM-as-Judge": [
+      [
+        "800",
+        "Bilder · 8 Aufgaben"
+      ],
+      [
+        "9",
+        "Open-Weight-VLMs"
+      ],
+      [
+        "5",
+        "Tonfallstufen"
+      ]
+    ],
+    "MOMAT": [
+      [
+        "4,69 × 10⁶",
+        "CiM-Simulation · Beschleunigung"
+      ],
+      [
+        "3,32 μJ",
+        "Energie / 100 Anfr."
+      ],
+      [
+        "223,2k",
+        "Datensatzumfang"
+      ]
+    ]
+  },
+  "profiles": {
+    "GitHub": "https://github.com/jianzhiy666-alt",
+    "Scholar": "https://scholar.google.com/citations?user=HbSKj2oAAAAJ"
+  },
+  "cofirstLabel": "Co-Erstautor",
+  "cofirst": [
+    "MOMAT",
+    "LLM-as-Judge",
+    "Tone Matters"
+  ],
+  "experience": [
+    "2026.06 — 2026.09 · Institute of Automation, Chinese Academy of Sciences · Forschungspraktikant",
+    "Sommer 2025 · Beijing Certificate Authority · Praktikant Backend-Debugging",
+    "2025 · Kean University · Austauschstudent · Undergraduate Research Assistant (Prof. Boyang Li)",
+    "2023 — 2024 · Ningbo Jiayin Technology · Praktikant",
+    "2023 — Heute · Wenzhou-Kean University · Informatikstudent (seit 2023)"
+  ],
+  "projects": [
+    "AI Poker Arena — Sprachmodell-Agenten treten im Texas Hold’em gegeneinander an; menschliche Spieler können beitreten und Reads live verfolgen.",
+    "TOTP-Mehrfaktor-Authentifizierung — Zeitbasiertes Einmalpasswort-System mit QR-Registrierung, Recovery-Codes, temporären Sperren und Audit-Logs.",
+    "WeChatBot Assistant — Konversationsassistent-Prototyp für Fragen und Aufgaben direkt innerhalb von WeChat.",
+    "Fitnessstudio-Verwaltung — Getrennte Oberflächen geben Personal und Mitgliedern jeweils passende Arbeitsabläufe."
+  ]
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>MOMAT · Zhiyuan Jiang</title>
+  <meta name="description" content="Wie schützt man quantisierte Modelle mit wenig Energie? MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="./index.html">Start</a>
+        <a aria-current="page" href="./research.html">Forschung</a>
+        <a href="./experience.html">Werdegang</a>
+        <a href="./projects.html">Projekte</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Sprache wechseln (aktuell: Deutsch)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">DE</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/momat.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/momat.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../momat.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/momat.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/momat.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/momat.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="de" lang="de" href="./momat.html" aria-current="true">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/momat.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Farbthema wechseln" title="Farbthema wechseln">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main" tabindex="-1" data-paper="momat" class="study momat">
+      <div class="study-banner"><div class="container">
+        <span class="study-art" aria-hidden="true"></span>
+        <div class="study-venue"><a href="./research.html#momat">← Forschung</a><span>Elsevier · Eingereicht</span></div>
+        <h1 lang="en">MOMAT<span>Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</span></h1>
+        <p class="byline" lang="en">Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin <small lang="de">* Gleicher Beitrag</small></p>
+        <nav class="study-actions" aria-label="MOMAT">
+          <a href="#experiment">Interaktive Demo ↓</a><a href="#figures">Abbildungen</a><a href="https://arxiv.org/pdf/2610.01058" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          <a href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+          <a href="#citation">BibTeX</a>
+        </nav>
+      </div></div>
+      <div class="container">
+        <section class="study-summary">
+          <h2>Wie schützt man quantisierte Modelle mit wenig Energie?</h2><p>Präsentiert MOMAT, ein hardwaregestütztes Jailbreak-Abwehrsystem für Edge-quantisierte LLMs mit domänenlokalem Multi-Atlas-RAG, MoE-Detektor, CiM-Beschleunigung und 223,2k-Datensatz.</p>
+        </section>
+        <section id="experiment" aria-label="Interaktive Demo">
+          <div class="experiment embedded" id="demo-momat">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-momat-overview.webp" alt="Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung." loading="lazy"><img src="../assets/fig-momat-heatmap.webp" alt="Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8)." loading="lazy" hidden></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">Hardware-gestützte Jailbreak-Abwehr für Edge-quantisierte LLMs mit Multi-Atlas-RAG, MoE-Detektor und Compute-in-Memory.</p>
+                
+              <div class="momat-tabs" role="group" aria-label="MOMAT-Module">
+                <button type="button" class="momat-tab is-selected" data-momat="0"><span class="tab-kicker">01 Abruf</span><span class="tab-val">Multi-Atlas-RAG</span></button>
+            <button type="button" class="momat-tab" data-momat="1"><span class="tab-kicker">02 Schutz</span><span class="tab-val">MoE-Detektor</span></button>
+            <button type="button" class="momat-tab" data-momat="2"><span class="tab-kicker">03 Hardware</span><span class="tab-val">CiM-Engine</span></button>
+              </div>
+
+              <div class="mini-stats-row">
+                <div class="mini-stat"><strong>4,69 × 10⁶</strong><span>CiM-Simulation · Beschleunigung</span></div>
+            <div class="mini-stat"><strong>3,32 μJ</strong><span>Energie / 100 Anfr.</span></div>
+            <div class="mini-stat"><strong>223,2k</strong><span>Datensatzumfang</span></div>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="momat-title">01 · Domänenlokales Multi-Atlas-RAG</strong>
+                  <span class="mono-tag" id="momat-tag">223,2k-Sicherheitsdatensatz</span>
+                </div>
+                <p id="momat-desc">Ordnet schädliche und harmlose Prompts in semantische Atlanten ein und verhindert Informationsverlust in großen Datenbanken.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">Co-Erstautor* · cs.CR</span>
+                <a href="#figures" class="section-link">Abbildungen ↓</a></div>
+            </div>
+          </div>
+        </section>
+        
+        <section id="figures" class="study-figures"><h2>Abbildungen</h2>
+          <div class="plates"><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung.">
+        <img loading="lazy" src="../assets/fig-momat-overview.webp" alt="Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung.">
+      </button><figcaption>Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8).">
+        <img loading="lazy" src="../assets/fig-momat-heatmap.webp" alt="Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8).">
+      </button><figcaption>Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8).</figcaption></figure></div>
+        </section>
+        <section class="citation" id="citation">
+          <div class="bibtex-drawer"><div class="drawer-bar">
+          <h2>BibTeX</h2><button type="button" class="copy-bib">BibTeX kopieren</button>
+          </div><pre><code>@misc{li2026momatmixturemultipleatlases,
+  title = {MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs},
+  author = {Boyang Li and Bingyu Shen and Weihao Hong and Zhiyuan Jiang and Xinlei Guan and Yan Ma and Miles Q. Li and Yi Sheng and Ruiyang Qin},
+  year = {2026},
+  eprint = {2610.01058},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url = {https://arxiv.org/abs/2610.01058}
+}</code></pre></div>
+        </section>
+        <nav class="study-links"><a href="./research.html#momat">← Forschung</a><a href="./tone-matters.html">Nächste Studie <b lang="en">Tone Matters</b> →</a></nav>
+      </div>
+    </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">Nach oben ↑</a>
+  </footer>
+</body>
+</html>

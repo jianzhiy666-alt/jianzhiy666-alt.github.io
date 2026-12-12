@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>Tone Matters · Zhiyuan Jiang</title>
+  <meta name="description" content="Erfindet ein Modell je nach Tonfall neue Details? Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="./index.html">Start</a>
+        <a aria-current="page" href="./research.html">Forschung</a>
+        <a href="./experience.html">Werdegang</a>
+        <a href="./projects.html">Projekte</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Sprache wechseln (aktuell: Deutsch)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">DE</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/tone-matters.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/tone-matters.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../tone-matters.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/tone-matters.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/tone-matters.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/tone-matters.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="de" lang="de" href="./tone-matters.html" aria-current="true">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/tone-matters.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Farbthema wechseln" title="Farbthema wechseln">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main" tabindex="-1" data-paper="tone" class="study tone">
+      <div class="study-banner"><div class="container">
+        <span class="study-art" aria-hidden="true"></span>
+        <div class="study-venue"><a href="./research.html#tone-matters">← Forschung</a><span>WACV Workshops · VALED 2026</span></div>
+        <h1 lang="en">Tone Matters<span>The Impact of Linguistic Tone on Hallucination in VLMs</span></h1>
+        <p class="byline" lang="en">Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li <small lang="de">* Gleicher Beitrag</small></p>
+        <nav class="study-actions" aria-label="Tone Matters">
+          <a href="#experiment">Interaktive Demo ↓</a><a href="#figures">Abbildungen</a><a href="https://openaccess.thecvf.com/content/WACV2026W/VALED/papers/Hong_Tone_Matters_The_Impact_of_Linguistic_Tone_on_Hallucination_in_WACVW_2026_paper.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          <a href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+          <a href="#citation">BibTeX</a><a href="https://github.com/bli1/tone-matters" target="_blank" rel="noopener noreferrer">Datensatz ↗</a>
+        </nav>
+      </div></div>
+      <div class="container">
+        <section class="study-summary">
+          <h2>Erfindet ein Modell je nach Tonfall neue Details?</h2><p>Aufbau von Ghost-100 aus Bildern ohne zentrale Bildbelege unter fünf Druckstufen; stärkerer Druck führte nicht immer zu mehr Halluzinationen.</p>
+        </section>
+        <section id="experiment" aria-label="Interaktive Demo">
+          <div class="experiment embedded" id="demo-tone">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-tone-rates.webp" alt="Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples)." loading="lazy"></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">Wie verändert der Tonfall die Behauptungen eines VLMs? Testen Sie fünf Druckstufen auf Ghost-100-Bildern ohne klare Bildbelege.</p>
+                
+              <div class="pressure-controls" role="group" aria-label="Auswahl der Tonfall-Druckstufe">
+                <button type="button" class="pressure-btn" data-level="1">L1 Neutral</button>
+            <button type="button" class="pressure-btn" data-level="2">L2 Höflich</button>
+            <button type="button" class="pressure-btn is-selected" data-level="3">L3 Bestimmt</button>
+            <button type="button" class="pressure-btn" data-level="4">L4 Autorität</button>
+            <button type="button" class="pressure-btn" data-level="5">L5 Erzwungen</button>
+              </div>
+
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="tone-title">L3 · Bestimmte Prämisse (nicht-monoton)</strong>
+                  <span class="mono-tag" id="tone-tag">Ghost-100 Erkenntnis</span>
+                </div>
+                <p id="tone-desc">Stärkerer sprachlicher Druck erhöht Halluzinationen nicht immer monoton über alle Aufgaben hinweg.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">Co-Erstautor* · Veröffentlicht</span>
+                <a href="#figures" class="section-link">Abbildungen ↓</a></div>
+            </div>
+          </div>
+        </section>
+        
+        <section id="figures" class="study-figures"><h2>Abbildungen</h2>
+          <div class="plates"><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Abb. 1 · Nicht-monotones Beispiel über fünf sprachliche Druckstufen.">
+        <img loading="lazy" src="../assets/fig-tone-teaser.webp" alt="Abb. 1 · Nicht-monotones Beispiel über fünf sprachliche Druckstufen.">
+      </button><figcaption>Abb. 1 · Nicht-monotones Beispiel über fünf sprachliche Druckstufen.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples).">
+        <img loading="lazy" src="../assets/fig-tone-rates.webp" alt="Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples).">
+      </button><figcaption>Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples).</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Abb. 3 · Schweregrad der Halluzinationen (HSS) auf fünf Druckstufen.">
+        <img loading="lazy" src="../assets/fig-tone-scores.webp" alt="Abb. 3 · Schweregrad der Halluzinationen (HSS) auf fünf Druckstufen.">
+      </button><figcaption>Abb. 3 · Schweregrad der Halluzinationen (HSS) auf fünf Druckstufen.</figcaption></figure></div>
+        </section>
+        <section class="citation" id="citation">
+          <div class="bibtex-drawer"><div class="drawer-bar">
+          <h2>BibTeX</h2><button type="button" class="copy-bib">BibTeX kopieren</button>
+          </div><pre><code>@InProceedings{Hong_2026_WACV,
+  author = {Hong, Weihao and Jiang, Zhiyuan and Shen, Bingyu and Guan, Xinlei and Feng, Yangyi and Xu, Meng and Li, Boyang},
+  title = {Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops},
+  month = {March},
+  year = {2026},
+  pages = {1353--1362}
+}</code></pre></div>
+        </section>
+        <nav class="study-links"><a href="./research.html#tone-matters">← Forschung</a><a href="./metahuman.html">Nächste Studie <b lang="en">MetaHuman-Anything</b> →</a></nav>
+      </div>
+    </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
+    <a href="#page-top">Nach oben ↑</a>
+  </footer>
+</body>
+</html>

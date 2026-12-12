@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>MetaHuman-Anything · Zhiyuan Jiang</title>
+  <meta name="description" content="사진 한 장으로 편집 가능한 디지털 휴먼을 만들 수 있을까? MetaHuman-Anything: Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="주 내비게이션">
+        <a href="./index.html">홈</a>
+        <a aria-current="page" href="./research.html">연구</a>
+        <a href="./experience.html">경력</a>
+        <a href="./projects.html">프로젝트</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="언어 전환 (현재: 한국어)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">KO</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/metahuman.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/metahuman.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../metahuman.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/metahuman.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="ko" lang="ko" href="./metahuman.html" aria-current="true">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/metahuman.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/metahuman.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/metahuman.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="색상 테마 전환" title="색상 테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main" tabindex="-1" data-paper="mh" class="study mh">
+      <div class="study-banner"><div class="container">
+        <span class="study-art" aria-hidden="true"></span>
+        <div class="study-venue"><a href="./research.html#metahuman">← 연구</a><span>ICLR 심사 중</span></div>
+        <h1 lang="en">MetaHuman-Anything<span>Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting</span></h1>
+        
+        <nav class="study-actions" aria-label="MetaHuman-Anything">
+          <a href="#experiment">데모 ↓</a><a href="#figures">논문 그림</a>
+        </nav>
+      </div></div>
+      <div class="container">
+        <section class="study-summary">
+          <h2>사진 한 장으로 편집 가능한 디지털 휴먼을 만들 수 있을까?</h2><p>단일 인물 사진에서 Unreal Engine 내 편집 가능한 MetaHuman 캐릭터를 생성합니다. VLM이 현재 렌더링과 목표 사진을 비교해 얼굴 파라미터 변화를 예측하고 다음 렌더링으로 반복 정제하며, 2,000명의 15,000개 상태-렌더 쌍 코퍼스를 구축했습니다.</p>
+        </section>
+        <section id="experiment" aria-label="데모">
+          <div class="experiment embedded" id="demo-mh">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-mh-3.webp" alt="런던 초상화 4개. 머리와 피부는 예시용이며 정량 평가에서는 모든 방법에 동일한 외관을 적용했습니다." loading="lazy"><img src="../assets/fig-mh-2.webp" alt="얼굴을 비교하고 매개변수를 업데이트한 뒤 대리 렌더러로 미리 봅니다." loading="lazy" hidden><img src="../assets/fig-mh-1.webp" alt="메시 변환과 MetaHuman 직접 편집 비교." loading="lazy" hidden><img src="../assets/fig-mh-4.webp" alt="102장 중 91장에서 MICA를 앞섰으며 평균 UE ID-Sim은 0.0747에서 0.1631로 상승했습니다." loading="lazy" hidden></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">단일 인물 사진에서 Unreal Engine 내 편집 가능한 얼굴 모델을 생성합니다. 각 단계를 클릭해 폐루프 보정 구조를 확인하세요.</p>
+                
+              <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything 폐루프 파이프라인">
+                <button type="button" class="loop-node is-selected" data-stage="0">
+              <span class="node-step">01</span>
+              <span class="node-name">인물 사진</span>
+              <span class="node-sub">단일 입력</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="1">
+              <span class="node-step">02</span>
+              <span class="node-name">VLM 추론</span>
+              <span class="node-sub">Reasoning</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="2">
+              <span class="node-step">03</span>
+              <span class="node-name">파라미터 예측</span>
+              <span class="node-sub">상태 조건부</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="3">
+              <span class="node-step">04</span>
+              <span class="node-name">미리보기</span>
+              <span class="node-sub">↺</span>
+            </button>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="stage-title">01 · 단일 인물 사진 입력</strong>
+                  <span class="mono-tag" id="stage-tag">외부 통제 테스트 포트레이트 102장</span>
+                </div>
+                <p id="stage-desc">다중 시점 촬영 없이 단일 인물 사진에서 얼굴 구조 사전 정보를 추출해 편집 가능한 엔진 네이티브 파라미터 공간으로 매핑합니다.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">+118.2% ArcFace · 15,000 쌍</span>
+                <a href="#figures" class="section-link">논문 그림 ↓</a></div>
+            </div>
+          </div>
+        </section>
+        <dl class="outcomes"><div><dt>+118.2%</dt><dd>최종 UE 렌더링 기준 최강 베이스라인 대비 ArcFace 정체성 유사도 상대 향상률</dd></div><div><dt>15,000</dt><dd>상태-렌더 학습 쌍</dd></div><div><dt>2,000</dt><dd>아이덴티티</dd></div><div><dt>102</dt><dd>동일 외관 조건 외부 테스트 인물 사진</dd></div></dl>
+        <section id="figures" class="study-figures"><h2>논문 그림</h2>
+          <div class="plates"><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 메시 변환과 MetaHuman 직접 편집 비교.">
+        <img loading="lazy" src="../assets/fig-mh-1.webp" alt="Fig. 1 · 메시 변환과 MetaHuman 직접 편집 비교.">
+      </button><figcaption>Fig. 1 · 메시 변환과 MetaHuman 직접 편집 비교.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 얼굴을 비교하고 매개변수를 업데이트한 뒤 대리 렌더러로 미리 봅니다.">
+        <img loading="lazy" src="../assets/fig-mh-2.webp" alt="Fig. 2 · 얼굴을 비교하고 매개변수를 업데이트한 뒤 대리 렌더러로 미리 봅니다.">
+      </button><figcaption>Fig. 2 · 얼굴을 비교하고 매개변수를 업데이트한 뒤 대리 렌더러로 미리 봅니다.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 3 · 런던 초상화 4개. 머리와 피부는 예시용이며 정량 평가에서는 모든 방법에 동일한 외관을 적용했습니다.">
+        <img loading="lazy" src="../assets/fig-mh-3.webp" alt="Fig. 3 · 런던 초상화 4개. 머리와 피부는 예시용이며 정량 평가에서는 모든 방법에 동일한 외관을 적용했습니다.">
+      </button><figcaption>Fig. 3 · 런던 초상화 4개. 머리와 피부는 예시용이며 정량 평가에서는 모든 방법에 동일한 외관을 적용했습니다.</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · 102장 중 91장에서 MICA를 앞섰으며 평균 UE ID-Sim은 0.0747에서 0.1631로 상승했습니다.">
+        <img loading="lazy" src="../assets/fig-mh-4.webp" alt="Fig. 4 · 102장 중 91장에서 MICA를 앞섰으며 평균 UE ID-Sim은 0.0747에서 0.1631로 상승했습니다.">
+      </button><figcaption>Fig. 4 · 102장 중 91장에서 MICA를 앞섰으며 평균 UE ID-Sim은 0.0747에서 0.1631로 상승했습니다.</figcaption></figure></div>
+        </section>
+        
+        <nav class="study-links"><a href="./research.html#metahuman">← 연구</a><a href="./llm-judge.html">다음 논문 <b lang="en">LLM-as-Judge</b> →</a></nav>
+      </div>
+    </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    <a class="scan-source" href="../assets/scan-license.txt">Infinite · Lee Perry-Smith · CC BY 3.0</a>
+    <a href="#page-top">맨 위로 ↑</a>
+  </footer>
+</body>
+</html>

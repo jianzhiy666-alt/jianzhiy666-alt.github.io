@@ -2,18 +2,28 @@
 <html lang="zh-TW">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
   <title>研究 · Zhiyuan Jiang</title>
   <meta name="description" content="Zhiyuan Jiang，Kean University 電腦科學大學部學生，研究方向為可信多模態模型、量化大型語言模型安全與數位人建模。代表工作包含 Tone Matters、LLM-as-Judge、MetaHuman-Anything 與 MOMAT。">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-style='italic' text-anchor='middle' fill='%23F8FAFC'%3Ezj%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
   <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main">跳至正文</a>
@@ -22,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./index.html">
-        <span class="brand-mark" aria-hidden="true">ZJ</span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>Zhiyuan Jiang</span>
       </a>
 
@@ -40,7 +50,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
-            <span class="lang-current">繁體中文</span>
+            <span class="lang-current">繁</span>
             <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6"></path>
             </svg>
@@ -101,14 +111,17 @@
 
     <section class="section no-border container" aria-labelledby="research-title">
       <!-- MetaHuman-Anything -->
-      <article class="spotlight reveal">
+      <article id="metahuman" class="spotlight reveal">
         <div class="spotlight-main">
+          <div class="study-intro">
           <div class="spotlight-meta">
             <span class="mono-badge">ICLR 在投</span>
             <span class="mono-tag">數位人建模 · Unreal Engine · VLM 引導閉環</span>
           </div>
-          <h2>MetaHuman-Anything：<span>視覺語言引導的數位人臉部建模</span></h2>
+          <h2><a href="./metahuman.html">MetaHuman-Anything <span>視覺語言引導的數位人臉部建模</span></a></h2>
           <p>從單張肖像出發，在 Unreal Engine 中產生並迭代調整可編輯的 MetaHuman 角色。視覺語言模型比對目前渲染與目標肖像，預測臉部參數變化，再將下一輪渲染送回模型繼續細化。資料集在 2,000 個身份上配對了 15,000 組引擎原生參數狀態與渲染結果。</p>
+          <a class="paper-more" href="./metahuman.html">研究詳情 ↗</a>
+          </div>
 
           <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything 閉環流程">
             <button type="button" class="loop-node is-selected" data-stage="0">
@@ -131,8 +144,8 @@
             <span class="loop-arrow" aria-hidden="true">→</span>
             <button type="button" class="loop-node" data-stage="3">
               <span class="node-step">04</span>
-              <span class="node-name">UE 渲染</span>
-              <span class="node-sub">閉環回饋 ↺</span>
+              <span class="node-name">預覽</span>
+              <span class="node-sub">↺</span>
             </button>
           </div>
 
@@ -145,6 +158,36 @@
           </div>
         </div>
 
+        <div class="study-gallery">
+          <div class="study-select" role="group" aria-label="MetaHuman-Anything">
+            <button type="button" aria-pressed="true" aria-controls="mh-fig-3">肖像比較</button><button type="button" aria-pressed="false" aria-controls="mh-fig-2">方法</button><button type="button" aria-pressed="false" aria-controls="mh-fig-1">兩條路線</button><button type="button" aria-pressed="false" aria-controls="mh-fig-4">相似度</button>
+          </div>
+          <div aria-live="polite">
+          <figure id="mh-fig-3">
+            <button class="pub-figure-btn" type="button" data-caption="四組倫敦肖像。最右欄的髮型與膚色僅供展示，量化評估採用相同的固定外觀。">
+              <img src="../assets/fig-mh-3.webp" alt="四組倫敦肖像。最右欄的髮型與膚色僅供展示，量化評估採用相同的固定外觀。" loading="eager">
+            </button>
+            <figcaption><b>Fig. 3</b> 四組倫敦肖像。最右欄的髮型與膚色僅供展示，量化評估採用相同的固定外觀。</figcaption>
+          </figure>
+          <figure id="mh-fig-2" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="推理器比對人臉，參數預測模組更新參數，代理渲染器產生下一輪預覽。">
+              <img src="../assets/fig-mh-2.webp" alt="推理器比對人臉，參數預測模組更新參數，代理渲染器產生下一輪預覽。" loading="lazy">
+            </button>
+            <figcaption><b>Fig. 2</b> 推理器比對人臉，參數預測模組更新參數，代理渲染器產生下一輪預覽。</figcaption>
+          </figure>
+          <figure id="mh-fig-1" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="比較網格轉換與直接編輯 MetaHuman 原生參數兩條路線。">
+              <img src="../assets/fig-mh-1.webp" alt="比較網格轉換與直接編輯 MetaHuman 原生參數兩條路線。" loading="lazy">
+            </button>
+            <figcaption><b>Fig. 1</b> 比較網格轉換與直接編輯 MetaHuman 原生參數兩條路線。</figcaption>
+          </figure>
+          <figure id="mh-fig-4" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="102 張肖像中有 91 張得分超過 MICA。平均 UE ID-Sim 從 0.0747 提升至 0.1631。">
+              <img src="../assets/fig-mh-4.webp" alt="102 張肖像中有 91 張得分超過 MICA。平均 UE ID-Sim 從 0.0747 提升至 0.1631。" loading="lazy">
+            </button>
+            <figcaption><b>Fig. 4</b> 102 張肖像中有 91 張得分超過 MICA。平均 UE ID-Sim 從 0.0747 提升至 0.1631。</figcaption>
+          </figure></div>
+        </div>
         <div class="spotlight-metrics">
           <div class="metric-row">
             <strong class="metric-num" data-count="118.2" data-decimals="1" data-prefix="+" data-suffix="%">+118.2%</strong>
@@ -169,37 +212,29 @@
       <div id="papers">
         <h2 class="subsection-heading reveal">論文</h2>
         <ol class="pub-list">
-          <li class="pub-item reveal">
+          <li id="momat" class="pub-item momat reveal">
             <div class="pub-aside">
               <span class="pub-year">2026</span>
-              <span class="pub-role">同等貢獻作者*</span>
+              <span class="pub-role">共同第一作者*</span>
             </div>
             <div class="pub-content">
-              <h4 id="momat">
-                <a href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">
-                  MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs
-                </a>
-              </h4>
-              <p class="pub-authors">
-                Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin
-              </p>
+              <h4><a href="./momat.html">MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</a></h4>
+              <p class="pub-authors">Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin</p>
               <p class="pub-venue">arXiv:2610.01058 · Elsevier 在投</p>
               <p class="pub-abstract">針對邊緣端量化大型語言模型（qLLMs）提出硬體增強越獄防禦框架 MOMAT，結合分域多圖譜檢索（Multi-Atlas RAG）、輕量 MoE 偵測器與存內計算（CiM）加速，在維持防禦效果的同時大幅降低延遲與能耗，並建構 223.2k 樣本資料集。</p>
-              <div class="pub-figures">
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。">
-                    <img src="../assets/fig-momat-overview.webp" loading="lazy" alt="圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。">
-                  </button>
-                  <figcaption>圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。</figcaption>
-                </figure>
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。">
-                    <img src="../assets/fig-momat-heatmap.webp" loading="lazy" alt="圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。">
-                  </button>
-                  <figcaption>圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。</figcaption>
-                </figure>
-              </div>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。">
+                  <img src="../assets/fig-momat-overview.webp" loading="lazy" alt="圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。">
+                </button>
+                <figcaption>圖 1 · 離線分域多圖譜建構與線上存內計算 MoE 越獄偵測架構總覽。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。">
+                  <img src="../assets/fig-momat-heatmap.webp" loading="lazy" alt="圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。">
+                </button>
+                <figcaption>圖 2 · 量化 Llama2-7B (W4A8) 下各防禦方法的攻擊成功率（ASR）熱力圖對比。</figcaption>
+              </figure></div>
               <div class="pub-actions">
+                <a class="action-chip paper-more" href="./momat.html">研究詳情 ↗</a>
                 <a class="action-chip" href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">論文</a>
                 <a class="action-chip" href="https://arxiv.org/pdf/2610.01058" target="_blank" rel="noopener noreferrer">PDF</a>
                 <button type="button" class="action-chip bibtex-toggle" data-citation="momat" aria-expanded="false" aria-controls="bib-momat">BibTeX</button>
@@ -223,37 +258,34 @@
             </div>
           </li>
 
-          <li class="pub-item reveal">
+          <li id="llm-judge" class="pub-item judge reveal">
             <div class="pub-aside">
               <span class="pub-year">2026</span>
               <span class="pub-role">共同第一作者*</span>
             </div>
             <div class="pub-content">
-              <h4 id="llm-judge">
-                <a href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">
-                  LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models
-                </a>
-              </h4>
-              <p class="pub-authors">
-                <strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li
-              </p>
+              <h4><a href="./llm-judge.html">LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models</a></h4>
+              <p class="pub-authors"><strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li</p>
               <p class="pub-venue">arXiv:2604.18803 · ACM 在投</p>
               <p class="pub-abstract">將 Ghost-100 擴展至 800 張圖片與八類任務，在九個開放權重模型上以 H-Rate 衡量幻覺發生率，以 H-Score 衡量幻覺嚴重程度。</p>
-              <div class="pub-figures">
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。">
-                    <img src="../assets/fig-judge-overview.webp" loading="lazy" alt="圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。">
-                  </button>
-                  <figcaption>圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。</figcaption>
-                </figure>
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。">
-                    <img src="../assets/fig-judge-hrate.webp" loading="lazy" alt="圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。">
-                  </button>
-                  <figcaption>圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。</figcaption>
-                </figure>
-              </div>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。">
+                  <img src="../assets/fig-judge-overview.webp" loading="lazy" alt="圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。">
+                </button>
+                <figcaption>圖 1 · 800 張圖像 Ghost-100 三階段校驗流程與五級語氣施壓評測管線。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。">
+                  <img src="../assets/fig-judge-hrate.webp" loading="lazy" alt="圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。">
+                </button>
+                <figcaption>圖 4 · 9 個開放權重視覺語言模型隨語氣強度變化的幻覺發生率（H-Rate）曲線。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="圖 4 · 九個模型的幻覺嚴重程度（H-Score，1–5 分）。">
+                  <img src="../assets/fig-judge-hscore.webp" loading="lazy" alt="圖 4 · 九個模型的幻覺嚴重程度（H-Score，1–5 分）。">
+                </button>
+                <figcaption>圖 4 · 九個模型的幻覺嚴重程度（H-Score，1–5 分）。</figcaption>
+              </figure></div>
               <div class="pub-actions">
+                <a class="action-chip paper-more" href="./llm-judge.html">研究詳情 ↗</a>
                 <a class="action-chip" href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">論文</a>
                 <a class="action-chip" href="https://arxiv.org/pdf/2604.18803" target="_blank" rel="noopener noreferrer">PDF</a>
                 <button type="button" class="action-chip bibtex-toggle" data-citation="judge" aria-expanded="false" aria-controls="bib-judge">BibTeX</button>
@@ -277,37 +309,34 @@
             </div>
           </li>
 
-          <li class="pub-item reveal">
+          <li id="tone-matters" class="pub-item tone reveal">
             <div class="pub-aside">
               <span class="pub-year">2026</span>
               <span class="pub-role">共同第一作者*</span>
             </div>
             <div class="pub-content">
-              <h4 id="tone-matters">
-                <a href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">
-                  Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs
-                </a>
-              </h4>
-              <p class="pub-authors">
-                Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li
-              </p>
+              <h4><a href="./tone-matters.html">Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs</a></h4>
+              <p class="pub-authors">Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li</p>
               <p class="pub-venue">WACV Workshops · VALED 2026（pp. 1353–1362）</p>
               <p class="pub-abstract">建構了缺失關鍵視覺證據的 Ghost-100 基準，並在五種語氣壓力下評測視覺語言模型；結果顯示施壓越強並不總是導致幻覺越多。</p>
-              <div class="pub-figures is-even">
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="圖 1 · 門禁卡案例：五個提問語氣等級下的非單調幻覺變化範例。">
-                    <img src="../assets/fig-tone-teaser.webp" loading="lazy" alt="圖 1 · 門禁卡案例：五個提問語氣等級下的非單調幻覺變化範例。">
-                  </button>
-                  <figcaption>圖 1 · 門禁卡案例：五個提問語氣等級下的非單調幻覺變化範例。</figcaption>
-                </figure>
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="圖 2 · 3,000 組圖像-語氣樣本上幻覺率隨提示壓力的非單調回應趨勢。">
-                    <img src="../assets/fig-tone-rates.webp" loading="lazy" alt="圖 2 · 3,000 組圖像-語氣樣本上幻覺率隨提示壓力的非單調回應趨勢。">
-                  </button>
-                  <figcaption>圖 2 · 3,000 組圖像-語氣樣本上幻覺率隨提示壓力的非單調回應趨勢。</figcaption>
-                </figure>
-              </div>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="圖 1 · 門禁卡案例：五個提問語氣等級下的非單調幻覺變化範例。">
+                  <img src="../assets/fig-tone-teaser.webp" loading="lazy" alt="圖 1 · 門禁卡案例：五個提問語氣等級下的非單調幻覺變化範例。">
+                </button>
+                <figcaption>圖 1 · 門禁卡案例：五個提問語氣等級下的非單調幻覺變化範例。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="圖 2 · 3,000 組圖像-語氣樣本上幻覺率隨提示壓力的非單調回應趨勢。">
+                  <img src="../assets/fig-tone-rates.webp" loading="lazy" alt="圖 2 · 3,000 組圖像-語氣樣本上幻覺率隨提示壓力的非單調回應趨勢。">
+                </button>
+                <figcaption>圖 2 · 3,000 組圖像-語氣樣本上幻覺率隨提示壓力的非單調回應趨勢。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="圖 3 · 五級提示壓力下的幻覺嚴重程度（HSS）。">
+                  <img src="../assets/fig-tone-scores.webp" loading="lazy" alt="圖 3 · 五級提示壓力下的幻覺嚴重程度（HSS）。">
+                </button>
+                <figcaption>圖 3 · 五級提示壓力下的幻覺嚴重程度（HSS）。</figcaption>
+              </figure></div>
               <div class="pub-actions">
+                <a class="action-chip paper-more" href="./tone-matters.html">研究詳情 ↗</a>
                 <a class="action-chip" href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">論文</a>
                 <a class="action-chip" href="https://openaccess.thecvf.com/content/WACV2026W/VALED/papers/Hong_Tone_Matters_The_Impact_of_Linguistic_Tone_on_Hallucination_in_WACVW_2026_paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
                 <a class="action-chip" href="https://github.com/bli1/tone-matters" target="_blank" rel="noopener noreferrer">資料集</a>
@@ -336,6 +365,7 @@
   </main>
   <footer class="site-footer container">
     <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
     <a href="#page-top">回到頂部 ↑</a>
   </footer>
 </body>

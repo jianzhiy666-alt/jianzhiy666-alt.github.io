@@ -2,18 +2,28 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
   <title>Forschung · Zhiyuan Jiang</title>
   <meta name="description" content="Zhiyuan Jiang, Informatikstudent an der Kean University. Forschung zu Vision-Language-Modellen, Jailbreak-Abwehr quantisierter LLMs (MOMAT) und digitalen Menschen.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-style='italic' text-anchor='middle' fill='%23F8FAFC'%3Ezj%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
   <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -22,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./index.html">
-        <span class="brand-mark" aria-hidden="true">ZJ</span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>Zhiyuan Jiang</span>
       </a>
 
@@ -40,7 +50,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
-            <span class="lang-current">Deutsch</span>
+            <span class="lang-current">DE</span>
             <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6"></path>
             </svg>
@@ -101,14 +111,17 @@
 
     <section class="section no-border container" aria-labelledby="research-title">
       <!-- MetaHuman-Anything -->
-      <article class="spotlight reveal">
+      <article id="metahuman" class="spotlight reveal">
         <div class="spotlight-main">
+          <div class="study-intro">
           <div class="spotlight-meta">
             <span class="mono-badge">ICLR · Eingereicht</span>
             <span class="mono-tag">Digitale Menschen · Unreal Engine · VLM-Feedbackschleife</span>
           </div>
-          <h2>MetaHuman-Anything: <span>VLM-gestützte Gesichtsmodellierung</span></h2>
+          <h2><a href="./metahuman.html">MetaHuman-Anything <span>VLM-gestützte Gesichtsmodellierung</span></a></h2>
           <p>Wir wandeln Porträts in editierbare MetaHuman-Charaktere um. Ein VLM bewertet das aktuelle Rendering, schlägt Parameteränderungen vor und verfeinert iterativ auf Basis von 15.000 Paaren über 2.000 Identitäten.</p>
+          <a class="paper-more" href="./metahuman.html">Zur Studie ↗</a>
+          </div>
 
           <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything Pipeline-Stufen">
             <button type="button" class="loop-node is-selected" data-stage="0">
@@ -131,8 +144,8 @@
             <span class="loop-arrow" aria-hidden="true">→</span>
             <button type="button" class="loop-node" data-stage="3">
               <span class="node-step">04</span>
-              <span class="node-name">UE-Render</span>
-              <span class="node-sub">MetaHuman ↺</span>
+              <span class="node-name">Vorschau</span>
+              <span class="node-sub">↺</span>
             </button>
           </div>
 
@@ -145,6 +158,36 @@
           </div>
         </div>
 
+        <div class="study-gallery">
+          <div class="study-select" role="group" aria-label="MetaHuman-Anything">
+            <button type="button" aria-pressed="true" aria-controls="mh-fig-3">Porträts</button><button type="button" aria-pressed="false" aria-controls="mh-fig-2">Methode</button><button type="button" aria-pressed="false" aria-controls="mh-fig-1">Ansätze</button><button type="button" aria-pressed="false" aria-controls="mh-fig-4">Ähnlichkeit</button>
+          </div>
+          <div aria-live="polite">
+          <figure id="mh-fig-3">
+            <button class="pub-figure-btn" type="button" data-caption="Vier Londoner Porträts. Haut und Haare sind exemplarisch gestaltet. Für die Messung ist das Erscheinungsbild bei allen Verfahren gleich.">
+              <img src="../assets/fig-mh-3.webp" alt="Vier Londoner Porträts. Haut und Haare sind exemplarisch gestaltet. Für die Messung ist das Erscheinungsbild bei allen Verfahren gleich." loading="eager">
+            </button>
+            <figcaption><b>Fig. 3</b> Vier Londoner Porträts. Haut und Haare sind exemplarisch gestaltet. Für die Messung ist das Erscheinungsbild bei allen Verfahren gleich.</figcaption>
+          </figure>
+          <figure id="mh-fig-2" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="Gesichtsvergleich, Parameteränderung und Vorschau mit einem trainierten Renderer.">
+              <img src="../assets/fig-mh-2.webp" alt="Gesichtsvergleich, Parameteränderung und Vorschau mit einem trainierten Renderer." loading="lazy">
+            </button>
+            <figcaption><b>Fig. 2</b> Gesichtsvergleich, Parameteränderung und Vorschau mit einem trainierten Renderer.</figcaption>
+          </figure>
+          <figure id="mh-fig-1" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="Mesh-Konvertierung und direkte Bearbeitung der MetaHuman-Parameter.">
+              <img src="../assets/fig-mh-1.webp" alt="Mesh-Konvertierung und direkte Bearbeitung der MetaHuman-Parameter." loading="lazy">
+            </button>
+            <figcaption><b>Fig. 1</b> Mesh-Konvertierung und direkte Bearbeitung der MetaHuman-Parameter.</figcaption>
+          </figure>
+          <figure id="mh-fig-4" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="Bei 91 von 102 Porträts übertrifft das Modell MICA. Der mittlere UE ID-Sim steigt von 0,0747 auf 0,1631.">
+              <img src="../assets/fig-mh-4.webp" alt="Bei 91 von 102 Porträts übertrifft das Modell MICA. Der mittlere UE ID-Sim steigt von 0,0747 auf 0,1631." loading="lazy">
+            </button>
+            <figcaption><b>Fig. 4</b> Bei 91 von 102 Porträts übertrifft das Modell MICA. Der mittlere UE ID-Sim steigt von 0,0747 auf 0,1631.</figcaption>
+          </figure></div>
+        </div>
         <div class="spotlight-metrics">
           <div class="metric-row">
             <strong class="metric-num" data-count="118.2" data-decimals="1" data-prefix="+" data-suffix="%">+118.2%</strong>
@@ -169,37 +212,29 @@
       <div id="papers">
         <h2 class="subsection-heading reveal">Publikationen</h2>
         <ol class="pub-list">
-          <li class="pub-item reveal">
+          <li id="momat" class="pub-item momat reveal">
             <div class="pub-aside">
               <span class="pub-year">2026</span>
-              <span class="pub-role">Gleicher Beitrag*</span>
+              <span class="pub-role">Co-Erstautor*</span>
             </div>
             <div class="pub-content">
-              <h4 id="momat">
-                <a href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">
-                  MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs
-                </a>
-              </h4>
-              <p class="pub-authors">
-                Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin
-              </p>
+              <h4><a href="./momat.html">MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</a></h4>
+              <p class="pub-authors">Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin</p>
               <p class="pub-venue">arXiv:2610.01058 · Eingereicht bei Elsevier</p>
               <p class="pub-abstract">Präsentiert MOMAT, ein hardwaregestütztes Jailbreak-Abwehrsystem für Edge-quantisierte LLMs mit domänenlokalem Multi-Atlas-RAG, MoE-Detektor, CiM-Beschleunigung und 223,2k-Datensatz.</p>
-              <div class="pub-figures">
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung.">
-                    <img src="../assets/fig-momat-overview.webp" loading="lazy" alt="Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung.">
-                  </button>
-                  <figcaption>Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung.</figcaption>
-                </figure>
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8).">
-                    <img src="../assets/fig-momat-heatmap.webp" loading="lazy" alt="Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8).">
-                  </button>
-                  <figcaption>Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8).</figcaption>
-                </figure>
-              </div>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung.">
+                  <img src="../assets/fig-momat-overview.webp" loading="lazy" alt="Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung.">
+                </button>
+                <figcaption>Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung.</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8).">
+                  <img src="../assets/fig-momat-heatmap.webp" loading="lazy" alt="Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8).">
+                </button>
+                <figcaption>Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8).</figcaption>
+              </figure></div>
               <div class="pub-actions">
+                <a class="action-chip paper-more" href="./momat.html">Zur Studie ↗</a>
                 <a class="action-chip" href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">Paper</a>
                 <a class="action-chip" href="https://arxiv.org/pdf/2610.01058" target="_blank" rel="noopener noreferrer">PDF</a>
                 <button type="button" class="action-chip bibtex-toggle" data-citation="momat" aria-expanded="false" aria-controls="bib-momat">BibTeX</button>
@@ -223,37 +258,34 @@
             </div>
           </li>
 
-          <li class="pub-item reveal">
+          <li id="llm-judge" class="pub-item judge reveal">
             <div class="pub-aside">
               <span class="pub-year">2026</span>
               <span class="pub-role">Co-Erstautor*</span>
             </div>
             <div class="pub-content">
-              <h4 id="llm-judge">
-                <a href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">
-                  LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models
-                </a>
-              </h4>
-              <p class="pub-authors">
-                <strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li
-              </p>
+              <h4><a href="./llm-judge.html">LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models</a></h4>
+              <p class="pub-authors"><strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li</p>
               <p class="pub-venue">arXiv:2604.18803 · Eingereicht bei ACM</p>
               <p class="pub-abstract">Erweitert Ghost-100 auf 800 Bilder und acht Aufgabenkategorien. Über neun Open-Weight-Modelle misst H-Rate die Häufigkeit und H-Score den Schweregrad.</p>
-              <div class="pub-figures">
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Abb. 1 · 800-Bilder-Validierungsworkflow &amp; 5-Stufen-Tonfallrahmen.">
-                    <img src="../assets/fig-judge-overview.webp" loading="lazy" alt="Abb. 1 · 800-Bilder-Validierungsworkflow &amp; 5-Stufen-Tonfallrahmen.">
-                  </button>
-                  <figcaption>Abb. 1 · 800-Bilder-Validierungsworkflow &amp; 5-Stufen-Tonfallrahmen.</figcaption>
-                </figure>
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Abb. 4 · Halluzinationsrate (H-Rate) nach Tonfallstufe über 9 Open-Weight-VLMs.">
-                    <img src="../assets/fig-judge-hrate.webp" loading="lazy" alt="Abb. 4 · Halluzinationsrate (H-Rate) nach Tonfallstufe über 9 Open-Weight-VLMs.">
-                  </button>
-                  <figcaption>Abb. 4 · Halluzinationsrate (H-Rate) nach Tonfallstufe über 9 Open-Weight-VLMs.</figcaption>
-                </figure>
-              </div>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Abb. 1 · 800-Bilder-Validierungsworkflow &amp; 5-Stufen-Tonfallrahmen.">
+                  <img src="../assets/fig-judge-overview.webp" loading="lazy" alt="Abb. 1 · 800-Bilder-Validierungsworkflow &amp; 5-Stufen-Tonfallrahmen.">
+                </button>
+                <figcaption>Abb. 1 · 800-Bilder-Validierungsworkflow &amp; 5-Stufen-Tonfallrahmen.</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Abb. 4 · Halluzinationsrate (H-Rate) nach Tonfallstufe über 9 Open-Weight-VLMs.">
+                  <img src="../assets/fig-judge-hrate.webp" loading="lazy" alt="Abb. 4 · Halluzinationsrate (H-Rate) nach Tonfallstufe über 9 Open-Weight-VLMs.">
+                </button>
+                <figcaption>Abb. 4 · Halluzinationsrate (H-Rate) nach Tonfallstufe über 9 Open-Weight-VLMs.</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Abb. 4 · Schweregrad der Halluzinationen bei neun Modellen (H-Score, 1–5).">
+                  <img src="../assets/fig-judge-hscore.webp" loading="lazy" alt="Abb. 4 · Schweregrad der Halluzinationen bei neun Modellen (H-Score, 1–5).">
+                </button>
+                <figcaption>Abb. 4 · Schweregrad der Halluzinationen bei neun Modellen (H-Score, 1–5).</figcaption>
+              </figure></div>
               <div class="pub-actions">
+                <a class="action-chip paper-more" href="./llm-judge.html">Zur Studie ↗</a>
                 <a class="action-chip" href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">Paper</a>
                 <a class="action-chip" href="https://arxiv.org/pdf/2604.18803" target="_blank" rel="noopener noreferrer">PDF</a>
                 <button type="button" class="action-chip bibtex-toggle" data-citation="judge" aria-expanded="false" aria-controls="bib-judge">BibTeX</button>
@@ -277,37 +309,34 @@
             </div>
           </li>
 
-          <li class="pub-item reveal">
+          <li id="tone-matters" class="pub-item tone reveal">
             <div class="pub-aside">
               <span class="pub-year">2026</span>
               <span class="pub-role">Co-Erstautor*</span>
             </div>
             <div class="pub-content">
-              <h4 id="tone-matters">
-                <a href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">
-                  Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs
-                </a>
-              </h4>
-              <p class="pub-authors">
-                Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li
-              </p>
+              <h4><a href="./tone-matters.html">Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs</a></h4>
+              <p class="pub-authors">Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li</p>
               <p class="pub-venue">WACV Workshops · VALED 2026 (S. 1353–1362)</p>
               <p class="pub-abstract">Aufbau von Ghost-100 aus Bildern ohne zentrale Bildbelege unter fünf Druckstufen; stärkerer Druck führte nicht immer zu mehr Halluzinationen.</p>
-              <div class="pub-figures is-even">
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Abb. 1 · Nicht-monotones Beispiel über fünf sprachliche Druckstufen.">
-                    <img src="../assets/fig-tone-teaser.webp" loading="lazy" alt="Abb. 1 · Nicht-monotones Beispiel über fünf sprachliche Druckstufen.">
-                  </button>
-                  <figcaption>Abb. 1 · Nicht-monotones Beispiel über fünf sprachliche Druckstufen.</figcaption>
-                </figure>
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples).">
-                    <img src="../assets/fig-tone-rates.webp" loading="lazy" alt="Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples).">
-                  </button>
-                  <figcaption>Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples).</figcaption>
-                </figure>
-              </div>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Abb. 1 · Nicht-monotones Beispiel über fünf sprachliche Druckstufen.">
+                  <img src="../assets/fig-tone-teaser.webp" loading="lazy" alt="Abb. 1 · Nicht-monotones Beispiel über fünf sprachliche Druckstufen.">
+                </button>
+                <figcaption>Abb. 1 · Nicht-monotones Beispiel über fünf sprachliche Druckstufen.</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples).">
+                  <img src="../assets/fig-tone-rates.webp" loading="lazy" alt="Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples).">
+                </button>
+                <figcaption>Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples).</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Abb. 3 · Schweregrad der Halluzinationen (HSS) auf fünf Druckstufen.">
+                  <img src="../assets/fig-tone-scores.webp" loading="lazy" alt="Abb. 3 · Schweregrad der Halluzinationen (HSS) auf fünf Druckstufen.">
+                </button>
+                <figcaption>Abb. 3 · Schweregrad der Halluzinationen (HSS) auf fünf Druckstufen.</figcaption>
+              </figure></div>
               <div class="pub-actions">
+                <a class="action-chip paper-more" href="./tone-matters.html">Zur Studie ↗</a>
                 <a class="action-chip" href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">Paper</a>
                 <a class="action-chip" href="https://openaccess.thecvf.com/content/WACV2026W/VALED/papers/Hong_Tone_Matters_The_Impact_of_Linguistic_Tone_on_Hallucination_in_WACVW_2026_paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
                 <a class="action-chip" href="https://github.com/bli1/tone-matters" target="_blank" rel="noopener noreferrer">Datensatz</a>
@@ -336,6 +365,7 @@
   </main>
   <footer class="site-footer container">
     <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
     <a href="#page-top">Nach oben ↑</a>
   </footer>
 </body>

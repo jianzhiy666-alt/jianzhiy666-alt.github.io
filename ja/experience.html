@@ -2,18 +2,28 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
   <title>経歴 · Zhiyuan Jiang</title>
   <meta name="description" content="Kean University コンピュータサイエンス学部生 Zhiyuan Jiang。視覚言語モデルの信頼性評価、量子化 LLM のジェイルブレイク防御（MOMAT）、デジタルヒューマンモデリングを研究。">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-style='italic' text-anchor='middle' fill='%23F8FAFC'%3Ezj%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
   <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main">本文へスキップ</a>
@@ -22,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./index.html">
-        <span class="brand-mark" aria-hidden="true">ZJ</span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>Zhiyuan Jiang</span>
       </a>
 
@@ -40,7 +50,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
-            <span class="lang-current">日本語</span>
+            <span class="lang-current">JA</span>
             <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6"></path>
             </svg>
@@ -117,9 +127,9 @@
             </div>
           </div>
           <div class="exp-media">
-            <button type="button" class="exp-photo-btn" data-caption="中国科学院自動化研究所 · Beijing">
-              <img src="../assets/exp-casia.webp" loading="lazy" alt="中国科学院自動化研究所 · Beijing">
-              <span class="exp-photo-cap">中国科学院自動化研究所 · Beijing</span>
+            <button type="button" class="exp-photo-btn" data-source="https://www.10100.com/article/45052253" data-caption="中国科学院自動化研究所 · Beijing campus">
+              <img src="../assets/exp-casia.webp" loading="lazy" alt="中国科学院自動化研究所 · Beijing campus">
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
             </button>
           </div>
         </li>
@@ -139,9 +149,9 @@
             </div>
           </div>
           <div class="exp-media">
-            <button type="button" class="exp-photo-btn" data-caption="Beijing Certificate Authority (BJCA)">
+            <button type="button" class="exp-photo-btn" data-source="https://www.bsam.com.cn/en/article_177.html" data-caption="Beijing Certificate Authority (BJCA)">
               <img src="../assets/exp-bjca.webp" loading="lazy" alt="Beijing Certificate Authority (BJCA)">
-              <span class="exp-photo-cap">Beijing Certificate Authority (BJCA)</span>
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
             </button>
           </div>
         </li>
@@ -163,7 +173,7 @@
           <div class="exp-media">
             <button type="button" class="exp-photo-btn" data-caption="Kean Hall · Kean University">
               <img src="../assets/exp-kean.webp" loading="lazy" alt="Kean Hall · Kean University">
-              <span class="exp-photo-cap">Kean Hall · Kean University</span>
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
             </button>
           </div>
         </li>
@@ -179,13 +189,12 @@
             <div class="exp-tags">
               <span class="exp-tag">Software Practice</span>
               <span class="exp-tag">Ningbo</span>
-              <span class="exp-tag">2023–2024</span>
             </div>
           </div>
           <div class="exp-media">
-            <button type="button" class="exp-photo-btn" data-caption="寧波佳音科技 · Ningbo Campus">
+            <button type="button" class="exp-photo-btn" data-source="https://www.yyjiayin.com/h-col-101.html" data-caption="寧波佳音科技 · Ningbo Campus">
               <img src="../assets/exp-jiayin.webp" loading="lazy" alt="寧波佳音科技 · Ningbo Campus">
-              <span class="exp-photo-cap">寧波佳音科技 · Ningbo Campus</span>
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
             </button>
           </div>
         </li>
@@ -201,13 +210,12 @@
             <div class="exp-tags">
               <span class="exp-tag">B.S. Computer Science</span>
               <span class="exp-tag">Wenzhou</span>
-              <span class="exp-tag">Class of 2023+</span>
             </div>
           </div>
           <div class="exp-media">
-            <button type="button" class="exp-photo-btn" data-caption="Wenzhou-Kean University · Ge Hekai Hall">
-              <img src="../assets/exp-wku.webp" loading="lazy" alt="Wenzhou-Kean University · Ge Hekai Hall">
-              <span class="exp-photo-cap">Wenzhou-Kean University · Ge Hekai Hall</span>
+            <button type="button" class="exp-photo-btn" data-source="https://sustainability.wku.edu.cn/about" data-caption="Wenzhou-Kean University · Campus lake">
+              <img src="../assets/exp-wku.webp" loading="lazy" alt="Wenzhou-Kean University · Campus lake">
+              <span class="exp-photo-cap" aria-hidden="true">⤢</span>
             </button>
           </div>
         </li>
@@ -227,6 +235,7 @@
   </main>
   <footer class="site-footer container">
     <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
     <a href="#page-top">トップへ戻る ↑</a>
   </footer>
 </body>

@@ -2,18 +2,28 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
   <title>Zhiyuan Jiang · Akademische Homepage</title>
   <meta name="description" content="Zhiyuan Jiang, Informatikstudent an der Kean University. Forschung zu Vision-Language-Modellen, Jailbreak-Abwehr quantisierter LLMs (MOMAT) und digitalen Menschen.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-style='italic' text-anchor='middle' fill='%23F8FAFC'%3Ezj%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
   <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -22,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./index.html">
-        <span class="brand-mark" aria-hidden="true">ZJ</span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>Zhiyuan Jiang</span>
       </a>
 
@@ -40,7 +50,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
-            <span class="lang-current">Deutsch</span>
+            <span class="lang-current">DE</span>
             <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6"></path>
             </svg>
@@ -94,66 +104,38 @@
   </header>
   <main id="main" tabindex="-1">
     <!-- ============ Hero ============ -->
-    <section id="top" class="hero container" aria-labelledby="name">
-      <div class="hero-copy">
-        <div class="status-pill reveal-hero" style="--delay: 40ms">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Forschungspraktikant CASIA · Jun – Sep 2026</span>
+    <section id="top" class="opening container" aria-labelledby="name">
+      <div class="identity">
+        <div class="profile-heading">
+          <img src="../assets/zhiyuan-384.webp" width="58" height="58" alt="Porträt von Zhiyuan Jiang">
+          <div><strong>蒋致远</strong><p>Informatik · Wenzhou-Kean University</p></div>
         </div>
-
-        <h1 id="name" class="hero-title reveal-hero" style="--delay: 100ms">
-          Zhiyuan <span class="italic-surname">Jiang.</span>
-        </h1>
-
-        <p class="hero-subtitle reveal-hero" style="--delay: 160ms">
-          Informatik · Wenzhou-Kean University (Austausch 2025 an der Kean University)
-        </p>
-
-        <p class="hero-lead reveal-hero" style="--delay: 220ms">
-          Als Undergraduate Research Assistant bei Prof. Boyang Li erforsche ich Vision-Language-Halluzinationen, die Jailbreak-Abwehr quantisierter LLMs und editierbare digitale Menschen aus Einzelporträts.
-        </p>
-
-        <div class="hero-actions reveal-hero" style="--delay: 280ms">
-          <a class="btn btn-primary" href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ" target="_blank" rel="noopener noreferrer">
-            <span>Google Scholar</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10"></path>
-            </svg>
+        <h1 id="name" lang="en">Zhiyuan Jiang</h1>
+        <p class="bio">Bei Prof. Boyang Li arbeite ich an <a href="./llm-judge.html">multimodalen Halluzinationen</a>, der <a href="./momat.html">Sicherheit quantisierter Sprachmodelle</a> und der <a href="./metahuman.html">Modellierung digitaler Menschen</a>.</p>
+        <div class="profile-actions">
+          <a class="cv-link" href="../assets/Zhiyuan-Jiang-CV.pdf" download title="CV auf Englisch" aria-label="CV auf Englisch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>CV
           </a>
-          <a class="btn btn-secondary" href="https://github.com/jianzhiy666-alt" target="_blank" rel="noopener noreferrer">
-            <span>GitHub</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10"></path>
-            </svg>
-          </a>
-          <button type="button" class="btn btn-ghost" id="copy-email-btn" data-email="jianzhiy@kean.edu">
+          <a href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/jianzhiy666-alt" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <button type="button" class="copy-address" id="copy-email-btn" data-email="jianzhiy@kean.edu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
-            <span id="copy-email-label">jianzhiy@kean.edu</span>
+            <span aria-live="polite" id="copy-email-label">jianzhiy@kean.edu</span>
           </button>
-        </div>
       </div>
-
-      <figure class="portrait-card reveal-hero" style="--delay: 160ms">
-        <div class="portrait-media">
-          <img
-            src="../assets/zhiyuan-900.webp"
-            srcset="../assets/zhiyuan-384.webp 384w, ../assets/zhiyuan-900.webp 900w"
-            sizes="(max-width: 720px) 92vw, 380px"
-            width="900"
-            height="900"
-            fetchpriority="high"
-            alt="Porträt von Zhiyuan Jiang">
-        </div>
-        <figcaption class="portrait-caption">
-          <strong>Zhiyuan Jiang</strong>
-          <span>Undergraduate Research Assistant · Prof. Boyang Li</span>
-        </figcaption>
-      </figure>
+      <div class="optics">
+        <div class="portrait-poster" aria-hidden="true"></div>
+        <canvas aria-hidden="true" data-mesh="../assets/head.bin"></canvas>
+        <input class="turn" type="range" min="-40" max="100" value="0" aria-label="Zum Drehen ziehen" disabled>
+        <svg class="turn-icon" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17C8 17 2 14 2 11s6-6 14-6 14 3 14 6c0 2-3 4-7 5M12 13l4 4-4 4"/></svg>
+      </div>
     </section>
 
+    <script src="../portrait.js" defer></script>
     <!-- ============ Interactive Selected Work (2x2 Grid) ============ -->
     <section class="section container" aria-labelledby="selected-work">
       <div class="section-header reveal">
@@ -162,108 +144,89 @@
       </div>
 
       <div class="work-split">
-        <!-- Card 1 (Top-Left): Tone Matters -->
-        <article class="work-panel reveal">
-          <div>
-            <div class="work-panel-head">
-              <span class="mono-badge">WACV Workshops · VALED 2026</span>
-              <span class="mono-tag">arXiv:2601.06460</span>
+        <article class="work-panel tone reveal">
+          <a class="paper-cover" href="./tone-matters.html">
+            <span class="cover-art" aria-hidden="true"></span>
+            <span class="venue">WACV Workshops · VALED 2026</span>
+            <h3>Tone Matters</h3>
+            <span class="paper-question">Erfindet ein Modell je nach Tonfall neue Details?</span>
+            <span class="paper-id">arXiv:2601.06460 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button type="button" class="demo-launch" aria-haspopup="dialog" aria-controls="demo-tone" aria-label="Interaktive Demo · Tone Matters">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            Interaktive Demo
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-5 5M3 17l5-5"/></svg>
+          </button>
+          <dialog class="experiment" id="demo-tone" aria-labelledby="demo-tone-title">
+            <div class="demo-head">
+              <div>
+                <span class="demo-eyebrow">Interaktive Demo <span>·</span> WACV Workshops · VALED 2026</span>
+                <h2 id="demo-tone-title" lang="en">Tone Matters</h2>
+              </div>
+              <button type="button" class="demo-dismiss" aria-label="Schließen" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
             </div>
-            <h3 style="margin-top: 0.75rem;">Tone Matters</h3>
-            <p class="work-panel-desc" style="margin-top: 0.45rem;">
-              Wie verändert der Tonfall die Behauptungen eines VLMs? Testen Sie fünf Druckstufen auf Ghost-100-Bildern ohne klare Bildbelege.
-            </p>
-          </div>
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-tone-rates.webp" alt="Abb. 2 · Halluzinationsraten unter steigender Tonfallintensität (3.000 Samples)." loading="lazy"></button>
+              <div class="demo-controls">
+              <p class="work-panel-desc">Wie verändert der Tonfall die Behauptungen eines VLMs? Testen Sie fünf Druckstufen auf Ghost-100-Bildern ohne klare Bildbelege.</p>
 
-          <div class="pressure-controls" role="group" aria-label="Auswahl der Tonfall-Druckstufe">
-            <button type="button" class="pressure-btn" data-level="1">L1 Neutral</button>
+              <div class="pressure-controls" role="group" aria-label="Auswahl der Tonfall-Druckstufe">
+                <button type="button" class="pressure-btn" data-level="1">L1 Neutral</button>
             <button type="button" class="pressure-btn" data-level="2">L2 Höflich</button>
             <button type="button" class="pressure-btn is-selected" data-level="3">L3 Bestimmt</button>
             <button type="button" class="pressure-btn" data-level="4">L4 Autorität</button>
             <button type="button" class="pressure-btn" data-level="5">L5 Erzwungen</button>
-          </div>
+              </div>
 
-          <div class="curve-box" aria-hidden="true">
-            <svg viewBox="0 0 360 100" class="pressure-svg">
-              <line x1="22" y1="82" x2="338" y2="82" class="axis-line"></line>
-              <line x1="22" y1="14" x2="22" y2="82" class="axis-line"></line>
-              <path d="M 38 70 C 86 65, 114 44, 178 36 C 232 29, 256 50, 294 34 C 314 25, 326 20, 332 18" class="curve-path"></path>
-              <circle cx="38" cy="70" r="4" class="curve-dot" data-dot="1"></circle>
-              <circle cx="110" cy="52" r="4" class="curve-dot" data-dot="2"></circle>
-              <circle cx="180" cy="36" r="5.5" class="curve-dot is-active" data-dot="3"></circle>
-              <circle cx="256" cy="43" r="4" class="curve-dot" data-dot="4"></circle>
-              <circle cx="330" cy="19" r="4" class="curve-dot" data-dot="5"></circle>
-            </svg>
-          </div>
 
-          <div class="stage-readout" aria-live="polite">
-            <div class="readout-head">
-              <strong id="tone-title">L3 · Bestimmte Prämisse (nicht-monoton)</strong>
-              <span class="mono-tag" id="tone-tag">Ghost-100 Erkenntnis</span>
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="tone-title">L3 · Bestimmte Prämisse (nicht-monoton)</strong>
+                  <span class="mono-tag" id="tone-tag">Ghost-100 Erkenntnis</span>
+                </div>
+                <p id="tone-desc">Stärkerer sprachlicher Druck erhöht Halluzinationen nicht immer monoton über alle Aufgaben hinweg.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot">
+                <span class="mono-tag">Co-Erstautor* · Veröffentlicht</span>
+                <a class="section-link" href="./tone-matters.html">Paper ansehen →</a>
+              </div>
             </div>
-            <p id="tone-desc">Stärkerer sprachlicher Druck erhöht Halluzinationen nicht immer monoton über alle Aufgaben hinweg.</p>
-          </div>
-
-          <div class="work-panel-foot">
-            <span class="mono-tag">Co-Erstautor* · Veröffentlicht</span>
-            <a class="section-link" href="./research.html#tone-matters">Paper ansehen →</a>
-          </div>
+          </dialog>
         </article>
 
-        <!-- Card 2 (Top-Right): LLM-as-Judge Framework -->
-        <article class="work-panel reveal">
-          <div>
-            <div class="work-panel-head">
-              <span class="mono-badge">ACM · Eingereicht</span>
-              <span class="mono-tag">arXiv:2604.18803</span>
+        <article class="work-panel mh reveal">
+          <a class="paper-cover" href="./metahuman.html">
+            <span class="cover-art" aria-hidden="true"></span>
+            <span class="venue">ICLR · Eingereicht</span>
+            <h3>MetaHuman-Anything</h3>
+            <span class="paper-question">Wird aus einem Porträt ein editierbares Gesicht?</span>
+            <span class="paper-id">Unreal Engine · VLM-Schleife <span aria-hidden="true">↗</span></span>
+          </a>
+          <button type="button" class="demo-launch" aria-haspopup="dialog" aria-controls="demo-mh" aria-label="Interaktive Demo · MetaHuman-Anything">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            Interaktive Demo
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-5 5M3 17l5-5"/></svg>
+          </button>
+          <dialog class="experiment" id="demo-mh" aria-labelledby="demo-mh-title">
+            <div class="demo-head">
+              <div>
+                <span class="demo-eyebrow">Interaktive Demo <span>·</span> ICLR · Eingereicht</span>
+                <h2 id="demo-mh-title" lang="en">MetaHuman-Anything</h2>
+              </div>
+              <button type="button" class="demo-dismiss" aria-label="Schließen" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
             </div>
-            <h3 style="margin-top: 0.75rem;">LLM-as-Judge Framework</h3>
-            <p class="work-panel-desc" style="margin-top: 0.45rem;">
-              Ein Benchmark über 800 Bilder, das Häufigkeit (H-Rate) und Schweregrad (H-Score) über 9 Open-Weight-VLMs trennt.
-            </p>
-          </div>
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-mh-3.webp" alt="Vier Londoner Porträts. Haut und Haare sind exemplarisch gestaltet. Für die Messung ist das Erscheinungsbild bei allen Verfahren gleich." loading="lazy"><img src="../assets/fig-mh-2.webp" alt="Gesichtsvergleich, Parameteränderung und Vorschau mit einem trainierten Renderer." loading="lazy" hidden><img src="../assets/fig-mh-1.webp" alt="Mesh-Konvertierung und direkte Bearbeitung der MetaHuman-Parameter." loading="lazy" hidden><img src="../assets/fig-mh-4.webp" alt="Bei 91 von 102 Porträts übertrifft das Modell MICA. Der mittlere UE ID-Sim steigt von 0,0747 auf 0,1631." loading="lazy" hidden></button>
+              <div class="demo-controls">
+              <p class="work-panel-desc">Von einem Einzelporträt zu einem in Unreal Engine editierbaren Gesicht. Klicken Sie auf eine Stufe der Feedback-Schleife.</p>
 
-          <div class="judge-tabs" role="group" aria-label="LLM-as-Judge Bewertungsachsen">
-            <button type="button" class="judge-tab is-selected" data-judge="0"><span class="tab-kicker">01 Metrik</span><span class="tab-val">H-Rate</span></button>
-            <button type="button" class="judge-tab" data-judge="1"><span class="tab-kicker">02 Judge</span><span class="tab-val">H-Score (1–5)</span></button>
-            <button type="button" class="judge-tab" data-judge="2"><span class="tab-kicker">03 Audit</span><span class="tab-val">717 / 800 konform</span></button>
-          </div>
-
-          <div class="mini-stats-row">
-            <div class="mini-stat"><strong>800</strong><span>Bilder · 8 Aufgaben</span></div>
-            <div class="mini-stat"><strong>9</strong><span>Open-Weight-VLMs</span></div>
-            <div class="mini-stat"><strong>5</strong><span>Tonfallstufen</span></div>
-          </div>
-
-          <div class="stage-readout" aria-live="polite">
-            <div class="readout-head">
-              <strong id="judge-title">Regelbasierte H-Rate (Häufigkeit)</strong>
-              <span class="mono-tag" id="judge-tag">Begründete Enthaltung → Erfindung</span>
-            </div>
-            <p id="judge-desc">Misst auf 800 Negativ-Ground-Truth-Bildern, wie oft ein VLM statt Enthaltung unbelegte Behauptungen aufstellt.</p>
-          </div>
-
-          <div class="work-panel-foot">
-            <span class="mono-tag">Co-Erstautor* · arXiv:2604.18803</span>
-            <a class="section-link" href="./research.html#llm-judge">Paper ansehen →</a>
-          </div>
-        </article>
-
-        <!-- Card 3 (Bottom-Left): MetaHuman-Anything -->
-        <article class="work-panel reveal">
-          <div>
-            <div class="work-panel-head">
-              <span class="mono-badge">ICLR · Eingereicht</span>
-              <span class="mono-tag">Unreal Engine · VLM-Schleife</span>
-            </div>
-            <h3 style="margin-top: 0.75rem;">MetaHuman-Anything</h3>
-            <p class="work-panel-desc" style="margin-top: 0.45rem;">
-              Von einem Einzelporträt zu einem in Unreal Engine editierbaren Gesicht. Klicken Sie auf eine Stufe der Feedback-Schleife.
-            </p>
-          </div>
-
-          <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything Pipeline-Stufen">
-            <button type="button" class="loop-node is-selected" data-stage="0">
+              <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything Pipeline-Stufen">
+                <button type="button" class="loop-node is-selected" data-stage="0">
               <span class="node-step">01</span>
               <span class="node-name">Porträt</span>
               <span class="node-sub">Einzeleingabe</span>
@@ -283,62 +246,137 @@
             <span class="loop-arrow" aria-hidden="true">→</span>
             <button type="button" class="loop-node" data-stage="3">
               <span class="node-step">04</span>
-              <span class="node-name">UE-Render</span>
-              <span class="node-sub">Feedback ↺</span>
+              <span class="node-name">Vorschau</span>
+              <span class="node-sub">↺</span>
             </button>
-          </div>
+              </div>
 
-          <div class="stage-readout" aria-live="polite">
-            <div class="readout-head">
-              <strong id="stage-title">01 · Einzelporträt als Eingabe</strong>
-              <span class="mono-tag" id="stage-tag">102 externe Testporträts</span>
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="stage-title">01 · Einzelporträt als Eingabe</strong>
+                  <span class="mono-tag" id="stage-tag">102 externe Testporträts</span>
+                </div>
+                <p id="stage-desc">Startet ohne Mehransichtsaufnahme von einem Einzelporträt und bildet Gesichtsstrukturen auf editierbare Engine-Parameter ab.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot">
+                <span class="mono-tag">+118,2 % ArcFace · 15.000 Paare</span>
+                <a class="section-link" href="./metahuman.html">Architektur ansehen →</a>
+              </div>
             </div>
-            <p id="stage-desc">Startet ohne Mehransichtsaufnahme von einem Einzelporträt und bildet Gesichtsstrukturen auf editierbare Engine-Parameter ab.</p>
-          </div>
-
-          <div class="work-panel-foot">
-            <span class="mono-tag">+118,2 % ArcFace · 15.000 Paare</span>
-            <a class="section-link" href="./research.html">Architektur ansehen →</a>
-          </div>
+          </dialog>
         </article>
 
-        <!-- Card 4 (Bottom-Right): MOMAT -->
-        <article class="work-panel reveal">
-          <div>
-            <div class="work-panel-head">
-              <span class="mono-badge">Elsevier · Eingereicht</span>
-              <span class="mono-tag">arXiv:2610.01058 · cs.CR</span>
+        <article class="work-panel judge reveal">
+          <a class="paper-cover" href="./llm-judge.html">
+            <span class="cover-art" aria-hidden="true"></span>
+            <span class="venue">ACM · Eingereicht</span>
+            <h3>LLM‑as‑Judge</h3>
+            <span class="paper-question">Sind häufige Halluzinationen auch gravierender?</span>
+            <span class="paper-id">arXiv:2604.18803 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button type="button" class="demo-launch" aria-haspopup="dialog" aria-controls="demo-judge" aria-label="Interaktive Demo · LLM‑as‑Judge">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            Interaktive Demo
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-5 5M3 17l5-5"/></svg>
+          </button>
+          <dialog class="experiment" id="demo-judge" aria-labelledby="demo-judge-title">
+            <div class="demo-head">
+              <div>
+                <span class="demo-eyebrow">Interaktive Demo <span>·</span> ACM · Eingereicht</span>
+                <h2 id="demo-judge-title" lang="en">LLM‑as‑Judge</h2>
+              </div>
+              <button type="button" class="demo-dismiss" aria-label="Schließen" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
             </div>
-            <h3 style="margin-top: 0.75rem;">MOMAT</h3>
-            <p class="work-panel-desc" style="margin-top: 0.45rem;">
-              Hardware-gestützte Jailbreak-Abwehr für Edge-quantisierte LLMs mit Multi-Atlas-RAG, MoE-Detektor und Compute-in-Memory.
-            </p>
-          </div>
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-judge-hrate.webp" alt="Abb. 4 · Halluzinationsrate (H-Rate) nach Tonfallstufe über 9 Open-Weight-VLMs." loading="lazy"><img src="../assets/fig-judge-hscore.webp" alt="Abb. 4 · Schweregrad der Halluzinationen bei neun Modellen (H-Score, 1–5)." loading="lazy" hidden><img src="../assets/fig-judge-overview.webp" alt="Abb. 1 · 800-Bilder-Validierungsworkflow &amp; 5-Stufen-Tonfallrahmen." loading="lazy" hidden></button>
+              <div class="demo-controls">
+              <p class="work-panel-desc">Ein Benchmark über 800 Bilder, das Häufigkeit (H-Rate) und Schweregrad (H-Score) über 9 Open-Weight-VLMs trennt.</p>
 
-          <div class="momat-tabs" role="group" aria-label="MOMAT-Module">
-            <button type="button" class="momat-tab is-selected" data-momat="0"><span class="tab-kicker">01 Abruf</span><span class="tab-val">Multi-Atlas-RAG</span></button>
+              <div class="judge-tabs" role="group" aria-label="LLM-as-Judge Bewertungsachsen">
+                <button type="button" class="judge-tab is-selected" data-judge="0"><span class="tab-kicker">01 Metrik</span><span class="tab-val">H-Rate</span></button>
+            <button type="button" class="judge-tab" data-judge="1"><span class="tab-kicker">02 Judge</span><span class="tab-val">H-Score (1–5)</span></button>
+            <button type="button" class="judge-tab" data-judge="2"><span class="tab-kicker">03 Audit</span><span class="tab-val">717 / 800 konform</span></button>
+              </div>
+
+              <div class="mini-stats-row">
+                <div class="mini-stat"><strong>800</strong><span>Bilder · 8 Aufgaben</span></div>
+            <div class="mini-stat"><strong>9</strong><span>Open-Weight-VLMs</span></div>
+            <div class="mini-stat"><strong>5</strong><span>Tonfallstufen</span></div>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="judge-title">Regelbasierte H-Rate (Häufigkeit)</strong>
+                  <span class="mono-tag" id="judge-tag">Begründete Enthaltung → Erfindung</span>
+                </div>
+                <p id="judge-desc">Misst auf 800 Negativ-Ground-Truth-Bildern, wie oft ein VLM statt Enthaltung unbelegte Behauptungen aufstellt.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot">
+                <span class="mono-tag">Co-Erstautor* · arXiv:2604.18803</span>
+                <a class="section-link" href="./llm-judge.html">Paper ansehen →</a>
+              </div>
+            </div>
+          </dialog>
+        </article>
+
+        <article class="work-panel momat reveal">
+          <a class="paper-cover" href="./momat.html">
+            <span class="cover-art" aria-hidden="true"></span>
+            <span class="venue">Elsevier · Eingereicht</span>
+            <h3>MOMAT</h3>
+            <span class="paper-question">Wie schützt man quantisierte Modelle mit wenig Energie?</span>
+            <span class="paper-id">arXiv:2610.01058 · cs.CR <span aria-hidden="true">↗</span></span>
+          </a>
+          <button type="button" class="demo-launch" aria-haspopup="dialog" aria-controls="demo-momat" aria-label="Interaktive Demo · MOMAT">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            Interaktive Demo
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-5 5M3 17l5-5"/></svg>
+          </button>
+          <dialog class="experiment" id="demo-momat" aria-labelledby="demo-momat-title">
+            <div class="demo-head">
+              <div>
+                <span class="demo-eyebrow">Interaktive Demo <span>·</span> Elsevier · Eingereicht</span>
+                <h2 id="demo-momat-title" lang="en">MOMAT</h2>
+              </div>
+              <button type="button" class="demo-dismiss" aria-label="Schließen" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-momat-overview.webp" alt="Abb. 1 · Offline-Multi-Atlas-Aufbau &amp; CiM-beschleunigte Online-MoE-Erkennung." loading="lazy"><img src="../assets/fig-momat-heatmap.webp" alt="Abb. 2 · Angriffserfolgsrate (ASR) auf quantisiertem Llama2-7B (W4A8)." loading="lazy" hidden></button>
+              <div class="demo-controls">
+              <p class="work-panel-desc">Hardware-gestützte Jailbreak-Abwehr für Edge-quantisierte LLMs mit Multi-Atlas-RAG, MoE-Detektor und Compute-in-Memory.</p>
+
+              <div class="momat-tabs" role="group" aria-label="MOMAT-Module">
+                <button type="button" class="momat-tab is-selected" data-momat="0"><span class="tab-kicker">01 Abruf</span><span class="tab-val">Multi-Atlas-RAG</span></button>
             <button type="button" class="momat-tab" data-momat="1"><span class="tab-kicker">02 Schutz</span><span class="tab-val">MoE-Detektor</span></button>
             <button type="button" class="momat-tab" data-momat="2"><span class="tab-kicker">03 Hardware</span><span class="tab-val">CiM-Engine</span></button>
-          </div>
+              </div>
 
-          <div class="mini-stats-row">
-            <div class="mini-stat"><strong>4,69×10⁶×</strong><span>Beschleunigung</span></div>
+              <div class="mini-stats-row">
+                <div class="mini-stat"><strong>4,69 × 10⁶</strong><span>CiM-Simulation · Beschleunigung</span></div>
             <div class="mini-stat"><strong>3,32 μJ</strong><span>Energie / 100 Anfr.</span></div>
             <div class="mini-stat"><strong>223,2k</strong><span>Datensatzumfang</span></div>
-          </div>
+              </div>
 
-          <div class="stage-readout" aria-live="polite">
-            <div class="readout-head">
-              <strong id="momat-title">01 · Domänenlokales Multi-Atlas-RAG</strong>
-              <span class="mono-tag" id="momat-tag">223,2k-Sicherheitsdatensatz</span>
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="momat-title">01 · Domänenlokales Multi-Atlas-RAG</strong>
+                  <span class="mono-tag" id="momat-tag">223,2k-Sicherheitsdatensatz</span>
+                </div>
+                <p id="momat-desc">Ordnet schädliche und harmlose Prompts in semantische Atlanten ein und verhindert Informationsverlust in großen Datenbanken.</p>
+              </div>
+              </div>
+              <div class="work-panel-foot">
+                <span class="mono-tag">Co-Erstautor* · cs.CR</span>
+                <a class="section-link" href="./momat.html">Paper ansehen →</a>
+              </div>
             </div>
-            <p id="momat-desc">Ordnet schädliche und harmlose Prompts in semantische Atlanten ein und verhindert Informationsverlust in großen Datenbanken.</p>
-          </div>
-
-          <div class="work-panel-foot">
-            <span class="mono-tag">Gleicher Beitrag* · cs.CR</span>
-            <a class="section-link" href="./research.html#momat">Paper ansehen →</a>
-          </div>
+          </dialog>
         </article>
       </div>
     </section>
@@ -377,7 +415,7 @@
       <ol class="news-list reveal">
         <li>
           <time>2026.10</time>
-          <p>Mitautor (gleicher Beitrag) von <a href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</a> auf arXiv (eingereicht bei Elsevier).</p>
+          <p>Co-Erstautor von <a href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</a> auf arXiv (eingereicht bei Elsevier).</p>
         </li>
         <li>
           <time>2026.06</time>
@@ -408,6 +446,7 @@
         <div class="contact-copy">
           <h2 id="contact-title">Kontakt für Forschung &amp; Kooperation.</h2>
           <p>Offen für Austausch zu VLM-Evaluation, LLM-Sicherheit und digitaler Menschenmodellierung.</p>
+          <div class="local-time"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Wenzhou <time></time><span>UTC+8</span></div>
         </div>
         <div class="contact-actions">
           <a class="btn btn-primary" href="mailto:jianzhiy@kean.edu">
@@ -422,6 +461,7 @@
   </main>
   <footer class="site-footer container">
     <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    <a class="scan-source" href="../assets/scan-license.txt">Infinite · Lee Perry-Smith · CC BY 3.0</a>
     <a href="#page-top">Nach oben ↑</a>
   </footer>
 </body>

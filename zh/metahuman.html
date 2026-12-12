@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <title>MetaHuman-Anything · Zhiyuan Jiang</title>
+  <meta name="description" content="一张肖像，能生成可编辑的数字人吗？ MetaHuman-Anything: Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhiyuan Jiang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a aria-current="page" href="./research.html">研究</a>
+        <a href="./experience.html">经历</a>
+        <a href="./projects.html">项目</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言（当前：简体中文）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">简</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option is-active" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="./metahuman.html" aria-current="true">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/metahuman.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../metahuman.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/metahuman.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/metahuman.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/metahuman.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/metahuman.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/metahuman.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+<main id="main" tabindex="-1" data-paper="mh" class="study mh">
+      <div class="study-banner"><div class="container">
+        <span class="study-art" aria-hidden="true"></span>
+        <div class="study-venue"><a href="./research.html#metahuman">← 研究</a><span>ICLR 在投</span></div>
+        <h1 lang="en">MetaHuman-Anything<span>Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting</span></h1>
+        
+        <nav class="study-actions" aria-label="MetaHuman-Anything">
+          <a href="#experiment">交互演示 ↓</a><a href="#figures">论文原图</a>
+        </nav>
+      </div></div>
+      <div class="container">
+        <section class="study-summary">
+          <h2>一张肖像，能生成可编辑的数字人吗？</h2><p>我们让模型对照照片和预览，找出眉眼、脸型等差异，再逐轮调整 MetaHuman 参数。得到的脸可以直接在虚幻引擎里继续修改。下方可拖动分割线，对照四组肖像。</p>
+        </section>
+        <section id="experiment" aria-label="交互演示">
+          <div class="experiment embedded" id="demo-mh">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-mh-3.webp" alt="四组伦敦肖像。最右列的发型和肤色仅用于展示，定量评测中所有方法均使用相同的固定外观。" loading="lazy"><img src="../assets/fig-mh-2.webp" alt="推理器比对人脸，参数预测模块更新参数，代理渲染器生成下一轮预览。" loading="lazy" hidden><img src="../assets/fig-mh-1.webp" alt="对比先重建网格再转换角色与直接编辑 MetaHuman 原生参数两条路线。" loading="lazy" hidden><img src="../assets/fig-mh-4.webp" alt="在 102 张肖像中，91 张的得分超过 MICA。平均 UE ID-Sim 从 0.0747 提升到 0.1631。" loading="lazy" hidden></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">从单张肖像出发，在 Unreal Engine 中生成可编辑的面部模型。点击流程节点查看闭环修正机制。</p>
+                
+              <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything 闭环流程">
+                <button type="button" class="loop-node is-selected" data-stage="0">
+              <span class="node-step">01</span>
+              <span class="node-name">肖像输入</span>
+              <span class="node-sub">Single Portrait</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="1">
+              <span class="node-step">02</span>
+              <span class="node-name">VLM 推理</span>
+              <span class="node-sub">Reasoning</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="2">
+              <span class="node-step">03</span>
+              <span class="node-name">参数预测</span>
+              <span class="node-sub">Parameters</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="3">
+              <span class="node-step">04</span>
+              <span class="node-name">预览</span>
+              <span class="node-sub">↺</span>
+            </button>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="stage-title">01 · 单张肖像输入</strong>
+                  <span class="mono-tag" id="stage-tag">102 张外部测试肖像</span>
+                </div>
+                <p id="stage-desc">输入一张参考肖像，系统从初始人脸开始调整，无需多角度扫描。</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">+118.2% ArcFace · 15,000 配对</span>
+                <a href="#figures" class="section-link">论文原图 ↓</a></div>
+            </div>
+          </div>
+        </section>
+        <dl class="outcomes"><div><dt>+118.2%</dt><dd>最终 UE 渲染在 ArcFace 身份相似度上相对最强“重建转 MetaHuman”基线的提升</dd></div><div><dt>15,000</dt><dd>组状态-渲染训练配对</dd></div><div><dt>2,000</dt><dd>个身份</dd></div><div><dt>102</dt><dd>张外部肖像测试，外观条件固定且一致</dd></div></dl>
+        <section id="figures" class="study-figures"><h2>论文原图</h2>
+          <div class="plates"><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 对比先重建网格再转换角色与直接编辑 MetaHuman 原生参数两条路线。">
+        <img loading="lazy" src="../assets/fig-mh-1.webp" alt="Fig. 1 · 对比先重建网格再转换角色与直接编辑 MetaHuman 原生参数两条路线。">
+      </button><figcaption>Fig. 1 · 对比先重建网格再转换角色与直接编辑 MetaHuman 原生参数两条路线。</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 推理器比对人脸，参数预测模块更新参数，代理渲染器生成下一轮预览。">
+        <img loading="lazy" src="../assets/fig-mh-2.webp" alt="Fig. 2 · 推理器比对人脸，参数预测模块更新参数，代理渲染器生成下一轮预览。">
+      </button><figcaption>Fig. 2 · 推理器比对人脸，参数预测模块更新参数，代理渲染器生成下一轮预览。</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 3 · 四组伦敦肖像。最右列的发型和肤色仅用于展示，定量评测中所有方法均使用相同的固定外观。">
+        <img loading="lazy" src="../assets/fig-mh-3.webp" alt="Fig. 3 · 四组伦敦肖像。最右列的发型和肤色仅用于展示，定量评测中所有方法均使用相同的固定外观。">
+      </button><figcaption>Fig. 3 · 四组伦敦肖像。最右列的发型和肤色仅用于展示，定量评测中所有方法均使用相同的固定外观。</figcaption></figure><figure>
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · 在 102 张肖像中，91 张的得分超过 MICA。平均 UE ID-Sim 从 0.0747 提升到 0.1631。">
+        <img loading="lazy" src="../assets/fig-mh-4.webp" alt="Fig. 4 · 在 102 张肖像中，91 张的得分超过 MICA。平均 UE ID-Sim 从 0.0747 提升到 0.1631。">
+      </button><figcaption>Fig. 4 · 在 102 张肖像中，91 张的得分超过 MICA。平均 UE ID-Sim 从 0.0747 提升到 0.1631。</figcaption></figure></div>
+        </section>
+        
+        <nav class="study-links"><a href="./research.html#metahuman">← 研究</a><a href="./llm-judge.html">下一篇 <b lang="en">LLM-as-Judge</b> →</a></nav>
+      </div>
+    </main>
+  <footer class="site-footer container">
+    <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    <a class="scan-source" href="../assets/scan-license.txt">Infinite · Lee Perry-Smith · CC BY 3.0</a>
+    <a href="#page-top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

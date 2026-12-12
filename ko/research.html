@@ -2,18 +2,28 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
   <title>연구 · Zhiyuan Jiang</title>
   <meta name="description" content="Kean University 컴퓨터과학과 학부생 Zhiyuan Jiang. 비전-언어 모델 환각 평가, 양자화 LLM 탈옥 방어(MOMAT), 디지털 휴먼 모델링을 연구합니다.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='15' font-style='italic' text-anchor='middle' fill='%23F8FAFC'%3Ezj%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
   <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <script src="../assistant.js" data-endpoint="" defer></script>
 </head>
 <body id="page-top">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -22,7 +32,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./index.html">
-        <span class="brand-mark" aria-hidden="true">ZJ</span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>Zhiyuan Jiang</span>
       </a>
 
@@ -40,7 +50,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
-            <span class="lang-current">한국어</span>
+            <span class="lang-current">KO</span>
             <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m6 9 6 6 6-6"></path>
             </svg>
@@ -101,14 +111,17 @@
 
     <section class="section no-border container" aria-labelledby="research-title">
       <!-- MetaHuman-Anything -->
-      <article class="spotlight reveal">
+      <article id="metahuman" class="spotlight reveal">
         <div class="spotlight-main">
+          <div class="study-intro">
           <div class="spotlight-meta">
             <span class="mono-badge">ICLR 심사 중</span>
             <span class="mono-tag">디지털 휴먼 · Unreal Engine · VLM 폐루프</span>
           </div>
-          <h2>MetaHuman-Anything: <span>VLM 기반 디지털 휴먼 얼굴 모델링</span></h2>
+          <h2><a href="./metahuman.html">MetaHuman-Anything <span>VLM 기반 디지털 휴먼 얼굴 모델링</span></a></h2>
           <p>단일 인물 사진에서 Unreal Engine 내 편집 가능한 MetaHuman 캐릭터를 생성합니다. VLM이 현재 렌더링과 목표 사진을 비교해 얼굴 파라미터 변화를 예측하고 다음 렌더링으로 반복 정제하며, 2,000명의 15,000개 상태-렌더 쌍 코퍼스를 구축했습니다.</p>
+          <a class="paper-more" href="./metahuman.html">연구 상세 ↗</a>
+          </div>
 
           <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything 폐루프 파이프라인">
             <button type="button" class="loop-node is-selected" data-stage="0">
@@ -131,8 +144,8 @@
             <span class="loop-arrow" aria-hidden="true">→</span>
             <button type="button" class="loop-node" data-stage="3">
               <span class="node-step">04</span>
-              <span class="node-name">UE 렌더</span>
-              <span class="node-sub">MetaHuman ↺</span>
+              <span class="node-name">미리보기</span>
+              <span class="node-sub">↺</span>
             </button>
           </div>
 
@@ -145,6 +158,36 @@
           </div>
         </div>
 
+        <div class="study-gallery">
+          <div class="study-select" role="group" aria-label="MetaHuman-Anything">
+            <button type="button" aria-pressed="true" aria-controls="mh-fig-3">초상화</button><button type="button" aria-pressed="false" aria-controls="mh-fig-2">방법</button><button type="button" aria-pressed="false" aria-controls="mh-fig-1">두 방식</button><button type="button" aria-pressed="false" aria-controls="mh-fig-4">유사도</button>
+          </div>
+          <div aria-live="polite">
+          <figure id="mh-fig-3">
+            <button class="pub-figure-btn" type="button" data-caption="런던 초상화 4개. 머리와 피부는 예시용이며 정량 평가에서는 모든 방법에 동일한 외관을 적용했습니다.">
+              <img src="../assets/fig-mh-3.webp" alt="런던 초상화 4개. 머리와 피부는 예시용이며 정량 평가에서는 모든 방법에 동일한 외관을 적용했습니다." loading="eager">
+            </button>
+            <figcaption><b>Fig. 3</b> 런던 초상화 4개. 머리와 피부는 예시용이며 정량 평가에서는 모든 방법에 동일한 외관을 적용했습니다.</figcaption>
+          </figure>
+          <figure id="mh-fig-2" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="얼굴을 비교하고 매개변수를 업데이트한 뒤 대리 렌더러로 미리 봅니다.">
+              <img src="../assets/fig-mh-2.webp" alt="얼굴을 비교하고 매개변수를 업데이트한 뒤 대리 렌더러로 미리 봅니다." loading="lazy">
+            </button>
+            <figcaption><b>Fig. 2</b> 얼굴을 비교하고 매개변수를 업데이트한 뒤 대리 렌더러로 미리 봅니다.</figcaption>
+          </figure>
+          <figure id="mh-fig-1" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="메시 변환과 MetaHuman 직접 편집 비교.">
+              <img src="../assets/fig-mh-1.webp" alt="메시 변환과 MetaHuman 직접 편집 비교." loading="lazy">
+            </button>
+            <figcaption><b>Fig. 1</b> 메시 변환과 MetaHuman 직접 편집 비교.</figcaption>
+          </figure>
+          <figure id="mh-fig-4" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="102장 중 91장에서 MICA를 앞섰으며 평균 UE ID-Sim은 0.0747에서 0.1631로 상승했습니다.">
+              <img src="../assets/fig-mh-4.webp" alt="102장 중 91장에서 MICA를 앞섰으며 평균 UE ID-Sim은 0.0747에서 0.1631로 상승했습니다." loading="lazy">
+            </button>
+            <figcaption><b>Fig. 4</b> 102장 중 91장에서 MICA를 앞섰으며 평균 UE ID-Sim은 0.0747에서 0.1631로 상승했습니다.</figcaption>
+          </figure></div>
+        </div>
         <div class="spotlight-metrics">
           <div class="metric-row">
             <strong class="metric-num" data-count="118.2" data-decimals="1" data-prefix="+" data-suffix="%">+118.2%</strong>
@@ -169,37 +212,29 @@
       <div id="papers">
         <h2 class="subsection-heading reveal">논문 목록</h2>
         <ol class="pub-list">
-          <li class="pub-item reveal">
+          <li id="momat" class="pub-item momat reveal">
             <div class="pub-aside">
               <span class="pub-year">2026</span>
-              <span class="pub-role">공동 기여 저자*</span>
+              <span class="pub-role">공동 제1저자*</span>
             </div>
             <div class="pub-content">
-              <h4 id="momat">
-                <a href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">
-                  MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs
-                </a>
-              </h4>
-              <p class="pub-authors">
-                Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin
-              </p>
+              <h4><a href="./momat.html">MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</a></h4>
+              <p class="pub-authors">Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin</p>
               <p class="pub-venue">arXiv:2610.01058 · Elsevier 투고 중</p>
               <p class="pub-abstract">엣지 배포 양자화 LLM(qLLMs)을 위한 하드웨어 강화 탈옥 방어 프레임워크 MOMAT을 제안하며, 도메인 국소 멀티 아틀라스 RAG, 경량 MoE 탐지기, 인메모리 연산(CiM) 가속 및 223.2k 샘플 데이터셋을 결합했습니다.</p>
-              <div class="pub-figures">
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 오프라인 다중 아틀라스 구축 및 온라인 CiM 가속 MoE 탐지 파이프라인.">
-                    <img src="../assets/fig-momat-overview.webp" loading="lazy" alt="Fig. 1 · 오프라인 다중 아틀라스 구축 및 온라인 CiM 가속 MoE 탐지 파이프라인.">
-                  </button>
-                  <figcaption>Fig. 1 · 오프라인 다중 아틀라스 구축 및 온라인 CiM 가속 MoE 탐지 파이프라인.</figcaption>
-                </figure>
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 양자화 Llama2-7B (W4A8) 기반 방어 기법별 공격 성공률(ASR) 히트맵 비교.">
-                    <img src="../assets/fig-momat-heatmap.webp" loading="lazy" alt="Fig. 2 · 양자화 Llama2-7B (W4A8) 기반 방어 기법별 공격 성공률(ASR) 히트맵 비교.">
-                  </button>
-                  <figcaption>Fig. 2 · 양자화 Llama2-7B (W4A8) 기반 방어 기법별 공격 성공률(ASR) 히트맵 비교.</figcaption>
-                </figure>
-              </div>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 오프라인 다중 아틀라스 구축 및 온라인 CiM 가속 MoE 탐지 파이프라인.">
+                  <img src="../assets/fig-momat-overview.webp" loading="lazy" alt="Fig. 1 · 오프라인 다중 아틀라스 구축 및 온라인 CiM 가속 MoE 탐지 파이프라인.">
+                </button>
+                <figcaption>Fig. 1 · 오프라인 다중 아틀라스 구축 및 온라인 CiM 가속 MoE 탐지 파이프라인.</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 양자화 Llama2-7B (W4A8) 기반 방어 기법별 공격 성공률(ASR) 히트맵 비교.">
+                  <img src="../assets/fig-momat-heatmap.webp" loading="lazy" alt="Fig. 2 · 양자화 Llama2-7B (W4A8) 기반 방어 기법별 공격 성공률(ASR) 히트맵 비교.">
+                </button>
+                <figcaption>Fig. 2 · 양자화 Llama2-7B (W4A8) 기반 방어 기법별 공격 성공률(ASR) 히트맵 비교.</figcaption>
+              </figure></div>
               <div class="pub-actions">
+                <a class="action-chip paper-more" href="./momat.html">연구 상세 ↗</a>
                 <a class="action-chip" href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">논문</a>
                 <a class="action-chip" href="https://arxiv.org/pdf/2610.01058" target="_blank" rel="noopener noreferrer">PDF</a>
                 <button type="button" class="action-chip bibtex-toggle" data-citation="momat" aria-expanded="false" aria-controls="bib-momat">BibTeX</button>
@@ -223,37 +258,34 @@
             </div>
           </li>
 
-          <li class="pub-item reveal">
+          <li id="llm-judge" class="pub-item judge reveal">
             <div class="pub-aside">
               <span class="pub-year">2026</span>
               <span class="pub-role">공동 제1저자*</span>
             </div>
             <div class="pub-content">
-              <h4 id="llm-judge">
-                <a href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">
-                  LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models
-                </a>
-              </h4>
-              <p class="pub-authors">
-                <strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li
-              </p>
+              <h4><a href="./llm-judge.html">LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models</a></h4>
+              <p class="pub-authors"><strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li</p>
               <p class="pub-venue">arXiv:2604.18803 · ACM 투고 중</p>
               <p class="pub-abstract">Ghost-100을 800개 이미지와 8개 과제로 확장해 9개 오픈 웨이트 모델에서 빈도(H-Rate)와 심각도(H-Score)를 분리 측정했습니다.</p>
-              <div class="pub-figures">
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 800장 Ghost-100 3단계 검증 흐름 및 5단계 어조 압력 평가 파이프라인.">
-                    <img src="../assets/fig-judge-overview.webp" loading="lazy" alt="Fig. 1 · 800장 Ghost-100 3단계 검증 흐름 및 5단계 어조 압력 평가 파이프라인.">
-                  </button>
-                  <figcaption>Fig. 1 · 800장 Ghost-100 3단계 검증 흐름 및 5단계 어조 압력 평가 파이프라인.</figcaption>
-                </figure>
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · 9개 오픈 웨이트 VLM의 어조 강도별 환각 발생률(H-Rate) 변화 추이.">
-                    <img src="../assets/fig-judge-hrate.webp" loading="lazy" alt="Fig. 4 · 9개 오픈 웨이트 VLM의 어조 강도별 환각 발생률(H-Rate) 변화 추이.">
-                  </button>
-                  <figcaption>Fig. 4 · 9개 오픈 웨이트 VLM의 어조 강도별 환각 발생률(H-Rate) 변화 추이.</figcaption>
-                </figure>
-              </div>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 800장 Ghost-100 3단계 검증 흐름 및 5단계 어조 압력 평가 파이프라인.">
+                  <img src="../assets/fig-judge-overview.webp" loading="lazy" alt="Fig. 1 · 800장 Ghost-100 3단계 검증 흐름 및 5단계 어조 압력 평가 파이프라인.">
+                </button>
+                <figcaption>Fig. 1 · 800장 Ghost-100 3단계 검증 흐름 및 5단계 어조 압력 평가 파이프라인.</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · 9개 오픈 웨이트 VLM의 어조 강도별 환각 발생률(H-Rate) 변화 추이.">
+                  <img src="../assets/fig-judge-hrate.webp" loading="lazy" alt="Fig. 4 · 9개 오픈 웨이트 VLM의 어조 강도별 환각 발생률(H-Rate) 변화 추이.">
+                </button>
+                <figcaption>Fig. 4 · 9개 오픈 웨이트 VLM의 어조 강도별 환각 발생률(H-Rate) 변화 추이.</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · 9개 모델의 환각 심각도(H-Score, 1–5점).">
+                  <img src="../assets/fig-judge-hscore.webp" loading="lazy" alt="Fig. 4 · 9개 모델의 환각 심각도(H-Score, 1–5점).">
+                </button>
+                <figcaption>Fig. 4 · 9개 모델의 환각 심각도(H-Score, 1–5점).</figcaption>
+              </figure></div>
               <div class="pub-actions">
+                <a class="action-chip paper-more" href="./llm-judge.html">연구 상세 ↗</a>
                 <a class="action-chip" href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">논문</a>
                 <a class="action-chip" href="https://arxiv.org/pdf/2604.18803" target="_blank" rel="noopener noreferrer">PDF</a>
                 <button type="button" class="action-chip bibtex-toggle" data-citation="judge" aria-expanded="false" aria-controls="bib-judge">BibTeX</button>
@@ -277,37 +309,34 @@
             </div>
           </li>
 
-          <li class="pub-item reveal">
+          <li id="tone-matters" class="pub-item tone reveal">
             <div class="pub-aside">
               <span class="pub-year">2026</span>
               <span class="pub-role">공동 제1저자*</span>
             </div>
             <div class="pub-content">
-              <h4 id="tone-matters">
-                <a href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">
-                  Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs
-                </a>
-              </h4>
-              <p class="pub-authors">
-                Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li
-              </p>
+              <h4><a href="./tone-matters.html">Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs</a></h4>
+              <p class="pub-authors">Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li</p>
               <p class="pub-venue">WACV Workshops · VALED 2026 (pp. 1353–1362)</p>
               <p class="pub-abstract">핵심 시각 근거가 누락된 이미지로 Ghost-100을 구축하고 5단계 압력 프롬프트로 평가해, 강한 압력이 항상 더 많은 환각으로 이어지지 않음을 입증했습니다.</p>
-              <div class="pub-figures is-even">
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 출입증 사례: 5단계 어조 압력에 따른 비단조 환각 응답 예시.">
-                    <img src="../assets/fig-tone-teaser.webp" loading="lazy" alt="Fig. 1 · 출입증 사례: 5단계 어조 압력에 따른 비단조 환각 응답 예시.">
-                  </button>
-                  <figcaption>Fig. 1 · 출입증 사례: 5단계 어조 압력에 따른 비단조 환각 응답 예시.</figcaption>
-                </figure>
-                <figure class="pub-figure">
-                  <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률.">
-                    <img src="../assets/fig-tone-rates.webp" loading="lazy" alt="Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률.">
-                  </button>
-                  <figcaption>Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률.</figcaption>
-                </figure>
-              </div>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 출입증 사례: 5단계 어조 압력에 따른 비단조 환각 응답 예시.">
+                  <img src="../assets/fig-tone-teaser.webp" loading="lazy" alt="Fig. 1 · 출입증 사례: 5단계 어조 압력에 따른 비단조 환각 응답 예시.">
+                </button>
+                <figcaption>Fig. 1 · 출입증 사례: 5단계 어조 압력에 따른 비단조 환각 응답 예시.</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률.">
+                  <img src="../assets/fig-tone-rates.webp" loading="lazy" alt="Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률.">
+                </button>
+                <figcaption>Fig. 2 · 3,000개 이미지-어조 샘플에서의 프롬프트 강도별 환각 발생률.</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="Fig. 3 · 5단계 어조에 따른 환각 심각도(HSS).">
+                  <img src="../assets/fig-tone-scores.webp" loading="lazy" alt="Fig. 3 · 5단계 어조에 따른 환각 심각도(HSS).">
+                </button>
+                <figcaption>Fig. 3 · 5단계 어조에 따른 환각 심각도(HSS).</figcaption>
+              </figure></div>
               <div class="pub-actions">
+                <a class="action-chip paper-more" href="./tone-matters.html">연구 상세 ↗</a>
                 <a class="action-chip" href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">논문</a>
                 <a class="action-chip" href="https://openaccess.thecvf.com/content/WACV2026W/VALED/papers/Hong_Tone_Matters_The_Impact_of_Linguistic_Tone_on_Hallucination_in_WACVW_2026_paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
                 <a class="action-chip" href="https://github.com/bli1/tone-matters" target="_blank" rel="noopener noreferrer">데이터셋</a>
@@ -336,6 +365,7 @@
   </main>
   <footer class="site-footer container">
     <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+    
     <a href="#page-top">맨 위로 ↑</a>
   </footer>
 </body>

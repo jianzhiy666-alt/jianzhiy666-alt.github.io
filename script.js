@@ -29,7 +29,7 @@
         {
           title: '02 · VLM Visual Reasoning',
           tag: 'Visual-Language Critique',
-          desc: 'Compares the current Unreal Engine render against the target portrait to reason about fine-grained facial discrepancies.',
+          desc: 'Compares the current render against the target portrait to reason about fine-grained facial discrepancies.',
         },
         {
           title: '03 · State-Conditioned Prediction',
@@ -37,9 +37,9 @@
           desc: 'Grounded in a corpus across 2,000 identities, predicting parameter updates conditioned on the current facial state.',
         },
         {
-          title: '04 · UE Render Feedback Loop',
-          tag: '+118.2% ArcFace similarity',
-          desc: 'Renders the updated MetaHuman in Unreal Engine and feeds it back to the VLM, achieving +118.2% relative gain over the strongest baseline.',
+          title: '04 · Render feedback',
+          tag: 'UE ID-Sim · MICA 0.0747 → 0.1631',
+          desc: 'A learned renderer previews each edit for the next round. Final identity scores use Unreal Engine renders with fixed appearance.',
         },
       ],
       tones: {
@@ -99,8 +99,8 @@
         },
         2: {
           title: '03 · Compute-in-Memory Acceleration',
-          tag: '3,207.21 ns · 3.32 μJ / 100 queries',
-          desc: 'Replaces slow DRAM retrieval (15,052.44 ms) with CiM similarity search, cutting latency by 4.69×10⁶× and energy by ~2.5×10⁵×.',
+          tag: 'CiM simulation',
+          desc: '100 × top-10  ·  DRAM (Raspberry Pi 5) 15,052.44 ms → CiM 3,207.21 ns  ·  3.32 μJ',
         },
       },
     },
@@ -112,13 +112,13 @@
       stages: [
         {
           title: '01 · 单张肖像输入',
-          tag: '102 张外部固定外观测试集',
-          desc: '从单张受控肖像出发，在不依赖多视角扫描的前提下提取面部结构先验，进入可编辑的引擎原生参数空间。',
+          tag: '102 张外部测试肖像',
+          desc: '输入一张参考肖像，系统从初始人脸开始调整，无需多角度扫描。',
         },
         {
           title: '02 · VLM 视觉推理',
           tag: 'Visual-Language Critique',
-          desc: '比对当前 Unreal Engine 渲染与目标肖像之间的细粒度差异，由视觉语言模型生成结构化的面部修正方向。',
+          desc: '比对当前预览图与目标肖像之间的细粒度差异，由视觉语言模型生成结构化的面部修正方向。',
         },
         {
           title: '03 · 状态条件参数预测',
@@ -126,9 +126,9 @@
           desc: '基于 2,000 个身份构建的引擎原生语料库，以当前状态为条件预测下一轮参数增量，保持编辑可控性。',
         },
         {
-          title: '04 · UE 渲染反馈迭代',
-          tag: 'ArcFace 相似度 +118.2%',
-          desc: '在 Unreal Engine 中渲染当前面部并回传给 VLM 进行下一轮修正，相比最强“重建转 MetaHuman”基线提升 118.2%。',
+          title: '04 · 渲染反馈',
+          tag: 'UE ID-Sim · MICA 0.0747 → 0.1631',
+          desc: '代理渲染器生成预览，供模型进行下一轮比对。最终相似度使用统一外观下的虚幻引擎渲染结果计算。',
         },
       ],
       tones: {
@@ -188,8 +188,8 @@
         },
         2: {
           title: '03 · 存内计算（CiM）硬件加速',
-          tag: '3,207.21 ns · 3.32 μJ / 百次查询',
-          desc: '将百次检索从 15,052.44 ms 加速至 3,207.21 ns（提升 4.69×10⁶ 倍），能耗相对树莓派 DRAM 降低约 2.5×10⁵ 倍。',
+          tag: '存内计算仿真',
+          desc: '100 × top-10  ·  DRAM (Raspberry Pi 5) 15,052.44 ms → CiM 3,207.21 ns  ·  3.32 μJ',
         },
       },
     },
@@ -207,7 +207,7 @@
         {
           title: '02 · VLM 視覺推理',
           tag: 'Visual-Language Critique',
-          desc: '比對目前 Unreal Engine 渲染與目標肖像之間的細粒度差異，由視覺語言模型產生結構化的臉部修正方向。',
+          desc: '比對目前的預覽圖與目標肖像之間的細粒度差異，由視覺語言模型產生結構化的臉部修正方向。',
         },
         {
           title: '03 · 狀態條件參數預測',
@@ -215,9 +215,9 @@
           desc: '基於 2,000 個身份建構的引擎原生語料庫，以目前狀態為條件預測下一輪參數增量，維持編輯可控性。',
         },
         {
-          title: '04 · UE 渲染回饋迭代',
-          tag: 'ArcFace 相似度 +118.2%',
-          desc: '在 Unreal Engine 中渲染目前臉部並回傳給 VLM 進行下一輪修正，相較最強「重建轉 MetaHuman」基線提升 118.2%。',
+          title: '04 · 渲染回饋',
+          tag: 'UE ID-Sim · MICA 0.0747 → 0.1631',
+          desc: '代理渲染器產生下一輪預覽。最終相似度以相同外觀的虛幻引擎渲染結果計算。',
         },
       ],
       tones: {
@@ -277,8 +277,8 @@
         },
         2: {
           title: '03 · 存內計算（CiM）硬體加速',
-          tag: '3,207.21 ns · 3.32 μJ / 百次查詢',
-          desc: '將百次檢索從 15,052.44 ms 加速至 3,207.21 ns（提升 4.69×10⁶ 倍），能耗相較樹莓派 DRAM 降低約 2.5×10⁵ 倍。',
+          tag: '存內計算模擬',
+          desc: '100 × top-10  ·  DRAM (Raspberry Pi 5) 15,052.44 ms → CiM 3,207.21 ns  ·  3.32 μJ',
         },
       },
     },
@@ -296,7 +296,7 @@
         {
           title: '02 · VLM 視覚推論',
           tag: 'Visual-Language Critique',
-          desc: '現在の Unreal Engine レンダリングと目標ポートレートの微細な差異を比較し、構造化された顔修正方針を生成します。',
+          desc: '現在のプレビューと目標ポートレートの微細な差異を比較し、構造化された顔修正方針を生成します。',
         },
         {
           title: '03 · 状態条件付きパラメータ予測',
@@ -304,9 +304,9 @@
           desc: '2,000 名のアイデンティティからなるコーパスに基づき、現在状態に応じたパラメータ更新量を予測します。',
         },
         {
-          title: '04 · UE 描画フィードバックループ',
-          tag: 'ArcFace 類似度 +118.2%',
-          desc: '更新した MetaHuman を Unreal Engine で再描画して VLM へ戻し、最有力ベースライン比で +118.2% の相対改善を達成しました。',
+          title: '04 · 描画フィードバック',
+          tag: 'UE ID-Sim · MICA 0.0747 → 0.1631',
+          desc: '学習済みレンダラーで次の比較用の画像を生成します。評価には外観を統一した UE の描画結果を使います。',
         },
       ],
       tones: {
@@ -366,8 +366,8 @@
         },
         2: {
           title: '03 · インメモリ計算（CiM）高速化',
-          tag: '3,207.21 ns · 3.32 μJ / 100 クエリ',
-          desc: '100 クエリ処理を 15,052.44 ms から 3,207.21 ns（4.69×10⁶ 倍高速）へ短縮し、DRAM 比で約 2.5×10⁵ 倍の省電力化を実現。',
+          tag: 'CiM シミュレーション',
+          desc: '100 × top-10  ·  DRAM (Raspberry Pi 5) 15,052.44 ms → CiM 3,207.21 ns  ·  3.32 μJ',
         },
       },
     },
@@ -385,7 +385,7 @@
         {
           title: '02 · VLM 시각 추론',
           tag: 'Visual-Language Critique',
-          desc: '현재 Unreal Engine 렌더링과 목표 인물 사진 간의 미세한 차이를 비교해 구조화된 얼굴 보정 방향을 추론합니다.',
+          desc: '현재 렌더링과 목표 인물 사진 간의 미세한 차이를 비교해 구조화된 얼굴 보정 방향을 추론합니다.',
         },
         {
           title: '03 · 상태 조건부 파라미터 예측',
@@ -393,9 +393,9 @@
           desc: '2,000명 아이덴티티 코퍼스를 기반으로 현재 얼굴 상태에 조건화된 다음 파라미터 업데이트를 예측합니다.',
         },
         {
-          title: '04 · UE 렌더링 피드백 루프',
-          tag: 'ArcFace 유사도 +118.2%',
-          desc: '갱신된 MetaHuman을 Unreal Engine에서 렌더링해 VLM에 다시 전달하며, 최강 베이스라인 대비 +118.2%의 상대 향상을 달성했습니다.',
+          title: '04 · 렌더링 피드백',
+          tag: 'UE ID-Sim · MICA 0.0747 → 0.1631',
+          desc: '학습된 렌더러가 다음 비교를 위한 미리보기를 만듭니다. 최종 평가는 외관을 고정한 UE 렌더링을 사용합니다.',
         },
       ],
       tones: {
@@ -455,8 +455,8 @@
         },
         2: {
           title: '03 · 인메모리 연산(CiM) 가속',
-          tag: '3,207.21 ns · 3.32 μJ / 100쿼리',
-          desc: '100쿼리 검색 지연을 15,052.44 ms에서 3,207.21 ns로 4.69×10⁶배 단축하고 DRAM 대비 에너지를 약 2.5×10⁵배 절감했습니다.',
+          tag: 'CiM 시뮬레이션',
+          desc: '100 × top-10  ·  DRAM (Raspberry Pi 5) 15,052.44 ms → CiM 3,207.21 ns  ·  3.32 μJ',
         },
       },
     },
@@ -474,7 +474,7 @@
         {
           title: '02 · Raisonnement visuel VLM',
           tag: 'Critique vision-langage',
-          desc: 'Compare le rendu Unreal Engine courant au portrait cible afin d’identifier les écarts faciaux fins.',
+          desc: 'Compare le rendu courant au portrait cible afin d’identifier les écarts faciaux fins.',
         },
         {
           title: '03 · Prédiction conditionnée par l’état',
@@ -482,9 +482,9 @@
           desc: 'Appuyée sur un corpus de 2 000 identités pour prédire les mises à jour de paramètres selon l’état courant.',
         },
         {
-          title: '04 · Boucle de rendu UE',
-          tag: '+118,2 % similarité ArcFace',
-          desc: 'Génère le nouveau rendu MetaHuman sous Unreal Engine et le renvoie au VLM, atteignant +118,2 % de gain relatif.',
+          title: '04 · Retour visuel',
+          tag: 'UE ID-Sim · MICA 0.0747 → 0.1631',
+          desc: 'Un moteur de rendu appris produit chaque aperçu. La mesure finale utilise des rendus UE à apparence fixe.',
         },
       ],
       tones: {
@@ -544,8 +544,8 @@
         },
         2: {
           title: '03 · Accélération Compute-in-Memory',
-          tag: '3 207,21 ns · 3,32 μJ / 100 req.',
-          desc: 'Accélère un lot de 100 requêtes de 15 052,44 ms à 3 207,21 ns (×4,69·10⁶) tout en réduisant l’énergie d’environ ×2,5·10⁵.',
+          tag: 'Simulation CiM',
+          desc: '100 × top-10  ·  DRAM (Raspberry Pi 5) 15,052.44 ms → CiM 3,207.21 ns  ·  3.32 μJ',
         },
       },
     },
@@ -563,7 +563,7 @@
         {
           title: '02 · Visuelles VLM-Reasoning',
           tag: 'Visual-Language Critique',
-          desc: 'Vergleicht das aktuelle Unreal-Engine-Rendering mit dem Zielporträt und leitet feine Korrekturen ab.',
+          desc: 'Vergleicht die aktuelle Vorschau mit dem Zielporträt und leitet feine Korrekturen ab.',
         },
         {
           title: '03 · Zustandsbedingte Vorhersage',
@@ -571,9 +571,9 @@
           desc: 'Basierend auf einem Korpus aus 2.000 Identitäten werden Parameter-Updates abhängig vom aktuellen Zustand vorhergesagt.',
         },
         {
-          title: '04 · UE-Render-Feedbackschleife',
-          tag: '+118,2 % ArcFace-Ähnlichkeit',
-          desc: 'Rendert das aktualisierte MetaHuman-Modell in Unreal Engine zurück an das VLM und erzielt +118,2 % relativen Gewinn.',
+          title: '04 · Visuelle Rückmeldung',
+          tag: 'UE ID-Sim · MICA 0.0747 → 0.1631',
+          desc: 'Ein trainierter Renderer erzeugt die nächste Vorschau. Die Auswertung nutzt UE-Bilder mit einheitlichem Erscheinungsbild.',
         },
       ],
       tones: {
@@ -633,8 +633,8 @@
         },
         2: {
           title: '03 · Compute-in-Memory-Beschleunigung',
-          tag: '3.207,21 ns · 3,32 μJ / 100 Anfragen',
-          desc: 'Verkürzt 100 Abfragen von 15.052,44 ms auf 3.207,21 ns (4,69×10⁶× schneller) bei ~2,5×10⁵× geringerem Energiebedarf.',
+          tag: 'CiM-Simulation',
+          desc: '100 × top-10  ·  DRAM (Raspberry Pi 5) 15,052.44 ms → CiM 3,207.21 ns  ·  3.32 μJ',
         },
       },
     },
@@ -652,7 +652,7 @@
         {
           title: '02 · Razonamiento visual VLM',
           tag: 'Crítica visión-lenguaje',
-          desc: 'Compara el renderizado actual de Unreal Engine con el retrato objetivo para detectar discrepancias finas.',
+          desc: 'Compara el renderizado actual de con el retrato objetivo para detectar discrepancias finas.',
         },
         {
           title: '03 · Predicción condicionada al estado',
@@ -660,9 +660,9 @@
           desc: 'Basada en un corpus de 2 000 identidades para predecir ajustes de parámetros según el estado actual.',
         },
         {
-          title: '04 · Bucle de renderizado en UE',
-          tag: '+118,2 % similitud ArcFace',
-          desc: 'Renderiza el MetaHuman actualizado en Unreal Engine y lo devuelve al VLM, logrando +118,2 % de mejora relativa.',
+          title: '04 · Retroalimentación visual',
+          tag: 'UE ID-Sim · MICA 0.0747 → 0.1631',
+          desc: 'Un renderizador aprendido genera cada vista previa. La evaluación final usa imágenes de UE con apariencia fija.',
         },
       ],
       tones: {
@@ -722,8 +722,8 @@
         },
         2: {
           title: '03 · Aceleración Compute-in-Memory',
-          tag: '3 207,21 ns · 3,32 μJ / 100 consultas',
-          desc: 'Reduce 100 consultas de 15 052,44 ms a 3 207,21 ns (×4,69·10⁶) y recorta la energía ~2,5×10⁵× frente a DRAM.',
+          tag: 'Simulación CiM',
+          desc: '100 × top-10  ·  DRAM (Raspberry Pi 5) 15,052.44 ms → CiM 3,207.21 ns  ·  3.32 μJ',
         },
       },
     },
@@ -737,16 +737,12 @@
   });
 
   // Theme toggle (persisted across all language pages)
-  const storedTheme = localStorage.getItem('zj-academic-theme');
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  root.setAttribute('data-theme', storedTheme || (systemDark ? 'dark' : 'light'));
-
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('zj-academic-theme', next);
+      try { localStorage.setItem('zj-academic-theme', next); } catch { /* Private browsing */ }
     });
   }
 
@@ -757,6 +753,13 @@
     if (!trigger || !dropdown) return;
 
     const options = [...dropdown.querySelectorAll('.lang-option')];
+
+    // Keep the selected publication when moving between translations.
+    const syncAnchor = () => {
+      options.forEach((opt) => { opt.hash = location.hash; });
+    };
+    syncAnchor();
+    window.addEventListener('hashchange', syncAnchor);
 
     const closeMenu = (restoreFocus = false) => {
       dropdown.hidden = true;
@@ -845,6 +848,104 @@
     });
   }
 
+  // Keep native focus, nested dialogs and Escape. A motion is always interruptible.
+  const canAnimate = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const running = new WeakMap();
+  function animateLayer(layer, frames, closing = false) {
+    const previous = running.get(layer);
+    if (previous) {
+      previous.onfinish = null;
+      previous.cancel();
+    }
+    const finish = () => {
+      running.delete(layer);
+      if (closing && layer.open) layer.close();
+      layer.classList.remove('leaving');
+    };
+    if (!canAnimate() || !layer.animate) return finish();
+    layer.classList.toggle('leaving', closing);
+    const animation = layer.animate(frames, {
+      duration:closing ? 165 : 340,
+      easing:closing ? 'cubic-bezier(.4,0,.8,.4)' : 'cubic-bezier(.2,.84,.27,1.055)'
+    });
+    running.set(layer,animation);
+    animation.onfinish = finish;
+  }
+  function dismissLayer(layer, origin) {
+    if (!layer.open || layer.classList.contains('leaving')) return;
+    const {transform,opacity}=getComputedStyle(layer);
+    animateLayer(layer,[{transform,opacity},{transform:origin,opacity:0}],true);
+  }
+  function positionFrom(image, dialog) {
+    const box = image?.getBoundingClientRect();
+    if (!box || box.width < 25 || box.height < 25 || box.top >= innerHeight || box.bottom <= 0)
+      return 'translateY(12px) scale(.97)';
+    const target = dialog.getBoundingClientRect();
+    const ratio = Math.max(.16,Math.min(1,box.width/target.width,box.height/target.height));
+    const x = box.left + box.width/2 - innerWidth/2;
+    const y = box.top + box.height/2 - innerHeight/2;
+    return `translate(${x}px,${y}px) scale(${ratio})`;
+  }
+  function interceptEscape(layer, dismiss) {
+    layer.addEventListener('cancel', event => {event.preventDefault(); dismiss();});
+    layer.addEventListener('close', () => {
+      running.get(layer)?.cancel();
+      running.delete(layer);
+      layer.classList.remove('leaving');
+    });
+  }
+
+
+  // Keep the paper grid stationary. Native dialogs trap focus and stack under figure zoom.
+  document.querySelectorAll('.demo-launch').forEach(trigger => {
+    const demo = document.getElementById(trigger.getAttribute('aria-controls'));
+    const close = demo.querySelector('.demo-dismiss');
+    const origin = () => matchMedia('(max-width:600px)').matches
+      ? 'translateY(48px)' : 'translateY(18px) scale(.967)';
+    const dismiss = () => dismissLayer(demo,origin());
+    interceptEscape(demo, dismiss);
+    trigger.addEventListener('click', () => {
+      demo.showModal();
+      animateLayer(demo,[{transform:origin(),opacity:0},{transform:'none',opacity:1}]);
+      demo.querySelector('.experiment-body').scrollTop = 0;
+    });
+    close.addEventListener('click', dismiss);
+    demo.addEventListener('close', () => trigger.focus({preventScroll:true}));
+    let fromBackdrop = false;
+    demo.addEventListener('pointerdown', event => { fromBackdrop = event.target === demo; });
+    demo.addEventListener('click', event => {
+      if (fromBackdrop && event.target === demo) dismiss();
+      fromBackdrop = false;
+    });
+  });
+  document.querySelectorAll('.experiment .demo-controls [role=group]').forEach(group => {
+    group.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      const options = [...event.currentTarget.querySelectorAll('button')];
+      const delta = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1;
+      const next = options[(options.indexOf(event.target) + delta + options.length) % options.length];
+      event.preventDefault();
+      next.focus();
+      next.click();
+    });
+  });
+
+  const selectOption = (group, active) => {
+    const panel = active.closest('.experiment-body');
+    if (panel) {
+      const figures = panel.querySelectorAll('.demo-figure img');
+      const selected = group.indexOf(active);
+      figures.forEach((img, i) => { img.hidden = i !== (selected < figures.length ? selected : 0); });
+    }
+    group.forEach((btn) => {
+      btn.classList.toggle('is-selected', btn === active);
+      btn.setAttribute('aria-pressed', String(btn === active));
+    });
+  };
+  document.querySelectorAll('.loop-node, .pressure-btn, .judge-tab, .momat-tab').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('is-selected')));
+  });
+
   // MetaHuman-Anything interactive 4-stage closed-loop inspector
   const stageTitle = document.getElementById('stage-title');
   const stageTag = document.getElementById('stage-tag');
@@ -856,7 +957,7 @@
       const idx = Number(node.dataset.stage || 0);
       const item = t.stages[idx];
       if (!item || !stageTitle || !stageTag || !stageDesc) return;
-      loopNodes.forEach((n) => n.classList.toggle('is-selected', n === node));
+      selectOption(loopNodes, node);
       stageTitle.textContent = item.title;
       stageTag.textContent = item.tag;
       stageDesc.textContent = item.desc;
@@ -868,19 +969,13 @@
   const toneTag = document.getElementById('tone-tag');
   const toneDesc = document.getElementById('tone-desc');
   const pressureBtns = [...document.querySelectorAll('.pressure-btn')];
-  const curveDots = [...document.querySelectorAll('.curve-dot')];
 
   pressureBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const lvl = Number(btn.dataset.level || 3);
       const info = t.tones[lvl];
       if (!info || !toneTitle || !toneTag || !toneDesc) return;
-      pressureBtns.forEach((b) => b.classList.toggle('is-selected', b === btn));
-      curveDots.forEach((dot) => {
-        const active = Number(dot.dataset.dot) === lvl;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('r', active ? '5.5' : '4');
-      });
+      selectOption(pressureBtns, btn);
       toneTitle.textContent = info.title;
       toneTag.textContent = info.tag;
       toneDesc.textContent = info.desc;
@@ -898,7 +993,7 @@
       const idx = Number(tab.dataset.judge || 0);
       const info = t.judges[idx];
       if (!info || !judgeTitle || !judgeTag || !judgeDesc) return;
-      judgeTabs.forEach((b) => b.classList.toggle('is-selected', b === tab));
+      selectOption(judgeTabs, tab);
       judgeTitle.textContent = info.title;
       judgeTag.textContent = info.tag;
       judgeDesc.textContent = info.desc;
@@ -916,7 +1011,7 @@
       const idx = Number(tab.dataset.momat || 0);
       const info = t.momats[idx];
       if (!info || !momatTitle || !momatTag || !momatDesc) return;
-      momatTabs.forEach((b) => b.classList.toggle('is-selected', b === tab));
+      selectOption(momatTabs, tab);
       momatTitle.textContent = info.title;
       momatTag.textContent = info.tag;
       momatDesc.textContent = info.desc;
@@ -935,6 +1030,17 @@
     });
   });
 
+  // The active panel determines which figure opens in the lightbox.
+  document.querySelectorAll('.study-select').forEach(group => {
+    const tabs = [...group.querySelectorAll('button')];
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn === tab));
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = btn !== tab;
+      });
+    }));
+  });
+
   // Publication, Experience & Project figure zoom lightbox
   const figBtns = [...document.querySelectorAll('.pub-figure-btn, .exp-photo-btn, .proj-shot-btn')];
   if (figBtns.length > 0) {
@@ -942,7 +1048,7 @@
     dialog.className = 'figure-lightbox';
     dialog.innerHTML =
       '<div class="lightbox-bar">' +
-      '<span class="lightbox-caption"></span>' +
+      '<span class="lightbox-caption"></span><a class="media-source" target="_blank" rel="noopener noreferrer" hidden></a>' +
       '<button type="button" class="lightbox-close" aria-label="Close">×</button>' +
       '</div>' +
       '<div class="lightbox-stage"><img alt=""></div>';
@@ -952,19 +1058,32 @@
     const lbCap = dialog.querySelector('.lightbox-caption');
     const lbClose = dialog.querySelector('.lightbox-close');
 
-    const closeBox = () => {
-      if (dialog.open) dialog.close();
-    };
+    let thumbnail;
+    const closeBox = () => dismissLayer(dialog,positionFrom(thumbnail,dialog));
+    interceptEscape(dialog, closeBox);
+    dialog.setAttribute('aria-labelledby','lightbox-caption');
+    lbCap.id='lightbox-caption';
+    lbClose.setAttribute('aria-label',document.querySelector('.demo-dismiss')?.getAttribute('aria-label') || 'Close');
 
     figBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const img = btn.querySelector('img');
+        const img = btn.querySelector('img:not([hidden])');
         if (!img) return;
+        thumbnail = img.getClientRects().length ? img :
+          btn.closest('.lab')?.querySelector('.lab-area');
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt;
+        const source = dialog.querySelector('.media-source');
+        source.hidden = !btn.dataset.source;
+        if (btn.dataset.source) {
+          source.href = btn.dataset.source;
+          source.textContent = new URL(source.href).hostname + ' ↗';
+        }
         lbCap.textContent = btn.dataset.caption || img.alt || '';
         if (typeof dialog.showModal === 'function') {
           dialog.showModal();
+          const start=positionFrom(thumbnail,dialog);
+          animateLayer(dialog,[{transform:start,opacity:.12},{transform:'none',opacity:1}]);
         }
       });
     });
@@ -1039,26 +1158,18 @@
     });
   });
 
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  if (reduceMotion) {
-    reveals.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -4% 0px' }
-    );
-    reveals.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
-        el.classList.add('is-visible');
-      } else {
+  // Content stays readable with scripting or motion disabled.
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.remove('is-pending');
+        io.unobserve(target);
+      });
+    }, { rootMargin: '0px 0px 50px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => {
+      if (el.getBoundingClientRect().top >= window.innerHeight) {
+        el.classList.add('is-pending');
         io.observe(el);
       }
     });
