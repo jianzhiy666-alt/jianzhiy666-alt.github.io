@@ -79,20 +79,39 @@ html[data-theme=dark] { --bg:#101012; --ink:#f5f5f7; --ink-secondary:#c5c5cb; --
 .section .section-header h2 { font-weight:650; letter-spacing:-.045em; }
 .section-header .section-link { font-size:1rem; font-weight:480; }
 .work-split { gap:22px; }
-.work-split .work-panel { border:none; box-shadow:none; border-radius:26px; background:var(--surface); }
-.work-split .work-panel:is(.tone,.momat) { background:#101217; --text:#f8f9fc; --subtext:#cad0db; }
-.work-split .work-panel:is(.mh,.judge) { background:#fff; --text:#19191c; --subtext:#575961; }
+/* The paper covers share the portrait's silver-blue point-cloud palette. */
+.tone { --illustration:url(assets/cover-tone-light.webp); }
+.mh { --illustration:url(assets/cover-mh-light.webp); }
+.judge { --illustration:url(assets/cover-judge-light.webp); }
+.momat { --illustration:url(assets/cover-momat-light.webp); }
+[data-theme=dark] .tone { --illustration:url(assets/cover-tone-dark.webp); }
+[data-theme=dark] .mh { --illustration:url(assets/cover-mh-dark.webp); }
+[data-theme=dark] .judge { --illustration:url(assets/cover-judge-dark.webp); }
+[data-theme=dark] .momat { --illustration:url(assets/cover-momat-dark.webp); }
+.work-split .work-panel {
+  --text:#19191c; --subtext:#555762; --paper:#fff;
+  border:none; box-shadow:none; border-radius:26px; background:var(--paper);
+}
+[data-theme=dark] .work-split .work-panel {
+  --text:#f8f9fc; --subtext:#c1c4d0; --paper:#050507;
+}
 .work-panel .paper-cover {
   color:var(--text); min-height:59cqw; border-radius:26px; padding:6cqw 6cqw calc(9cqw + 42px);
-  justify-content:flex-start;background:none; isolation:isolate;
+  justify-content:flex-start; isolation:isolate;
+  background:none;
+}
+.paper-cover .cover-art,.study-banner .study-art,.pub-aside::after {
+  mask:none; background:var(--illustration) center / contain no-repeat;
 }
 .paper-cover .cover-art {
-  inset:0; width:100%; z-index:-1; mask-size:62% auto; mask-position:138% 62%;
-  background:linear-gradient(140deg,#f0fbff 22%,#72aaff 44%,#4f65ff 69%,#b8b5ff);
+  inset:0 1.3% 0 auto; width:44%; z-index:-1;
+  background-position:center; transform-origin:center;
 }
-.mh .paper-cover .cover-art { mask-size:58% auto;mask-position:131% 130%;background:linear-gradient(120deg,#191b23,#636977 52%,#c7cbd6); }
-.judge .paper-cover .cover-art { background:linear-gradient(125deg,#161727,#617784 52%,#b1daed); }
-.momat .paper-cover .cover-art { background:linear-gradient(135deg,#fff,#a8a5ef 45%,#576096); }
+.mh .paper-cover .cover-art { top:5%; }
+.study-banner .study-art { background-size:contain; }
+.study .study-banner { background:var(--stage); --hue:var(--primary); }
+.pub-item .pub-aside::after { width:88%; aspect-ratio:1; }
+.paper-cover:is(:hover,:focus-visible) .cover-art {transform:translateY(-1.4%) scale(1.036);}
 .paper-cover :is(.venue,.paper-id,.paper-question),.paper-cover .paper-id span {color:var(--subtext);}
 .paper-cover .venue {font-size:clamp(.73rem,2.32cqw,.87rem);font-weight:540; }
 .paper-cover h3,.mh .paper-cover h3 { font-size:6.3cqw;letter-spacing:-.034em;max-width:68%; line-height:1.04;margin:.54em 0 .38em; }
@@ -135,9 +154,6 @@ html[data-theme=dark] { --bg:#101012; --ink:#f5f5f7; --ink-secondary:#c5c5cb; --
 
 
 .bio:lang(zh) a { white-space:nowrap; }
-[data-theme=dark] .work-split .work-panel:is(.tone,.momat) { background:#030305; }
-[data-theme=dark] .work-split .work-panel:is(.mh,.judge) { background:#202126; --text:#fafafa; --subtext:#d0d1db; }
-[data-theme=dark] :is(.mh,.judge) .paper-cover .cover-art { background:linear-gradient(125deg,#fff,#d6dbe8 65%,#737888); }
 .guide .guide-launch {padding:0 17px; gap:9px; font-size:.91rem; font-weight:500;}
 .guide .guide-launch .guide-avatar,.guide.compact .guide-launch::after,.guide.compact .guide-launch span { display:none; }
 .guide .guide-launch svg {display:block;order:-1; width:22px; height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;}

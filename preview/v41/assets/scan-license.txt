@@ -4,9 +4,9 @@ Based on a work at www.triplegangers.com.
 Permissions beyond the scope of this license may be available at http://www.ir-ltd.net/
 Please remember: Do what you want with the files, but always mention where you got them from...
 
-Homepage adaptation · Zhiyuan Jiang
+Homepage and MetaHuman cover adaptation · Zhiyuan Jiang
 The source mesh was cropped, quantized, and resampled as a stylized point cloud.
-Network geometry, shading and interaction are added for illustration. This is
+Network geometry, a shaded mesh with facial controls, and interaction are added for illustration. This is
 not a portrait of the site owner or an experimental result from a paper.
 Source https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith
 CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
