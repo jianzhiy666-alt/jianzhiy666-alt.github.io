@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
+  <title>Projekte · Zhiyuan Jiang</title>
+  <meta name="description" content="Zhiyuan Jiang, Informatikstudent an der Kean University. Forschung zu Vision-Language-Modellen, Jailbreak-Abwehr quantisierter LLMs (MOMAT) und digitalen Menschen.">
+  <link rel="icon" type="image/svg+xml" href="../assets/ai.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <link rel="stylesheet" href="../print.css">
+  <link rel="stylesheet" href="../journal.css">
+  <script src="../journal.js" defer></script>
+  <link rel="stylesheet" href="../directory.css">
+  <script src="../directory.js" defer></script>
+  <link rel="stylesheet" href="../personal.css">
+  <script src="../personal.js" defer></script>
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Zhiyuan Jiang · Start">
+        <span class="signature" aria-hidden="true"><span>Zhiyu</span><span class="extract first-a">a</span><span>n J</span><span class="extract last-i">i</span><span>ang</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="./index.html">Start</a><div class="branch"><a href="./research.html">Forschung</a><button aria-expanded="false" aria-label="Forschung · Übersicht" aria-controls="menu-research"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-research" hidden><a href="./research.html" class="">Übersicht</a><a href="./tone-matters.html" class="">Tone Matters</a><a href="./metahuman.html" class="">MetaHuman-Anything</a><a href="./llm-judge.html" class="">LLM-as-Judge</a><a href="./momat.html" class="">MOMAT</a></div></div><div class="branch"><a href="./experience.html">Werdegang</a><button aria-expanded="false" aria-label="Werdegang · Übersicht" aria-controls="menu-experience"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-experience" hidden><a href="./experience.html" class="">Übersicht</a><a href="./experience.html#casia" class="">Institute of Automation, Chinese Academy of Sciences</a><a href="./experience.html#bjca" class="">Beijing Certificate Authority</a><a href="./experience.html#kean" class="">Kean University</a><a href="./experience.html#jiayin" class="">Ningbo Jiayin Technology</a><a href="./experience.html#wku" class="">Wenzhou-Kean University</a></div></div><div class="branch"><a aria-current="page" href="./projects.html">Projekte</a><button aria-expanded="false" aria-label="Projekte · Übersicht" aria-controls="menu-projects"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-projects" hidden><a href="./projects.html" class="current">Übersicht</a><a href="./ai-poker-arena.html" class="">AI Poker Arena</a><a href="./totp.html" class="">TOTP-Mehrfaktor-Authentifizierung</a><a href="./wechat-assistant.html" class="">WeChatBot Assistant</a><a href="./gym.html" class="">Fitnessstudio-Verwaltung</a></div></div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lookup" aria-haspopup="dialog" aria-controls="index-dialog" aria-label="Suche">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="m12.4 12.4 5.5 5.5"/></svg>
+        </button>
+        <a class="cv-link" href="../assets/Zhiyuan-Jiang-CV.pdf" download aria-label="CV auf Englisch" title="CV auf Englisch">CV
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1v10m-4-4 4 4 4-4M2 14h12"/></svg>
+        </a>
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Sprache wechseln (aktuell: Deutsch)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">DE</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/projects.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/projects.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../projects.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/projects.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/projects.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/projects.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="de" lang="de" href="./projects.html" aria-current="true">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/projects.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Farbthema wechseln" title="Farbthema wechseln">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog id="index-dialog" aria-label="Suche">
+        <form method="dialog" aria-label="Suche"><input type="search" placeholder="Suche…" aria-label="Suche" autofocus>
+        <button aria-label="Schließen" value="close">×</button></form>
+        <div class="catalogue"><section><h3>Forschung</h3><a href="./tone-matters.html">Tone Matters<span aria-hidden="true">↗</span></a><a href="./metahuman.html">MetaHuman-Anything<span aria-hidden="true">↗</span></a><a href="./llm-judge.html">LLM-as-Judge<span aria-hidden="true">↗</span></a><a href="./momat.html">MOMAT<span aria-hidden="true">↗</span></a></section><section><h3>Werdegang</h3><a href="./experience.html#casia">Institute of Automation, Chinese Academy of Sciences<span aria-hidden="true">↗</span></a><a href="./experience.html#bjca">Beijing Certificate Authority<span aria-hidden="true">↗</span></a><a href="./experience.html#kean">Kean University<span aria-hidden="true">↗</span></a><a href="./experience.html#jiayin">Ningbo Jiayin Technology<span aria-hidden="true">↗</span></a><a href="./experience.html#wku">Wenzhou-Kean University<span aria-hidden="true">↗</span></a></section><section><h3>Projekte</h3><a href="./ai-poker-arena.html">AI Poker Arena<span aria-hidden="true">↗</span></a><a href="./totp.html">TOTP-Mehrfaktor-Authentifizierung<span aria-hidden="true">↗</span></a><a href="./wechat-assistant.html">WeChatBot Assistant<span aria-hidden="true">↗</span></a><a href="./gym.html">Fitnessstudio-Verwaltung<span aria-hidden="true">↗</span></a></section><p hidden role="status">Keine Treffer</p></div></dialog>
+<main class="projects-overview container" id="main" tabindex="-1">
+      <header class="overview"><h1>Meine Projekte machen Entscheidungen von KI-Agenten, Anmeldeabläufe und verschiedene Benutzerrollen erlebbar.</h1></header>
+      <div class="products"><article id="poker" class="product reveal">
+        <div class="product-cover simulation sim-poker" data-kind="poker">
+      <img alt="" src="../assets/print-poker.webp">
+      <button type="button" class="run" aria-expanded="false" aria-controls="play-poker" data-start="Vorschau" data-stop="Schließen" hidden>▶ Vorschau</button>
+      <section hidden class="play" id="play-poker" aria-label="Simulation">
+        <small>Simulation</small><div class="play-inner"><div class="cards"><i>A♠</i><i>K♦</i><i>J♣</i><i>7♠</i><i hidden>2♥</i></div>
+        <div class="hand" aria-live="polite" data-read="Platz 1 schiebt." data-check="Schieben" data-call="Mitgehen" data-turn="Du bist dran">AI · · ·</div>
+        <div class="moves"><button data-act="check">Schieben</button><button data-act="bet">Setzen 20 BB</button></div></div>
+        <button class="restart" aria-label="Wiederholen" title="Wiederholen">↻</button>
+      </section></div>
+        <a class="product-copy" href="./ai-poker-arena.html"><small>KI-Agenten · TypeScript</small><h2><svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M18 0C12 10 1 13 3 22c1 6 9 8 13 3l-4 10h12l-4-10c5 5 12 3 13-3C35 13 24 10 18 0Z"/></svg> AI Poker Arena</h2><p>Sprachmodell-Agenten treten im Texas Hold’em gegeneinander an; menschliche Spieler können beitreten und Reads live verfolgen.</p>
+        <span>Übersicht ↗</span></a></article><article id="totp" class="product reveal">
+        <div class="product-cover simulation sim-totp" data-kind="totp">
+      <img alt="" src="../assets/print-totp.webp">
+      <button type="button" class="run" aria-expanded="false" aria-controls="play-totp" data-start="Vorschau" data-stop="Schließen" hidden>▶ Vorschau</button>
+      <section hidden class="play" id="play-totp" aria-label="Simulation">
+        <small>Simulation</small><div class="play-inner"><div class="countdown"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="30"/></svg><b></b></div>
+          <strong class="sample-code"></strong></div>
+        <button class="restart" aria-label="Wiederholen" title="Wiederholen">↻</button>
+      </section></div>
+        <a class="product-copy" href="./totp.html"><small>Sicherheit · Python / Flask</small><h2><svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(0 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(30 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(60 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(90 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(120 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(150 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(180 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(210 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(240 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(270 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(300 18 18)"/><rect x="16" y="1" width="4" height="11" rx="2" transform="rotate(330 18 18)"/></svg> TOTP-Mehrfaktor-Authentifizierung</h2><p>Zeitbasiertes Einmalpasswort-System mit QR-Registrierung, Recovery-Codes, temporären Sperren und Audit-Logs.</p>
+        <span>Übersicht ↗</span></a></article><article id="chat" class="product reveal">
+        <div class="product-cover simulation sim-chat" data-kind="chat">
+      <img alt="" src="../assets/print-chat.webp">
+      <button type="button" class="run" aria-expanded="false" aria-controls="play-chat" data-start="Vorschau" data-stop="Schließen" hidden>▶ Vorschau</button>
+      <section hidden class="play" id="play-chat" aria-label="Simulation">
+        <small>Simulation</small><div class="play-inner"><div class="messages"><p>Erinnere mich um 21 Uhr an den Bericht.</p><p aria-live="polite">Ich erinnere dich um 21 Uhr.</p></div></div>
+        <button class="restart" aria-label="Wiederholen" title="Wiederholen">↻</button>
+      </section></div>
+        <a class="product-copy" href="./wechat-assistant.html"><small>KI-Anwendung</small><h2><svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M2 4h22v13H12l-7 6v-6H2zM15 20h12v-5h7v14h-4v6l-7-6h-8z"/></svg> WeChatBot Assistant</h2><p>Konversationsassistent-Prototyp für Fragen und Aufgaben direkt innerhalb von WeChat.</p>
+        <span>Übersicht ↗</span></a></article><article id="gym" class="product reveal">
+        <div class="product-cover simulation sim-gym" data-kind="gym">
+      <img alt="" src="../assets/print-gym.webp">
+      <button type="button" class="run" aria-expanded="false" aria-controls="play-gym" data-start="Vorschau" data-stop="Schließen" hidden>▶ Vorschau</button>
+      <section hidden class="play" id="play-gym" aria-label="Simulation">
+        <small>Simulation</small><div class="play-inner"><div class="slot"><strong>19:00</strong><span>Indoor Cycling</span></div>
+          <div class="seats"><b aria-live="polite">11 / 12</b>
+          <button class="book" aria-pressed="false" data-book="Buchen" data-cancel="Stornieren">Buchen</button></div></div>
+        <button class="restart" aria-label="Wiederholen" title="Wiederholen">↻</button>
+      </section></div>
+        <a class="product-copy" href="./gym.html"><small>Full Stack</small><h2><svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><rect x="2" y="7" width="32" height="22" rx="11" stroke="currentColor" fill="none" stroke-width="2.8"/><rect x="7" y="12" width="22" height="12" rx="6" stroke="currentColor" fill="none" stroke-width="2.8"/><rect x="12" y="17" width="12" height="2" rx="1" stroke="currentColor" fill="none" stroke-width="2.8"/></svg> Fitnessstudio-Verwaltung</h2><p>Getrennte Oberflächen geben Personal und Mitgliedern jeweils passende Arbeitsabläufe.</p>
+        <span>Übersicht ↗</span></a></article></div>
+      <div class="projects-footer"><a class="section-link" href="https://github.com/jianzhiy666-alt?tab=repositories">Alle Projekte auf GitHub ansehen →</a></div></main>
+<footer class="colophon">
+    <div class="container">
+      <a href="./index.html" class="imprint">Zhiyuan Jiang</a>
+      <div class="sitemap"><details><summary>Forschung</summary><a href="./tone-matters.html">Tone Matters</a><a href="./metahuman.html">MetaHuman-Anything</a><a href="./llm-judge.html">LLM-as-Judge</a><a href="./momat.html">MOMAT</a></details><details><summary>Werdegang</summary><a href="./experience.html#casia">Institute of Automation, Chinese Academy of Sciences</a><a href="./experience.html#bjca">Beijing Certificate Authority</a><a href="./experience.html#kean">Kean University</a><a href="./experience.html#jiayin">Ningbo Jiayin Technology</a><a href="./experience.html#wku">Wenzhou-Kean University</a></details><details><summary>Projekte</summary><a href="./ai-poker-arena.html">AI Poker Arena</a><a href="./totp.html">TOTP-Mehrfaktor-Authentifizierung</a><a href="./wechat-assistant.html">WeChatBot Assistant</a><a href="./gym.html">Fitnessstudio-Verwaltung</a></details></div>
+      <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+      <div class="endlinks">
+        <a href="mailto:jianzhiy@kean.edu">jianzhiy@kean.edu</a>
+        <a href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ">Google Scholar ↗</a>
+        <a href="https://github.com/jianzhiy666-alt">GitHub ↗</a>
+        <a href="#page-top">Nach oben ↑</a>
+        
+      </div>
+    </div></footer>
+</body>
+</html>

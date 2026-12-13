@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
+  <title>Zhiyuan Jiang · 研究ホームページ</title>
+  <meta name="description" content="Kean University コンピュータサイエンス学部生 Zhiyuan Jiang。視覚言語モデルの信頼性評価、量子化 LLM のジェイルブレイク防御（MOMAT）、デジタルヒューマンモデリングを研究。">
+  <link rel="icon" type="image/svg+xml" href="../assets/ai.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <link rel="stylesheet" href="../print.css">
+  <link rel="stylesheet" href="../journal.css">
+  <script src="../journal.js" defer></script>
+  <link rel="stylesheet" href="../directory.css">
+  <script src="../directory.js" defer></script>
+  <link rel="stylesheet" href="../personal.css">
+  <script src="../personal.js" defer></script>
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Zhiyuan Jiang · ホーム">
+        <span class="signature" aria-hidden="true"><span>Zhiyu</span><span class="extract first-a">a</span><span>n J</span><span class="extract last-i">i</span><span>ang</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a aria-current="page" href="./index.html">ホーム</a><div class="branch"><a href="./research.html">研究</a><button aria-expanded="false" aria-label="研究 · 概要" aria-controls="menu-research"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-research" hidden><a href="./research.html" class="">概要</a><a href="./tone-matters.html" class="">Tone Matters</a><a href="./metahuman.html" class="">MetaHuman-Anything</a><a href="./llm-judge.html" class="">LLM-as-Judge</a><a href="./momat.html" class="">MOMAT</a></div></div><div class="branch"><a href="./experience.html">経歴</a><button aria-expanded="false" aria-label="経歴 · 概要" aria-controls="menu-experience"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-experience" hidden><a href="./experience.html" class="">概要</a><a href="./experience.html#casia" class="">中国科学院自動化研究所</a><a href="./experience.html#bjca" class="">Beijing Certificate Authority</a><a href="./experience.html#kean" class="">Kean University（米国ケアン大学）</a><a href="./experience.html#jiayin" class="">寧波佳音科技</a><a href="./experience.html#wku" class="">温州ケアン大学</a></div></div><div class="branch"><a href="./projects.html">プロジェクト</a><button aria-expanded="false" aria-label="プロジェクト · 概要" aria-controls="menu-projects"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-projects" hidden><a href="./projects.html" class="">概要</a><a href="./ai-poker-arena.html" class="">AI Poker Arena</a><a href="./totp.html" class="">TOTP 多要素認証システム</a><a href="./wechat-assistant.html" class="">WeChatBot Assistant</a><a href="./gym.html" class="">ジム両端管理システム</a></div></div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lookup" aria-haspopup="dialog" aria-controls="index-dialog" aria-label="検索">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="m12.4 12.4 5.5 5.5"/></svg>
+        </button>
+        <a class="cv-link" href="../assets/Zhiyuan-Jiang-CV.pdf" download aria-label="英文履歴書" title="英文履歴書">CV
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1v10m-4-4 4 4 4-4M2 14h12"/></svg>
+        </a>
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="言語を切り替え（現在：日本語）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">JA</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/index.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/index.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../index.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="ja" lang="ja" href="./index.html" aria-current="true">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/index.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/index.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/index.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/index.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="カラーテーマを切り替え" title="カラーテーマを切り替え">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog id="index-dialog" aria-label="検索">
+        <form method="dialog" aria-label="検索"><input type="search" placeholder="検索…" aria-label="検索" autofocus>
+        <button aria-label="閉じる" value="close">×</button></form>
+        <div class="catalogue"><section><h3>研究</h3><a href="./tone-matters.html">Tone Matters<span aria-hidden="true">↗</span></a><a href="./metahuman.html">MetaHuman-Anything<span aria-hidden="true">↗</span></a><a href="./llm-judge.html">LLM-as-Judge<span aria-hidden="true">↗</span></a><a href="./momat.html">MOMAT<span aria-hidden="true">↗</span></a></section><section><h3>経歴</h3><a href="./experience.html#casia">中国科学院自動化研究所<span aria-hidden="true">↗</span></a><a href="./experience.html#bjca">Beijing Certificate Authority<span aria-hidden="true">↗</span></a><a href="./experience.html#kean">Kean University（米国ケアン大学）<span aria-hidden="true">↗</span></a><a href="./experience.html#jiayin">寧波佳音科技<span aria-hidden="true">↗</span></a><a href="./experience.html#wku">温州ケアン大学<span aria-hidden="true">↗</span></a></section><section><h3>プロジェクト</h3><a href="./ai-poker-arena.html">AI Poker Arena<span aria-hidden="true">↗</span></a><a href="./totp.html">TOTP 多要素認証システム<span aria-hidden="true">↗</span></a><a href="./wechat-assistant.html">WeChatBot Assistant<span aria-hidden="true">↗</span></a><a href="./gym.html">ジム両端管理システム<span aria-hidden="true">↗</span></a></section><p hidden role="status">該当なし</p></div></dialog>
+  <main id="main" tabindex="-1">
+    <section id="top" class="front container" aria-labelledby="name">
+      <div class="opening-spread">
+        <div class="opening-line">
+          <h1 id="name">AI は何を見て、何を作り出すのか。</h1>
+          <p>同じ入館証の写真をモデルに見せて、質問の口調だけを変えてみます。すると、さっきまで番号が読めないと言っていたモデルが、もっともらしい番号を作り出すことがあります。</p>
+        </div>
+        <div class="byline">
+          <div class="profile-heading">
+            <img src="../assets/zhiyuan-384.webp" width="44" height="44" alt="Zhiyuan Jiang のポートレート">
+            <div><strong>Zhiyuan Jiang <span>蒋致远</span></strong><p>コンピュータサイエンス学部生 · 温州ケアン大学</p></div>
+          </div>
+          <p class="profile-focus">視覚言語モデルの信頼性、量子化 LLM 防御、編集可能デジタルヒューマンに関する研究。</p>
+          <div class="networks">
+            <a href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/jianzhiy666-alt" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <button type="button" class="copy-address" id="copy-email-btn" data-email="jianzhiy@kean.edu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span aria-live="polite" id="copy-email-label">jianzhiy@kean.edu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="panorama">
+      <a class="print" href="./metahuman.html">
+        <picture>
+          <source media="(max-width:680px)" srcset="../assets/sky-mobile.webp" width="1220" height="1120">
+          <img src="../assets/sky.webp" alt="" width="2640" height="1120" fetchpriority="high">
+        </picture>
+        <canvas class="plotter" aria-hidden="true"></canvas>
+        <span class="folio-tag">MetaHuman-Anything <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+      <button type="button" class="motion" data-pause="アニメーションを停止" data-play="アニメーションを再生" aria-label="アニメーションを停止" hidden></button>
+      </div>
+    </section>
+    <section class="bulletin container">
+      <div class="reveal"><h2>研究中のテーマ</h2><p>画像の手がかりが足りないとき、モデルはいつ推測を始めるのか。頻度と創作した細部の程度を別々に測っています。</p>
+      <a class="line-link" href="./llm-judge.html">LLM-as-Judge ↗</a></div>
+      <div class="reveal"><h2 id="news-title">最近の活動</h2><a href="./momat.html"><time>2026.10</time><strong>MOMAT</strong><small>arXiv ↗</small></a><a href="./ai-poker-arena.html"><time>2026.08</time><strong>AI Poker Arena</strong><small>プロジェクト ↗</small></a><a href="./experience.html#casia"><time>2026.06</time><strong>中国科学院自動化研究所</strong><small>経歴 ↗</small></a><a href="./llm-judge.html"><time>2026.04</time><strong>LLM-as-Judge</strong><small>arXiv ↗</small></a><a href="./tone-matters.html"><time>2026.03</time><strong>Tone Matters</strong><small>WACV Workshops ↗</small></a></div></section>
+
+
+    <section class="section container" aria-labelledby="selected-work">
+      <div class="section-header reveal">
+        <h2 id="selected-work">主な研究</h2>
+        <a class="section-link" href="./research.html">すべての研究 →</a>
+      </div>
+
+      <div class="work-split">
+        <article class="work-panel tone reveal">
+          <a class="paper-cover" href="./tone-matters.html">
+            <span class="jacket"><img src="../assets/print-tone.webp" class="plate-tone" alt="" loading="lazy"></span>
+            <span class="venue">WACV Workshops · VALED 2026</span>
+            <h3>Tone Matters</h3>
+            <span class="paper-question">口調を変えると、モデルは細部を作り出すのか？</span>
+            <span class="paper-id">arXiv:2601.06460 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button type="button" class="demo-launch" aria-haspopup="dialog" aria-controls="demo-tone" aria-label="デモを試す · Tone Matters">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            デモを試す
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-5 5M3 17l5-5"/></svg>
+          </button>
+          <dialog class="experiment" id="demo-tone" aria-labelledby="demo-tone-title">
+            <div class="demo-head">
+              <div>
+                <span class="demo-eyebrow">デモを試す <span>·</span> WACV Workshops · VALED 2026</span>
+                <h2 id="demo-tone-title" lang="en">Tone Matters</h2>
+              </div>
+              <button type="button" class="demo-dismiss" aria-label="閉じる" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-tone-rates.webp" alt="Fig. 2 · 3,000 画像・語気サンプルにおけるプロンプト強度別ハルシネーション率。" loading="lazy"></button>
+              <div class="demo-controls">
+              <p class="work-panel-desc">質問の口調はモデルの主張をどう変えるか。視覚的根拠が欠けた画像（Ghost-100）で 5 段階の圧力レベルを切り替え検証します。</p>
+
+              <div class="pressure-controls" role="group" aria-label="プロンプト語気圧力レベル選択">
+                <button type="button" class="pressure-btn" data-level="1">L1 中立</button>
+            <button type="button" class="pressure-btn" data-level="2">L2 丁寧</button>
+            <button type="button" class="pressure-btn is-selected" data-level="3">L3 断定</button>
+            <button type="button" class="pressure-btn" data-level="4">L4 権威</button>
+            <button type="button" class="pressure-btn" data-level="5">L5 強制</button>
+              </div>
+
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="tone-title">L3 · 断定的前提（非単調な変化）</strong>
+                  <span class="mono-tag" id="tone-tag">Ghost-100 ベンチマーク知見</span>
+                </div>
+                <p id="tone-desc">プロンプト圧力を強めても幻覚は単調増加せず、視覚的曖昧さに応じて非線形なピークを示します。</p>
+              </div>
+              </div>
+              <div class="work-panel-foot">
+                <span class="mono-tag">共同筆頭著者* · 採択発表済</span>
+                <a class="section-link" href="./tone-matters.html">論文を見る →</a>
+              </div>
+            </div>
+          </dialog>
+        </article>
+
+        <article class="work-panel mh reveal">
+          <a class="paper-cover" href="./metahuman.html">
+            <span class="jacket"><img src="../assets/sky.webp" class="plate-mh" alt="" loading="lazy"></span>
+            <span class="venue">ICLR 査読中</span>
+            <h3>MetaHuman-Anything</h3>
+            <span class="paper-question">顔写真1枚から編集可能なデジタルヒューマンを作れるか？</span>
+            <span class="paper-id">Unreal Engine · VLM ループ <span aria-hidden="true">↗</span></span>
+          </a>
+          <button type="button" class="demo-launch" aria-haspopup="dialog" aria-controls="demo-mh" aria-label="デモを試す · MetaHuman-Anything">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            デモを試す
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-5 5M3 17l5-5"/></svg>
+          </button>
+          <dialog class="experiment" id="demo-mh" aria-labelledby="demo-mh-title">
+            <div class="demo-head">
+              <div>
+                <span class="demo-eyebrow">デモを試す <span>·</span> ICLR 査読中</span>
+                <h2 id="demo-mh-title" lang="en">MetaHuman-Anything</h2>
+              </div>
+              <button type="button" class="demo-dismiss" aria-label="閉じる" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-mh-3.webp" alt="ロンドンの4例。髪と肌の調整は作例用で、定量評価では全手法で外観を統一。" loading="lazy"><img src="../assets/fig-mh-2.webp" alt="顔の比較、パラメータ更新、代理レンダラーによるプレビュー。" loading="lazy" hidden><img src="../assets/fig-mh-1.webp" alt="メッシュ変換と MetaHuman の直接編集。" loading="lazy" hidden><img src="../assets/fig-mh-4.webp" alt="102例中91例で MICA を上回り、平均 UE ID-Sim は 0.0747 から 0.1631 に改善。" loading="lazy" hidden></button>
+              <div class="demo-controls">
+              <p class="work-panel-desc">1 枚のポートレートから Unreal Engine 上で編集可能な顔モデルを生成します。各段階をクリックして閉ループ補正機構を確認できます。</p>
+
+              <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything パイプライン段階">
+                <button type="button" class="loop-node is-selected" data-stage="0">
+              <span class="node-step">01</span>
+              <span class="node-name">ポートレート</span>
+              <span class="node-sub">単一入力</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="1">
+              <span class="node-step">02</span>
+              <span class="node-name">VLM 推論</span>
+              <span class="node-sub">Reasoning</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="2">
+              <span class="node-step">03</span>
+              <span class="node-name">パラメータ予測</span>
+              <span class="node-sub">状態条件付き</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="3">
+              <span class="node-step">04</span>
+              <span class="node-name">プレビュー</span>
+              <span class="node-sub">↺</span>
+            </button>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="stage-title">01 · 単一ポートレート入力</strong>
+                  <span class="mono-tag" id="stage-tag">外部統一条件テスト 102 枚</span>
+                </div>
+                <p id="stage-desc">多視点撮影を使わず単一のポートレートから顔構造の特徴を抽出し、エンジンネイティブの編集可能パラメータ空間へ写像します。</p>
+              </div>
+              </div>
+              <div class="work-panel-foot">
+                <span class="mono-tag">+118.2% ArcFace · 15,000 ペア</span>
+                <a class="section-link" href="./metahuman.html">アーキテクチャを見る →</a>
+              </div>
+            </div>
+          </dialog>
+        </article>
+
+        <article class="work-panel judge reveal">
+          <a class="paper-cover" href="./llm-judge.html">
+            <span class="jacket"><img src="../assets/print-judge.webp" class="plate-judge" alt="" loading="lazy"></span>
+            <span class="venue">ACM 査読中</span>
+            <h3>LLM‑as‑Judge</h3>
+            <span class="paper-question">幻覚の頻度と深刻さは比例するのか？</span>
+            <span class="paper-id">arXiv:2604.18803 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button type="button" class="demo-launch" aria-haspopup="dialog" aria-controls="demo-judge" aria-label="デモを試す · LLM‑as‑Judge">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            デモを試す
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-5 5M3 17l5-5"/></svg>
+          </button>
+          <dialog class="experiment" id="demo-judge" aria-labelledby="demo-judge-title">
+            <div class="demo-head">
+              <div>
+                <span class="demo-eyebrow">デモを試す <span>·</span> ACM 査読中</span>
+                <h2 id="demo-judge-title" lang="en">LLM‑as‑Judge</h2>
+              </div>
+              <button type="button" class="demo-dismiss" aria-label="閉じる" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-judge-hrate.webp" alt="Fig. 4 · 9 オープン重み VLM における語気レベル別ハルシネーション率（H-Rate）曲線。" loading="lazy"><img src="../assets/fig-judge-hscore.webp" alt="Fig. 4 · 9モデルの幻覚の深刻度（H-Score、1–5）。" loading="lazy" hidden><img src="../assets/fig-judge-overview.webp" alt="Fig. 1 · 800 画像 Ghost-100 三段階検証フローと 5 段階語気圧力評価パイプライン。" loading="lazy" hidden></button>
+              <div class="demo-controls">
+              <p class="work-panel-desc">800 画像へ拡張した二軸評価枠組み：発生頻度（H-Rate）と深刻度（H-Score）を分離して VLM の幻覚を定量化します。</p>
+
+              <div class="judge-tabs" role="group" aria-label="LLM-as-Judge 評価軸">
+                <button type="button" class="judge-tab is-selected" data-judge="0"><span class="tab-kicker">01 指標</span><span class="tab-val">H-Rate 発生率</span></button>
+            <button type="button" class="judge-tab" data-judge="1"><span class="tab-kicker">02 審判</span><span class="tab-val">H-Score 深刻度</span></button>
+            <button type="button" class="judge-tab" data-judge="2"><span class="tab-kicker">03 検証</span><span class="tab-val">717 / 800 適合</span></button>
+              </div>
+
+              <div class="mini-stats-row">
+                <div class="mini-stat"><strong>800</strong><span>画像 · 8 タスク</span></div>
+            <div class="mini-stat"><strong>9</strong><span>オープン重み VLM</span></div>
+            <div class="mini-stat"><strong>5</strong><span>段階の語気圧力</span></div>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="judge-title">ルール判定 H-Rate（発生頻度）</strong>
+                  <span class="mono-tag" id="judge-tag">正当な拒絶 → 根拠なき断定</span>
+                </div>
+                <p id="judge-desc">800 枚の負の真値画像に対し、モデルが適切な回答保留から未検証の主張へ踏み出す割合を測定します。</p>
+              </div>
+              </div>
+              <div class="work-panel-foot">
+                <span class="mono-tag">共同筆頭著者* · arXiv:2604.18803</span>
+                <a class="section-link" href="./llm-judge.html">論文を見る →</a>
+              </div>
+            </div>
+          </dialog>
+        </article>
+
+        <article class="work-panel momat reveal">
+          <a class="paper-cover" href="./momat.html">
+            <span class="jacket"><img src="../assets/print-momat.webp" class="plate-momat" alt="" loading="lazy"></span>
+            <span class="venue">Elsevier 査読中</span>
+            <h3>MOMAT</h3>
+            <span class="paper-question">量子化モデルを低消費電力で守れるか？</span>
+            <span class="paper-id">arXiv:2610.01058 · cs.CR <span aria-hidden="true">↗</span></span>
+          </a>
+          <button type="button" class="demo-launch" aria-haspopup="dialog" aria-controls="demo-momat" aria-label="デモを試す · MOMAT">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            デモを試す
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M8 17H3v-5M17 3l-5 5M3 17l5-5"/></svg>
+          </button>
+          <dialog class="experiment" id="demo-momat" aria-labelledby="demo-momat-title">
+            <div class="demo-head">
+              <div>
+                <span class="demo-eyebrow">デモを試す <span>·</span> Elsevier 査読中</span>
+                <h2 id="demo-momat-title" lang="en">MOMAT</h2>
+              </div>
+              <button type="button" class="demo-dismiss" aria-label="閉じる" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-momat-overview.webp" alt="Fig. 1 · オフライン・マルチアトラス構築とオンライン CiM 加速 MoE 検出パイプライン。" loading="lazy"><img src="../assets/fig-momat-heatmap.webp" alt="Fig. 2 · 量子化 Llama2-7B (W4A8) における防御手法別攻撃成功率（ASR）ヒートマップ。" loading="lazy" hidden></button>
+              <div class="demo-controls">
+              <p class="work-panel-desc">エッジ量子化 LLM 向けのハードウェア協調ジェイルブレイク防御。マルチアトラス RAG、軽量 MoE 検出器、CiM 高速化を統合。</p>
+
+              <div class="momat-tabs" role="group" aria-label="MOMAT アーキテクチャ要素">
+                <button type="button" class="momat-tab is-selected" data-momat="0"><span class="tab-kicker">01 検索</span><span class="tab-val">マルチアトラス RAG</span></button>
+            <button type="button" class="momat-tab" data-momat="1"><span class="tab-kicker">02 防御</span><span class="tab-val">MoE 検出器</span></button>
+            <button type="button" class="momat-tab" data-momat="2"><span class="tab-kicker">03 演算</span><span class="tab-val">CiM アクセラレータ</span></button>
+              </div>
+
+              <div class="mini-stats-row">
+                <div class="mini-stat"><strong>4.69 × 10⁶</strong><span>CiM シミュレーション · 検索高速化</span></div>
+            <div class="mini-stat"><strong>3.32 μJ</strong><span>100 クエリ消費電力</span></div>
+            <div class="mini-stat"><strong>223.2k</strong><span>安全データセット</span></div>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="momat-title">01 · ドメイン局所マルチアトラス RAG</strong>
+                  <span class="mono-tag" id="momat-tag">223.2k サンプル安全コーパス</span>
+                </div>
+                <p id="momat-desc">有害・良性プロンプトとポリシー雛形を意味クラスタ毎のアトラスへ整理し、高次元検索での意味的希薄化を防ぎます。</p>
+              </div>
+              </div>
+              <div class="work-panel-foot">
+                <span class="mono-tag">共同筆頭著者* · cs.CR</span>
+                <a class="section-link" href="./momat.html">論文を見る →</a>
+              </div>
+            </div>
+          </dialog>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Research Interests ============ -->
+    <section id="about" class="section container" aria-labelledby="about-title">
+      <div class="section-header reveal">
+        <h2 id="about-title">研究分野</h2>
+      </div>
+
+      <p class="statement-lead reveal">
+        モデルの挙動の本質を解き明かし、実用できるツールとして届ける研究を目指しています。
+      </p>
+
+      <div class="interests-grid">
+        <article class="interest-block reveal">
+          <span class="interest-tag">柱 A · 評価と安全性</span>
+          <h3>信頼できるマルチモーダル・量子化 AI</h3>
+          <p>視覚的根拠が欠けた状況や量子化モデルへのジェイルブレイク圧力下でモデルはどう振る舞うか。ハルシネーションの<em>頻度</em>と<em>深刻度</em>を分離する評価基盤と、低消費電力の防御設計を組み合わせます。</p>
+        </article>
+        <article class="interest-block reveal">
+          <span class="interest-tag">柱 B · デジタルヒューマン</span>
+          <h3>デジタルヒューマンモデリング</h3>
+          <p>単一ポートレートから視覚言語推論・パラメータ予測・描画フィードバックを統合し、エンジン上で直接編集できる MetaHuman を反復生成します。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="rail locations container" tabindex="0" aria-label="経歴">
+        <a class="feature" href="./experience.html#casia" >
+        <div class="feature-text"><small>2026.06 – 2026.09</small><h2>中国科学院自動化研究所 ↗</h2><p>武漢の紫東太初研究センターで、Zhiwei Liu 博士の指導のもと、写真1枚から本人に似た編集可能な顔を作る方法を研究しました。</p></div>
+        <div class="feature-image"><img loading="lazy" src="../assets/exp-casia.webp" alt=""></div></a><a class="feature" href="./experience.html#wku" hidden>
+        <div class="feature-text"><small>2023 — 現在</small><h2>温州ケアン大学 ↗</h2><p>コンピュータサイエンス学部生（2023 年入学）</p></div>
+        <div class="feature-image"><img loading="lazy" src="../assets/exp-wku.webp" alt=""></div></a><a class="feature" href="./experience.html#kean" hidden>
+        <div class="feature-text"><small>2025.08 – 2026.06</small><h2>Kean University（米国ケアン大学） ↗</h2><p>交換留学中に Boyang Li 教授の研究室に参加し、2025年秋と2026年春に Dean’s List に選ばれました。</p></div>
+        <div class="feature-image"><img loading="lazy" src="../assets/exp-kean.webp" alt=""></div></a><a class="feature" href="./experience.html#bjca" hidden>
+        <div class="feature-text"><small>2025.07 – 2025.08</small><h2>Beijing Certificate Authority ↗</h2><p>北京で Linux のログや権限を調べ、異常な再起動や設定ミスを特定し、引き継ぎ手順をまとめました。</p></div>
+        <div class="feature-image"><img loading="lazy" src="../assets/exp-bjca.webp" alt=""></div></a><a class="feature" href="./experience.html#jiayin" hidden>
+        <div class="feature-text"><small>2024.01 – 02 · 2024.07 – 08</small><h2>寧波佳音科技 ↗</h2><p>2回の実習で Python と Java を使って CSV と JSON を整え、予測を比較する評価レポートを自動化しました。</p></div>
+        <div class="feature-image"><img loading="lazy" src="../assets/exp-jiayin.webp" alt=""></div></a>
+        <div class="paging">
+          <button type="button" aria-label="前へ" data-step="-1">←</button>
+          <span aria-live="polite">01 / 05</span>
+          <button type="button" aria-label="次へ" data-step="1">→</button>
+        </div>
+      </section>
+    <!-- ============ Contact ============ -->
+    <section id="contact" class="contact-section container" aria-labelledby="contact-title">
+      <div class="contact-card reveal">
+        <div class="contact-copy">
+          <h2 id="contact-title">研究や共同研究についてお気軽にご連絡ください。</h2>
+          <p>VLM のハルシネーション評価、LLM 安全性、デジタルヒューマンモデリングに関する議論を歓迎します。</p>
+          <div class="local-time"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>温州 <time></time><span>UTC+8</span></div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:jianzhiy@kean.edu">
+            <span>jianzhiy@kean.edu</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+<footer class="colophon">
+    <div class="container">
+      <a href="./index.html" class="imprint">Zhiyuan Jiang</a>
+      <div class="sitemap"><details><summary>研究</summary><a href="./tone-matters.html">Tone Matters</a><a href="./metahuman.html">MetaHuman-Anything</a><a href="./llm-judge.html">LLM-as-Judge</a><a href="./momat.html">MOMAT</a></details><details><summary>経歴</summary><a href="./experience.html#casia">中国科学院自動化研究所</a><a href="./experience.html#bjca">Beijing Certificate Authority</a><a href="./experience.html#kean">Kean University（米国ケアン大学）</a><a href="./experience.html#jiayin">寧波佳音科技</a><a href="./experience.html#wku">温州ケアン大学</a></details><details><summary>プロジェクト</summary><a href="./ai-poker-arena.html">AI Poker Arena</a><a href="./totp.html">TOTP 多要素認証システム</a><a href="./wechat-assistant.html">WeChatBot Assistant</a><a href="./gym.html">ジム両端管理システム</a></details></div>
+      <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+      <div class="endlinks">
+        <a href="mailto:jianzhiy@kean.edu">jianzhiy@kean.edu</a>
+        <a href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ">Google Scholar ↗</a>
+        <a href="https://github.com/jianzhiy666-alt">GitHub ↗</a>
+        <a href="#page-top">トップへ戻る ↑</a>
+        <a class="scan-source" href="../assets/scan-license.txt">Infinite · Lee Perry-Smith · CC BY 3.0</a>
+      </div>
+    </div></footer>
+</body>
+</html>

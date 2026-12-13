@@ -1,0 +1,119 @@
+{
+  "name": "Zhiyuan Jiang · 蒋致远",
+  "intro": "Informatique · Wenzhou-Kean University\nAssistant de recherche de premier cycle auprès du Prof. Boyang Li, j’étudie les hallucinations des modèles vision-langage, la défense des LLM quantifiés et la modélisation d’humains numériques à partir d’un portrait.",
+  "email": "jianzhiy@kean.edu",
+  "links": {
+    "home": "Accueil",
+    "research": "Recherche",
+    "experience": "Parcours",
+    "projects": "Projets"
+  },
+  "papers": {
+    "tone": [
+      "Tone Matters",
+      "tone-matters",
+      "WACV Workshops · VALED 2026 (pp. 1353–1362)",
+      "Création de Ghost-100 à partir d’images dépourvues de preuves visuelles clés et test à cinq niveaux de pression. Une pression plus forte n’induit pas toujours plus d’hallucinations."
+    ],
+    "mh": [
+      "MetaHuman-Anything",
+      "metahuman",
+      "ICLR · Soumis",
+      "Nous transformons des portraits en personnages MetaHuman éditables. Un VLM analyse le rendu actuel, prédit les ajustements paramétriques et affine le visage à partir du rendu suivant sur un corpus de 15 000 paires couvrant 2 000 identités."
+    ],
+    "judge": [
+      "LLM-as-Judge",
+      "llm-judge",
+      "arXiv:2604.18803 · Soumis à ACM",
+      "Extension de Ghost-100 à 800 images et 8 catégories. Sur neuf modèles ouverts, H-Rate mesure la fréquence des hallucinations et H-Score leur gravité."
+    ],
+    "momat": [
+      "MOMAT",
+      "momat",
+      "arXiv:2610.01058 · Soumis à Elsevier",
+      "Présente MOMAT, un cadre de défense contre le jailbreak assisté par matériel pour les LLM quantifiés en périphérie combinant RAG multi-atlas, détecteur MoE léger et accélération CiM sur un jeu de 223,2k exemples."
+    ]
+  },
+  "focus": "Concevoir des bancs d’essai rigoureux pour comprendre les modèles et des outils concrets pour les déployer.",
+  "details": {
+    "MetaHuman-Anything": {
+      "results": {
+        "+118.2%": "Gain relatif en similarité d’identité ArcFace face à la meilleure base, mesuré sur rendus UE finaux",
+        "15,000": "Paires état-rendu",
+        "2,000": "Identités",
+        "102": "Portraits de test externes appariés"
+      },
+      "figures": [
+        [
+          "Approches",
+          "Conversion de maillage ou édition directe des paramètres MetaHuman."
+        ],
+        [
+          "Méthode",
+          "Comparaison des visages, mise à jour des paramètres et aperçu par un moteur de rendu appris."
+        ],
+        [
+          "Portraits",
+          "Quatre portraits de Londres. Coiffure et peau sont illustratives. Les mesures utilisent la même apparence pour toutes les méthodes."
+        ],
+        [
+          "Similarité",
+          "Le modèle dépasse MICA sur 91 des 102 portraits. La moyenne UE ID-Sim passe de 0,0747 à 0,1631."
+        ]
+      ]
+    },
+    "Tone Matters": "Comment le ton d’une question modifie-t-il ce qu’un VLM prétend voir ? Testez cinq niveaux de pression sur Ghost-100.",
+    "LLM-as-Judge": [
+      [
+        "800",
+        "Images · 8 tâches"
+      ],
+      [
+        "9",
+        "VLM ouverts"
+      ],
+      [
+        "5",
+        "Niveaux de ton"
+      ]
+    ],
+    "MOMAT": [
+      [
+        "4,69 × 10⁶",
+        "Simulation CiM · Accélération"
+      ],
+      [
+        "3,32 μJ",
+        "Énergie / 100 req."
+      ],
+      [
+        "223,2k",
+        "Exemples sûreté"
+      ]
+    ]
+  },
+  "profiles": {
+    "GitHub": "https://github.com/jianzhiy666-alt",
+    "Scholar": "https://scholar.google.com/citations?user=HbSKj2oAAAAJ"
+  },
+  "cofirstLabel": "Co-premier auteur",
+  "cofirst": [
+    "Tone Matters",
+    "MetaHuman-Anything",
+    "LLM-as-Judge",
+    "MOMAT"
+  ],
+  "experience": [
+    "2026.06 – 2026.09 · Institute of Automation, Chinese Academy of Sciences · Au centre Zidong Taichu de Wuhan, avec le Dr Zhiwei Liu, j’ai étudié comment créer un visage modifiable dans Unreal Engine à partir d’un portrait.",
+    "2025.07 – 2025.08 · Beijing Certificate Authority · À Pékin, j’ai examiné les journaux Linux et les droits d’accès, repéré des redémarrages inattendus et documenté les contrôles pour la relève.",
+    "2025.08 – 2026.06 · Kean University · Pendant mon échange, j’ai rejoint le groupe du Pr Boyang Li. J’ai figuré sur la Dean’s List à l’automne 2025 et au printemps 2026.",
+    "2024.01 – 02 · 2024.07 – 08 · Ningbo Jiayin Technology · Lors de deux stages, j’ai nettoyé des fichiers CSV et JSON avec Python et Java et automatisé les rapports de comparaison des prédictions.",
+    "2023 — Présent · Wenzhou-Kean University · Étudiant en informatique (depuis 2023)"
+  ],
+  "projects": [
+    "AI Poker Arena — Des agents basés sur des modèles de langage s’affrontent au Texas Hold’em ; les joueurs humains peuvent rejoindre et suivre leurs décisions en direct.",
+    "Authentification multifacteur TOTP — Système TOTP complet avec enrôlement QR, codes de secours, verrouillages temporaires et journaux d’audit.",
+    "WeChatBot Assistant — Prototype d’assistant conversationnel reliant les messages WeChat aux réponses IA pour la FAQ et l’assistance.",
+    "Gestion de salle de sport — Interfaces distinctes offrant aux membres et au personnel des outils adaptés à chaque rôle."
+  ]
+}

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
+  <title>研究 · Zhiyuan Jiang</title>
+  <meta name="description" content="Zhiyuan Jiang，Kean University 计算机科学本科生，研究方向为可信多模态模型、量化大模型安全与数字人建模。代表工作包括 Tone Matters、LLM-as-Judge、MetaHuman-Anything 与 MOMAT。">
+  <link rel="icon" type="image/svg+xml" href="../assets/ai.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <link rel="stylesheet" href="../print.css">
+  <link rel="stylesheet" href="../journal.css">
+  <script src="../journal.js" defer></script>
+  <link rel="stylesheet" href="../directory.css">
+  <script src="../directory.js" defer></script>
+  <link rel="stylesheet" href="../personal.css">
+  <script src="../personal.js" defer></script>
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Zhiyuan Jiang · 首页">
+        <span class="signature" aria-hidden="true"><span>Zhiyu</span><span class="extract first-a">a</span><span>n J</span><span class="extract last-i">i</span><span>ang</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./index.html">首页</a><div class="branch"><a aria-current="page" href="./research.html">研究</a><button aria-expanded="false" aria-label="研究 · 总览" aria-controls="menu-research"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-research" hidden><a href="./research.html" class="current">总览</a><a href="./tone-matters.html" class="">Tone Matters</a><a href="./metahuman.html" class="">MetaHuman-Anything</a><a href="./llm-judge.html" class="">LLM-as-Judge</a><a href="./momat.html" class="">MOMAT</a></div></div><div class="branch"><a href="./experience.html">经历</a><button aria-expanded="false" aria-label="经历 · 总览" aria-controls="menu-experience"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-experience" hidden><a href="./experience.html" class="">总览</a><a href="./experience.html#casia" class="">中国科学院自动化研究所</a><a href="./experience.html#bjca" class="">北京数字认证股份有限公司</a><a href="./experience.html#kean" class="">美国肯恩大学</a><a href="./experience.html#jiayin" class="">宁波佳音科技</a><a href="./experience.html#wku" class="">温州肯恩大学</a></div></div><div class="branch"><a href="./projects.html">项目</a><button aria-expanded="false" aria-label="项目 · 总览" aria-controls="menu-projects"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-projects" hidden><a href="./projects.html" class="">总览</a><a href="./ai-poker-arena.html" class="">AI Poker Arena</a><a href="./totp.html" class="">TOTP 多因素认证系统</a><a href="./wechat-assistant.html" class="">WeChatBot Assistant</a><a href="./gym.html" class="">健身房双端管理系统</a></div></div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lookup" aria-haspopup="dialog" aria-controls="index-dialog" aria-label="搜索">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="m12.4 12.4 5.5 5.5"/></svg>
+        </button>
+        <a class="cv-link" href="../assets/Zhiyuan-Jiang-CV.pdf" download aria-label="英文简历" title="英文简历">CV
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1v10m-4-4 4 4 4-4M2 14h12"/></svg>
+        </a>
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言（当前：简体中文）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">简</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option is-active" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="./research.html" aria-current="true">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/research.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../research.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="../ja/research.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/research.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/research.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/research.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/research.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog id="index-dialog" aria-label="搜索">
+        <form method="dialog" aria-label="搜索"><input type="search" placeholder="搜索…" aria-label="搜索" autofocus>
+        <button aria-label="关闭" value="close">×</button></form>
+        <div class="catalogue"><section><h3>研究</h3><a href="./tone-matters.html">Tone Matters<span aria-hidden="true">↗</span></a><a href="./metahuman.html">MetaHuman-Anything<span aria-hidden="true">↗</span></a><a href="./llm-judge.html">LLM-as-Judge<span aria-hidden="true">↗</span></a><a href="./momat.html">MOMAT<span aria-hidden="true">↗</span></a></section><section><h3>经历</h3><a href="./experience.html#casia">中国科学院自动化研究所<span aria-hidden="true">↗</span></a><a href="./experience.html#bjca">北京数字认证股份有限公司<span aria-hidden="true">↗</span></a><a href="./experience.html#kean">美国肯恩大学<span aria-hidden="true">↗</span></a><a href="./experience.html#jiayin">宁波佳音科技<span aria-hidden="true">↗</span></a><a href="./experience.html#wku">温州肯恩大学<span aria-hidden="true">↗</span></a></section><section><h3>项目</h3><a href="./ai-poker-arena.html">AI Poker Arena<span aria-hidden="true">↗</span></a><a href="./totp.html">TOTP 多因素认证系统<span aria-hidden="true">↗</span></a><a href="./wechat-assistant.html">WeChatBot Assistant<span aria-hidden="true">↗</span></a><a href="./gym.html">健身房双端管理系统<span aria-hidden="true">↗</span></a></section><p hidden role="status">没有匹配的内容</p></div></dialog>
+  <main id="main" tabindex="-1">
+    <header class="overview container"><h1 id="research-title">我研究 AI 如何理解图像、何时会编造细节，<br class="wide-break">也探索怎样让模型更安全、让数字人更易编辑。</h1>
+      <div class="subjects"><a href="./tone-matters.html"><div><svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><rect x="2" y="12.5" width="4.6" height="11" rx="2.3"/><rect x="8" y="6.0" width="4.6" height="24" rx="2.3"/><rect x="14" y="1.0" width="4.6" height="34" rx="2.3"/><rect x="20" y="9.0" width="4.6" height="18" rx="2.3"/><rect x="26" y="4.5" width="4.6" height="27" rx="2.3"/><rect x="32" y="12.0" width="4.6" height="12" rx="2.3"/></svg><span><b>提示语气</b></span></div></a><a href="./metahuman.html"><div><svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><ellipse cx="18" cy="18" rx="6" ry="15.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(0 18 18)"/><ellipse cx="18" cy="18" rx="6" ry="15.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(45 18 18)"/><ellipse cx="18" cy="18" rx="6" ry="15.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(90 18 18)"/><ellipse cx="18" cy="18" rx="6" ry="15.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(135 18 18)"/></svg><span><b>数字人建模</b></span></div></a><a href="./llm-judge.html"><div><svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path fill-rule="evenodd" d="M0 18Q18 -8 36 18Q18 44 0 18M10 18a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/><circle cx="18" cy="18" r="5"/></svg><span><b>模型评测</b></span></div></a><a href="./momat.html"><div><svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M0 10L18 1l18 9-18 9Z M0 18l5-2.5L18 22l13-6.5 5 2.5-18 9Z M0 26l5-2.5L18 30l13-6.5 5 2.5-18 9Z"/></svg><span><b>大模型安全</b></span></div></a></div></header><section class="rail single dark-rail" aria-label="研究"><a class="feature" href="./tone-matters.html" >
+        <div class="feature-text"><small>WACV Workshops · VALED 2026</small><h2>Tone Matters ↗</h2><p>MiniCPM-7B 的幻觉率从第 4 级到第 5 级反而下降 · ≈51% → 33%</p></div>
+        <div class="feature-image"><img src="../assets/print-tone.webp" class="plate-tone" alt="" loading="eager"></div></a></section>
+    <section class="paper-library container" aria-labelledby="research-title">
+      <div class="library-head"><h2>论文 <output>04</output></h2>
+        <div class="tools">
+        <select class="filter" aria-label="方向"><option value="">全部</option><option value="momat">大模型安全</option><option value="judge">模型评测</option><option value="tone">提示语气</option><option value="mh">数字人建模</option></select>
+        <select class="display-mode" aria-label="图文 / 列表"><option value="gallery">图文</option><option value="list" selected>列表</option><option value="full">论文原图</option></select>
+        <input type="search" aria-label="搜索" placeholder="搜索…"></div>
+      </div>
+      <p class="no-results" role="status" hidden>没有匹配的内容</p>
+      <div class="records" hidden><a class="record momat" href="./momat.html" data-paper-key="momat">
+          <small>大模型安全</small><div><img src="../assets/print-momat.webp" class="plate-momat" alt="" loading="lazy"></div>
+          <h3>MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</h3><p>Elsevier 在投</p></a><a class="record judge" href="./llm-judge.html" data-paper-key="judge">
+          <small>模型评测</small><div><img src="../assets/print-judge.webp" class="plate-judge" alt="" loading="lazy"></div>
+          <h3>LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models</h3><p>ACM 在投</p></a><a class="record tone" href="./tone-matters.html" data-paper-key="tone">
+          <small>提示语气</small><div><img src="../assets/print-tone.webp" class="plate-tone" alt="" loading="lazy"></div>
+          <h3>Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs</h3><p>WACV Workshops · VALED 2026</p></a><a class="record mh" href="./metahuman.html" data-paper-key="mh">
+          <small>数字人建模</small><div><img src="../assets/sky.webp" class="plate-mh" alt="" loading="lazy"></div>
+          <h3>MetaHuman-Anything: Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting</h3><p>ICLR 在投</p></a></div>
+      <div class="records-long">
+      <!-- MetaHuman-Anything -->
+      <article id="metahuman" class="spotlight reveal">
+        <div class="mh-short">
+          <div class="pub-aside"><span class="pub-year">ICLR 2027</span><span class="pub-role">共同第一作者*</span></div>
+          <div class="pub-content"><h4><a href="./metahuman.html">MetaHuman-Anything: Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting</a></h4>
+          <p class="pub-authors"><strong>Zhiyuan Jiang*</strong>, H. Zeng*, Z. Liu, G. Zhu</p><p class="pub-venue">ICLR 在投</p>
+          <div class="pub-actions"><a class="action-chip" href="./metahuman.html">研究详情 ↗</a></div></div>
+        </div>
+        <div class="spotlight-main">
+          <div class="study-intro">
+          <div class="spotlight-meta">
+            <span class="mono-badge">ICLR 在投</span>
+            <span class="mono-tag">数字人建模 · Unreal Engine · VLM 引导闭环</span>
+          </div>
+          <h2><a href="./metahuman.html">MetaHuman-Anything <span>视觉语言引导的数字人面部建模</span></a></h2>
+          <p>只需一张肖像，视觉语言模型就能比对参考照片与预览人脸的差异。参数预测模块再把这些差异转成对 MetaHuman 原生参数的调整，生成的角色仍能在虚幻引擎里继续编辑。</p>
+          <a class="paper-more" href="./metahuman.html">研究详情 ↗</a>
+          </div>
+
+          <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything 闭环流程">
+            <button type="button" class="loop-node is-selected" data-stage="0">
+              <span class="node-step">01</span>
+              <span class="node-name">输入</span>
+              <span class="node-sub">单张肖像</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="1">
+              <span class="node-step">02</span>
+              <span class="node-name">VLM 推理</span>
+              <span class="node-sub">偏差分析</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="2">
+              <span class="node-step">03</span>
+              <span class="node-name">状态预测</span>
+              <span class="node-sub">参数增量</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="3">
+              <span class="node-step">04</span>
+              <span class="node-name">预览</span>
+              <span class="node-sub">↺</span>
+            </button>
+          </div>
+
+          <div class="stage-readout" style="margin-top: 0.9rem;" aria-live="polite">
+            <div class="readout-head">
+              <strong id="stage-title">01 · 单张肖像输入</strong>
+              <span class="mono-tag" id="stage-tag">102 张外部测试肖像</span>
+            </div>
+            <p id="stage-desc">输入一张参考肖像，系统从初始人脸开始调整，无需多角度扫描。</p>
+          </div>
+        </div>
+
+        <div class="study-gallery">
+          <div class="study-select" role="group" aria-label="MetaHuman-Anything">
+            <button type="button" aria-pressed="true" aria-controls="mh-fig-3">肖像对比</button><button type="button" aria-pressed="false" aria-controls="mh-fig-2">方法</button><button type="button" aria-pressed="false" aria-controls="mh-fig-1">两条路线</button><button type="button" aria-pressed="false" aria-controls="mh-fig-4">相似度</button>
+          </div>
+          <div aria-live="polite">
+          <figure id="mh-fig-3">
+            <button class="pub-figure-btn" type="button" data-caption="四组伦敦肖像。最右列的发型和肤色仅用于展示，定量评测中所有方法均使用相同的固定外观。">
+              <img src="../assets/fig-mh-3.webp" alt="四组伦敦肖像。最右列的发型和肤色仅用于展示，定量评测中所有方法均使用相同的固定外观。" loading="eager">
+            </button>
+            <figcaption><b>Fig. 3</b> 四组伦敦肖像。最右列的发型和肤色仅用于展示，定量评测中所有方法均使用相同的固定外观。</figcaption>
+          </figure>
+          <figure id="mh-fig-2" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="推理器比对人脸，参数预测模块更新参数，代理渲染器生成下一轮预览。">
+              <img src="../assets/fig-mh-2.webp" alt="推理器比对人脸，参数预测模块更新参数，代理渲染器生成下一轮预览。" loading="lazy">
+            </button>
+            <figcaption><b>Fig. 2</b> 推理器比对人脸，参数预测模块更新参数，代理渲染器生成下一轮预览。</figcaption>
+          </figure>
+          <figure id="mh-fig-1" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="对比先重建网格再转换角色与直接编辑 MetaHuman 原生参数两条路线。">
+              <img src="../assets/fig-mh-1.webp" alt="对比先重建网格再转换角色与直接编辑 MetaHuman 原生参数两条路线。" loading="lazy">
+            </button>
+            <figcaption><b>Fig. 1</b> 对比先重建网格再转换角色与直接编辑 MetaHuman 原生参数两条路线。</figcaption>
+          </figure>
+          <figure id="mh-fig-4" hidden>
+            <button class="pub-figure-btn" type="button" data-caption="在 102 张肖像中，91 张的得分超过 MICA。平均 UE ID-Sim 从 0.0747 提升到 0.1631。">
+              <img src="../assets/fig-mh-4.webp" alt="在 102 张肖像中，91 张的得分超过 MICA。平均 UE ID-Sim 从 0.0747 提升到 0.1631。" loading="lazy">
+            </button>
+            <figcaption><b>Fig. 4</b> 在 102 张肖像中，91 张的得分超过 MICA。平均 UE ID-Sim 从 0.0747 提升到 0.1631。</figcaption>
+          </figure></div>
+        </div>
+        <div class="spotlight-metrics">
+          <div class="metric-row">
+            <strong class="metric-num" data-count="118.2" data-decimals="1" data-prefix="+" data-suffix="%">+118.2%</strong>
+            <span>最终 UE 渲染在 ArcFace 身份相似度上相对最强“重建转 MetaHuman”基线的提升</span>
+          </div>
+          <div class="metric-row">
+            <strong class="metric-num" data-count="15000" data-sep>15,000</strong>
+            <span>组状态-渲染训练配对</span>
+          </div>
+          <div class="metric-row">
+            <strong class="metric-num" data-count="2000" data-sep>2,000</strong>
+            <span>个身份</span>
+          </div>
+          <div class="metric-row">
+            <strong class="metric-num" data-count="102">102</strong>
+            <span>张外部肖像测试，外观条件固定且一致</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Publications -->
+      <div id="papers">
+        <h2 class="subsection-heading reveal">论文</h2>
+        <ol class="pub-list">
+          <li id="momat" class="pub-item momat reveal">
+            <div class="pub-aside">
+              <span class="pub-year">2026</span>
+              <span class="pub-role">共同第一作者*</span>
+            </div>
+            <div class="pub-content">
+              <h4><a href="./momat.html">MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs</a></h4>
+              <p class="pub-authors">Boyang Li*, Bingyu Shen*, Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Xinlei Guan*, Yan Ma, Miles Q. Li, Yi Sheng, Ruiyang Qin</p>
+              <p class="pub-venue">arXiv:2610.01058 · Elsevier 在投</p>
+              <p class="pub-abstract">MOMAT 按语义领域组织安全样本，通过混合专家模型判断检索结果。在存内计算仿真中，检索 100 条查询消耗 3.32 μJ。下图分别展示系统架构和量化模型上的防御效果。</p>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="图 1 · 离线分域多图谱构建与在线存内计算 MoE 越狱检测架构总览。">
+                  <img src="../assets/fig-momat-overview.webp" loading="lazy" alt="图 1 · 离线分域多图谱构建与在线存内计算 MoE 越狱检测架构总览。">
+                </button>
+                <figcaption>图 1 · 离线分域多图谱构建与在线存内计算 MoE 越狱检测架构总览。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="图 2 · 量化 Llama2-7B (W4A8) 下各防御方法的攻击成功率（ASR）热力图对比。">
+                  <img src="../assets/fig-momat-heatmap.webp" loading="lazy" alt="图 2 · 量化 Llama2-7B (W4A8) 下各防御方法的攻击成功率（ASR）热力图对比。">
+                </button>
+                <figcaption>图 2 · 量化 Llama2-7B (W4A8) 下各防御方法的攻击成功率（ASR）热力图对比。</figcaption>
+              </figure></div>
+              <div class="pub-actions">
+                <a class="action-chip paper-more" href="./momat.html">研究详情 ↗</a>
+                <a class="action-chip" href="https://arxiv.org/abs/2610.01058" target="_blank" rel="noopener noreferrer">论文</a>
+                <a class="action-chip" href="https://arxiv.org/pdf/2610.01058" target="_blank" rel="noopener noreferrer">PDF</a>
+                <button type="button" class="action-chip bibtex-toggle" data-citation="momat" aria-expanded="false" aria-controls="bib-momat">BibTeX</button>
+              </div>
+              <p class="pub-note">* 同等贡献</p>
+              <div class="bibtex-drawer" id="bib-momat" hidden>
+                <div class="drawer-bar">
+                  <span>BibTeX 引用</span>
+                  <button type="button" class="copy-bib">复制引用</button>
+                </div>
+                <pre><code>@misc{li2026momatmixturemultipleatlases,
+  title = {MOMAT: Mixture of Multiple Atlases for Low-Power Jailbreak Defense of Quantized LLMs},
+  author = {Boyang Li and Bingyu Shen and Weihao Hong and Zhiyuan Jiang and Xinlei Guan and Yan Ma and Miles Q. Li and Yi Sheng and Ruiyang Qin},
+  year = {2026},
+  eprint = {2610.01058},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url = {https://arxiv.org/abs/2610.01058}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li id="llm-judge" class="pub-item judge reveal">
+            <div class="pub-aside">
+              <span class="pub-year">2026</span>
+              <span class="pub-role">共同第一作者*</span>
+            </div>
+            <div class="pub-content">
+              <h4><a href="./llm-judge.html">LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models</a></h4>
+              <p class="pub-authors"><strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li</p>
+              <p class="pub-venue">arXiv:2604.18803 · ACM 在投</p>
+              <p class="pub-abstract">模型越常出现幻觉，编造的细节就越严重吗？我们在 800 张图像上对比了 9 个模型。H-Rate 记录幻觉出现的频率，H-Score 衡量回答中虚构细节的具体程度和确信程度，两者的变化并不总是一致。</p>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="图 1 · 800 张图像 Ghost-100 三阶段校验流程与五级语气施压评测管线。">
+                  <img src="../assets/fig-judge-overview.webp" loading="lazy" alt="图 1 · 800 张图像 Ghost-100 三阶段校验流程与五级语气施压评测管线。">
+                </button>
+                <figcaption>图 1 · 800 张图像 Ghost-100 三阶段校验流程与五级语气施压评测管线。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="图 4 · 9 个开放权重视觉语言模型随语气强度变化的幻觉发生率（H-Rate）曲线。">
+                  <img src="../assets/fig-judge-hrate.webp" loading="lazy" alt="图 4 · 9 个开放权重视觉语言模型随语气强度变化的幻觉发生率（H-Rate）曲线。">
+                </button>
+                <figcaption>图 4 · 9 个开放权重视觉语言模型随语气强度变化的幻觉发生率（H-Rate）曲线。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="图 4 · 九个模型在不同语气下的幻觉严重程度（H-Score，1–5 分）。">
+                  <img src="../assets/fig-judge-hscore.webp" loading="lazy" alt="图 4 · 九个模型在不同语气下的幻觉严重程度（H-Score，1–5 分）。">
+                </button>
+                <figcaption>图 4 · 九个模型在不同语气下的幻觉严重程度（H-Score，1–5 分）。</figcaption>
+              </figure></div>
+              <div class="pub-actions">
+                <a class="action-chip paper-more" href="./llm-judge.html">研究详情 ↗</a>
+                <a class="action-chip" href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">论文</a>
+                <a class="action-chip" href="https://arxiv.org/pdf/2604.18803" target="_blank" rel="noopener noreferrer">PDF</a>
+                <button type="button" class="action-chip bibtex-toggle" data-citation="judge" aria-expanded="false" aria-controls="bib-judge">BibTeX</button>
+              </div>
+              <p class="pub-note">* 同等贡献</p>
+              <div class="bibtex-drawer" id="bib-judge" hidden>
+                <div class="drawer-bar">
+                  <span>BibTeX 引用</span>
+                  <button type="button" class="copy-bib">复制引用</button>
+                </div>
+                <pre><code>@misc{jiang2026llmasjudge,
+  title = {LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models},
+  author = {Zhiyuan Jiang and Weihao Hong and Xinlei Guan and Tejaswi Dhandu and Miles Q. Li and Meng Xu and Kuan Huang and Umamaheswara Rao Tida and Bingyu Shen and Daehan Kwak and Boyang Li},
+  year = {2026},
+  eprint = {2604.18803},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2604.18803}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <li id="tone-matters" class="pub-item tone reveal">
+            <div class="pub-aside">
+              <span class="pub-year">2026</span>
+              <span class="pub-role">共同第一作者*</span>
+            </div>
+            <div class="pub-content">
+              <h4><a href="./tone-matters.html">Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs</a></h4>
+              <p class="pub-authors">Weihao Hong*, <strong>Zhiyuan Jiang*</strong>, Bingyu Shen, Xinlei Guan, Yangyi Feng, Meng Xu, Boyang Li</p>
+              <p class="pub-venue">WACV Workshops · VALED 2026（pp. 1353–1362）</p>
+              <p class="pub-abstract">当门禁卡上的数字根本看不清时，模型会怎么回答？在图 1 的例子中，模型起初拒答，随后编出卡号，在压力最强时又拒绝回答。图 2 和图 3 展示了三个模型在完整测试集上的表现。</p>
+<div class="pub-figures"><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="图 1 · 门禁卡案例：五个提问语气等级下的非单调幻觉变化示例。">
+                  <img src="../assets/fig-tone-teaser.webp" loading="lazy" alt="图 1 · 门禁卡案例：五个提问语气等级下的非单调幻觉变化示例。">
+                </button>
+                <figcaption>图 1 · 门禁卡案例：五个提问语气等级下的非单调幻觉变化示例。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="图 2 · 3,000 组图像-语气样本上幻觉率随提示压力的非单调响应趋势。">
+                  <img src="../assets/fig-tone-rates.webp" loading="lazy" alt="图 2 · 3,000 组图像-语气样本上幻觉率随提示压力的非单调响应趋势。">
+                </button>
+                <figcaption>图 2 · 3,000 组图像-语气样本上幻觉率随提示压力的非单调响应趋势。</figcaption>
+              </figure><figure class="pub-figure">
+                <button type="button" class="pub-figure-btn" data-caption="图 3 · 五级提示压力下的幻觉严重程度（HSS）。">
+                  <img src="../assets/fig-tone-scores.webp" loading="lazy" alt="图 3 · 五级提示压力下的幻觉严重程度（HSS）。">
+                </button>
+                <figcaption>图 3 · 五级提示压力下的幻觉严重程度（HSS）。</figcaption>
+              </figure></div>
+              <div class="pub-actions">
+                <a class="action-chip paper-more" href="./tone-matters.html">研究详情 ↗</a>
+                <a class="action-chip" href="https://arxiv.org/abs/2601.06460" target="_blank" rel="noopener noreferrer">论文</a>
+                <a class="action-chip" href="https://openaccess.thecvf.com/content/WACV2026W/VALED/papers/Hong_Tone_Matters_The_Impact_of_Linguistic_Tone_on_Hallucination_in_WACVW_2026_paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+                <a class="action-chip" href="https://github.com/bli1/tone-matters" target="_blank" rel="noopener noreferrer">数据集</a>
+                <button type="button" class="action-chip bibtex-toggle" data-citation="tone" aria-expanded="false" aria-controls="bib-tone">BibTeX</button>
+              </div>
+              <p class="pub-note">* 同等贡献</p>
+              <div class="bibtex-drawer" id="bib-tone" hidden>
+                <div class="drawer-bar">
+                  <span>BibTeX 引用</span>
+                  <button type="button" class="copy-bib">复制引用</button>
+                </div>
+                <pre><code>@InProceedings{Hong_2026_WACV,
+  author = {Hong, Weihao and Jiang, Zhiyuan and Shen, Bingyu and Guan, Xinlei and Feng, Yangyi and Xu, Meng and Li, Boyang},
+  title = {Tone Matters: The Impact of Linguistic Tone on Hallucination in VLMs},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops},
+  month = {March},
+  year = {2026},
+  pages = {1353--1362}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+      </div>
+    </section>
+  </main>
+<footer class="colophon">
+    <div class="container">
+      <a href="./index.html" class="imprint">Zhiyuan Jiang</a>
+      <div class="sitemap"><details><summary>研究</summary><a href="./tone-matters.html">Tone Matters</a><a href="./metahuman.html">MetaHuman-Anything</a><a href="./llm-judge.html">LLM-as-Judge</a><a href="./momat.html">MOMAT</a></details><details><summary>经历</summary><a href="./experience.html#casia">中国科学院自动化研究所</a><a href="./experience.html#bjca">北京数字认证股份有限公司</a><a href="./experience.html#kean">美国肯恩大学</a><a href="./experience.html#jiayin">宁波佳音科技</a><a href="./experience.html#wku">温州肯恩大学</a></details><details><summary>项目</summary><a href="./ai-poker-arena.html">AI Poker Arena</a><a href="./totp.html">TOTP 多因素认证系统</a><a href="./wechat-assistant.html">WeChatBot Assistant</a><a href="./gym.html">健身房双端管理系统</a></details></div>
+      <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+      <div class="endlinks">
+        <a href="mailto:jianzhiy@kean.edu">jianzhiy@kean.edu</a>
+        <a href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ">Google Scholar ↗</a>
+        <a href="https://github.com/jianzhiy666-alt">GitHub ↗</a>
+        <a href="#page-top">回到顶部 ↑</a>
+        
+      </div>
+    </div></footer>
+</body>
+</html>

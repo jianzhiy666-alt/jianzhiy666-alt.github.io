@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
+  <title>MetaHuman-Anything · Zhiyuan Jiang</title>
+  <meta name="description" content="顔写真1枚から編集可能なデジタルヒューマンを作れるか？ MetaHuman-Anything: Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting">
+  <link rel="icon" type="image/svg+xml" href="../assets/ai.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <link rel="stylesheet" href="../print.css">
+  <link rel="stylesheet" href="../journal.css">
+  <script src="../journal.js" defer></script>
+  <link rel="stylesheet" href="../directory.css">
+  <script src="../directory.js" defer></script>
+  <link rel="stylesheet" href="../personal.css">
+  <script src="../personal.js" defer></script>
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Zhiyuan Jiang · ホーム">
+        <span class="signature" aria-hidden="true"><span>Zhiyu</span><span class="extract first-a">a</span><span>n J</span><span class="extract last-i">i</span><span>ang</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="./index.html">ホーム</a><div class="branch"><a aria-current="page" href="./research.html">研究</a><button aria-expanded="false" aria-label="研究 · 概要" aria-controls="menu-research"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-research" hidden><a href="./research.html" class="">概要</a><a href="./tone-matters.html" class="">Tone Matters</a><a href="./metahuman.html" class="current">MetaHuman-Anything</a><a href="./llm-judge.html" class="">LLM-as-Judge</a><a href="./momat.html" class="">MOMAT</a></div></div><div class="branch"><a href="./experience.html">経歴</a><button aria-expanded="false" aria-label="経歴 · 概要" aria-controls="menu-experience"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-experience" hidden><a href="./experience.html" class="">概要</a><a href="./experience.html#casia" class="">中国科学院自動化研究所</a><a href="./experience.html#bjca" class="">Beijing Certificate Authority</a><a href="./experience.html#kean" class="">Kean University（米国ケアン大学）</a><a href="./experience.html#jiayin" class="">寧波佳音科技</a><a href="./experience.html#wku" class="">温州ケアン大学</a></div></div><div class="branch"><a href="./projects.html">プロジェクト</a><button aria-expanded="false" aria-label="プロジェクト · 概要" aria-controls="menu-projects"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-projects" hidden><a href="./projects.html" class="">概要</a><a href="./ai-poker-arena.html" class="">AI Poker Arena</a><a href="./totp.html" class="">TOTP 多要素認証システム</a><a href="./wechat-assistant.html" class="">WeChatBot Assistant</a><a href="./gym.html" class="">ジム両端管理システム</a></div></div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lookup" aria-haspopup="dialog" aria-controls="index-dialog" aria-label="検索">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="m12.4 12.4 5.5 5.5"/></svg>
+        </button>
+        <a class="cv-link" href="../assets/Zhiyuan-Jiang-CV.pdf" download aria-label="英文履歴書" title="英文履歴書">CV
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1v10m-4-4 4 4 4-4M2 14h12"/></svg>
+        </a>
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="言語を切り替え（現在：日本語）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">JA</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/metahuman.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/metahuman.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../metahuman.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="ja" lang="ja" href="./metahuman.html" aria-current="true">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/metahuman.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/metahuman.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/metahuman.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/metahuman.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="カラーテーマを切り替え" title="カラーテーマを切り替え">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog id="index-dialog" aria-label="検索">
+        <form method="dialog" aria-label="検索"><input type="search" placeholder="検索…" aria-label="検索" autofocus>
+        <button aria-label="閉じる" value="close">×</button></form>
+        <div class="catalogue"><section><h3>研究</h3><a href="./tone-matters.html">Tone Matters<span aria-hidden="true">↗</span></a><a href="./metahuman.html">MetaHuman-Anything<span aria-hidden="true">↗</span></a><a href="./llm-judge.html">LLM-as-Judge<span aria-hidden="true">↗</span></a><a href="./momat.html">MOMAT<span aria-hidden="true">↗</span></a></section><section><h3>経歴</h3><a href="./experience.html#casia">中国科学院自動化研究所<span aria-hidden="true">↗</span></a><a href="./experience.html#bjca">Beijing Certificate Authority<span aria-hidden="true">↗</span></a><a href="./experience.html#kean">Kean University（米国ケアン大学）<span aria-hidden="true">↗</span></a><a href="./experience.html#jiayin">寧波佳音科技<span aria-hidden="true">↗</span></a><a href="./experience.html#wku">温州ケアン大学<span aria-hidden="true">↗</span></a></section><section><h3>プロジェクト</h3><a href="./ai-poker-arena.html">AI Poker Arena<span aria-hidden="true">↗</span></a><a href="./totp.html">TOTP 多要素認証システム<span aria-hidden="true">↗</span></a><a href="./wechat-assistant.html">WeChatBot Assistant<span aria-hidden="true">↗</span></a><a href="./gym.html">ジム両端管理システム<span aria-hidden="true">↗</span></a></section><p hidden role="status">該当なし</p></div></dialog>
+<main id="main" tabindex="-1" data-paper="mh" class="study mh">
+      <details class="contents"><summary class="container" aria-label="目次"><span>01</span><b>MetaHuman-Anything</b></summary>
+        <nav class="container"><a href="#page-top"><span>01</span>MetaHuman-Anything</a><a href="#experiment"><span>02</span>デモ</a><a href="#figures"><span>03</span>論文の図</a></nav></details>
+      <div class="paper-intro container">
+      <h1 class="chapter-title"><strong>MetaHuman-Anything&nbsp;<svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><ellipse cx="18" cy="18" rx="6" ry="15.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(0 18 18)"/><ellipse cx="18" cy="18" rx="6" ry="15.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(45 18 18)"/><ellipse cx="18" cy="18" rx="6" ry="15.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(90 18 18)"/><ellipse cx="18" cy="18" rx="6" ry="15.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(135 18 18)"/></svg></strong> 顔写真1枚から編集可能なデジタルヒューマンを作れるか？</h1>
+      <div class="chapter-notes"><nav><a href="./research.html#metahuman">← 研究</a><a href="#experiment">デモ ↓</a><a href="#figures">論文の図 ↓</a></nav><section><h2>手法</h2><p>1 枚のポートレートから Unreal Engine 上で編集可能な顔モデルを生成します。各段階をクリックして閉ループ補正機構を確認できます。</p></section><section><h2>結果</h2><p>1 枚のポートレートから Unreal Engine 上で編集可能な MetaHuman キャラクターを構築します。VLM が現在の描画と目標画像を比較して顔パラメータの変化を予測し、再描画を戻して反復精密化します。2,000 名・15,000 組の状態-描画ペアを収録。</p></section></div>
+    </div>
+      <div class="container">
+        <section class="finding reveal">
+      <div><h2>主な結果 <a href="#figure-mh-4">Fig. 4 ↓</a></h2><strong>91 / 102</strong><p>枚で ArcFace 類似度が MICA を上回った</p></div>
+      <div><h2>私の担当 · 共同筆頭著者</h2>
+        <p>15,000 組の学習データを作成し、Qwen2.5-VL の微調整と推論、パラメータ推定、代理レンダリングを担当しました。</p><a href="./experience.html#casia">CASIA ↗</a></div>
+      </section>
+        <section class="credit-line"><div><span>ICLR 査読中</span><h2 lang="en">MetaHuman-Anything: Vision-Language Face Similarity Grounding for Engine-Friendly Digital Human Sculpting</h2><p class="byline" lang="en"><strong>Zhiyuan Jiang*</strong>, H. Zeng*, Z. Liu, G. Zhu <small lang="ja">* 同等貢献</small></p></div><div class="study-plate"><img src="../assets/sky.webp" class="plate-mh" alt="" loading="lazy"></div></section>
+        <section id="experiment" aria-label="デモ">
+          <div class="experiment embedded" id="demo-mh">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-mh-3.webp" alt="ロンドンの4例。髪と肌の調整は作例用で、定量評価では全手法で外観を統一。" loading="lazy"><img src="../assets/fig-mh-2.webp" alt="顔の比較、パラメータ更新、代理レンダラーによるプレビュー。" loading="lazy" hidden><img src="../assets/fig-mh-1.webp" alt="メッシュ変換と MetaHuman の直接編集。" loading="lazy" hidden><img src="../assets/fig-mh-4.webp" alt="102例中91例で MICA を上回り、平均 UE ID-Sim は 0.0747 から 0.1631 に改善。" loading="lazy" hidden></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">1 枚のポートレートから Unreal Engine 上で編集可能な顔モデルを生成します。各段階をクリックして閉ループ補正機構を確認できます。</p>
+                
+              <div class="loop-diagram" role="group" aria-label="MetaHuman-Anything パイプライン段階">
+                <button type="button" class="loop-node is-selected" data-stage="0">
+              <span class="node-step">01</span>
+              <span class="node-name">ポートレート</span>
+              <span class="node-sub">単一入力</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="1">
+              <span class="node-step">02</span>
+              <span class="node-name">VLM 推論</span>
+              <span class="node-sub">Reasoning</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="2">
+              <span class="node-step">03</span>
+              <span class="node-name">パラメータ予測</span>
+              <span class="node-sub">状態条件付き</span>
+            </button>
+            <span class="loop-arrow" aria-hidden="true">→</span>
+            <button type="button" class="loop-node" data-stage="3">
+              <span class="node-step">04</span>
+              <span class="node-name">プレビュー</span>
+              <span class="node-sub">↺</span>
+            </button>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="stage-title">01 · 単一ポートレート入力</strong>
+                  <span class="mono-tag" id="stage-tag">外部統一条件テスト 102 枚</span>
+                </div>
+                <p id="stage-desc">多視点撮影を使わず単一のポートレートから顔構造の特徴を抽出し、エンジンネイティブの編集可能パラメータ空間へ写像します。</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">+118.2% ArcFace · 15,000 ペア</span>
+                <a href="#figures" class="section-link">論文の図 ↓</a></div>
+            </div>
+          </div>
+        </section>
+        <dl class="outcomes"><div><dt>+118.2%</dt><dd>最終 UE 描画における最強のベースライン比 ArcFace ID 類似度の相対改善率</dd></div><div><dt>15,000</dt><dd>状態・描画ペア数</dd></div><div><dt>2,000</dt><dd>アイデンティティ数</dd></div><div><dt>102</dt><dd>外部統一条件テスト用ポートレート枚数</dd></div></dl>
+        <section id="figures" class="study-figures"><h2>論文の図</h2>
+          <div class="plates"><figure id="figure-mh-1">
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · メッシュ変換と MetaHuman の直接編集。">
+        <img loading="lazy" src="../assets/fig-mh-1.webp" alt="Fig. 1 · メッシュ変換と MetaHuman の直接編集。">
+      </button><figcaption>Fig. 1 · メッシュ変換と MetaHuman の直接編集。</figcaption></figure><figure id="figure-mh-2">
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 2 · 顔の比較、パラメータ更新、代理レンダラーによるプレビュー。">
+        <img loading="lazy" src="../assets/fig-mh-2.webp" alt="Fig. 2 · 顔の比較、パラメータ更新、代理レンダラーによるプレビュー。">
+      </button><figcaption>Fig. 2 · 顔の比較、パラメータ更新、代理レンダラーによるプレビュー。</figcaption></figure><figure id="figure-mh-3">
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 3 · ロンドンの4例。髪と肌の調整は作例用で、定量評価では全手法で外観を統一。">
+        <img loading="lazy" src="../assets/fig-mh-3.webp" alt="Fig. 3 · ロンドンの4例。髪と肌の調整は作例用で、定量評価では全手法で外観を統一。">
+      </button><figcaption>Fig. 3 · ロンドンの4例。髪と肌の調整は作例用で、定量評価では全手法で外観を統一。</figcaption></figure><figure id="figure-mh-4">
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · 102例中91例で MICA を上回り、平均 UE ID-Sim は 0.0747 から 0.1631 に改善。">
+        <img loading="lazy" src="../assets/fig-mh-4.webp" alt="Fig. 4 · 102例中91例で MICA を上回り、平均 UE ID-Sim は 0.0747 から 0.1631 に改善。">
+      </button><figcaption>Fig. 4 · 102例中91例で MICA を上回り、平均 UE ID-Sim は 0.0747 から 0.1631 に改善。</figcaption></figure></div>
+        </section>
+        
+        <nav class="study-links"><a href="./research.html#metahuman">← 研究</a><a href="./llm-judge.html">次の論文 <b lang="en">LLM-as-Judge</b> →</a></nav>
+      </div>
+    </main>
+<footer class="colophon">
+    <div class="container">
+      <a href="./index.html" class="imprint">Zhiyuan Jiang</a>
+      <div class="sitemap"><details><summary>研究</summary><a href="./tone-matters.html">Tone Matters</a><a href="./metahuman.html">MetaHuman-Anything</a><a href="./llm-judge.html">LLM-as-Judge</a><a href="./momat.html">MOMAT</a></details><details><summary>経歴</summary><a href="./experience.html#casia">中国科学院自動化研究所</a><a href="./experience.html#bjca">Beijing Certificate Authority</a><a href="./experience.html#kean">Kean University（米国ケアン大学）</a><a href="./experience.html#jiayin">寧波佳音科技</a><a href="./experience.html#wku">温州ケアン大学</a></details><details><summary>プロジェクト</summary><a href="./ai-poker-arena.html">AI Poker Arena</a><a href="./totp.html">TOTP 多要素認証システム</a><a href="./wechat-assistant.html">WeChatBot Assistant</a><a href="./gym.html">ジム両端管理システム</a></details></div>
+      <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+      <div class="endlinks">
+        <a href="mailto:jianzhiy@kean.edu">jianzhiy@kean.edu</a>
+        <a href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ">Google Scholar ↗</a>
+        <a href="https://github.com/jianzhiy666-alt">GitHub ↗</a>
+        <a href="#page-top">トップへ戻る ↑</a>
+        <a class="scan-source" href="../assets/scan-license.txt">Infinite · Lee Perry-Smith · CC BY 3.0</a>
+      </div>
+    </div></footer>
+</body>
+</html>

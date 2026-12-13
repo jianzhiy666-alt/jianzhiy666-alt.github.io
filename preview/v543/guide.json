@@ -1,0 +1,119 @@
+{
+  "name": "Zhiyuan Jiang · 蒋致远",
+  "intro": "Computer Science · Wenzhou-Kean University\nWhy do models confidently read text that no one can see? I work with Prof. Boyang Li on multimodal hallucinations, safety in quantized language models and digital human modeling.",
+  "email": "jianzhiy@kean.edu",
+  "links": {
+    "home": "Home",
+    "research": "Research",
+    "experience": "Experience",
+    "projects": "Projects"
+  },
+  "papers": {
+    "tone": [
+      "Tone Matters",
+      "tone-matters",
+      "WACV Workshops · VALED 2026 (pp. 1353–1362)",
+      "Can a model read a card with illegible text? In this example it initially abstains, fabricates a number under pressure, then refuses again at the strongest level. The plots show how three models respond across the full benchmark."
+    ],
+    "mh": [
+      "MetaHuman-Anything",
+      "metahuman",
+      "ICLR · Under Review",
+      "Starting from one portrait, a vision-language model compares the face with a preview. A second model translates the differences into edits to native MetaHuman parameters. The result stays editable in Unreal Engine."
+    ],
+    "judge": [
+      "LLM-as-Judge",
+      "llm-judge",
+      "arXiv:2604.18803 · Manuscript submitted to ACM",
+      "Across 800 images and nine models, frequent hallucinations were not always severe. H-Rate counts unsupported answers. H-Score measures how confidently and specifically a model invents details."
+    ],
+    "momat": [
+      "MOMAT",
+      "momat",
+      "arXiv:2610.01058 · Preprint submitted to Elsevier",
+      "MOMAT groups safety examples into domain-specific atlases and uses a mixture of experts to assess retrieved matches. For 100 queries, the simulated compute-in-memory design used 3.32 μJ for retrieval. We evaluated defense quality separately on quantized models."
+    ]
+  },
+  "focus": "I build benchmarks to understand how models behave and tools to put them to work.",
+  "details": {
+    "MetaHuman-Anything": {
+      "results": {
+        "+118.2%": "Relative gain in ArcFace identity similarity over the strongest reconstruction-to-MetaHuman baseline, measured on final UE renders",
+        "15,000": "Parameter states paired with renders",
+        "2,000": "Identities",
+        "102": "External test portraits under matched appearance settings"
+      },
+      "figures": [
+        [
+          "Two routes",
+          "Mesh conversion and direct editing of native MetaHuman parameters."
+        ],
+        [
+          "Method",
+          "The Reasoner compares faces. The Grounder updates parameters, and a learned renderer previews the next face."
+        ],
+        [
+          "Portraits",
+          "Four London portraits. Hair and skin are styled for illustration. All scored renders use the same fixed appearance."
+        ],
+        [
+          "Similarity",
+          "The editor outperforms MICA on 91 of 102 portraits. Mean UE ID-Sim rises from 0.0747 to 0.1631."
+        ]
+      ]
+    },
+    "Tone Matters": "How does linguistic tone shift what a VLM claims to see? Test five prompt pressure tiers on Ghost-100 images missing key visual evidence.",
+    "LLM-as-Judge": [
+      [
+        "800",
+        "Images · 8 tasks"
+      ],
+      [
+        "9",
+        "Open-weight VLMs"
+      ],
+      [
+        "5",
+        "Tone intensities"
+      ]
+    ],
+    "MOMAT": [
+      [
+        "4.69 × 10⁶",
+        "CiM simulation · Retrieval speedup"
+      ],
+      [
+        "3.32 μJ",
+        "Energy / 100 queries"
+      ],
+      [
+        "223.2k",
+        "Safety samples"
+      ]
+    ]
+  },
+  "profiles": {
+    "GitHub": "https://github.com/jianzhiy666-alt",
+    "Scholar": "https://scholar.google.com/citations?user=HbSKj2oAAAAJ"
+  },
+  "cofirstLabel": "Co-first author",
+  "cofirst": [
+    "Tone Matters",
+    "MetaHuman-Anything",
+    "LLM-as-Judge",
+    "MOMAT"
+  ],
+  "experience": [
+    "2026.06 – 2026.09 · Institute of Automation, Chinese Academy of Sciences · At the Zidong Taichu Foundation Model Research Center in Wuhan, I worked on a question with Dr. Zhiwei Liu. How could a single portrait become a likeness an artist could still edit in Unreal Engine?",
+    "2025.07 – 2025.08 · Beijing Certificate Authority · At BJCA in Beijing, I worked on infrastructure and server operations. I reviewed Linux logs and permissions to spot unexpected restarts and access issues, then documented the checks for the next shift.",
+    "2025.08 – 2026.06 · Kean University · During my exchange I joined Prof. Boyang Li’s group as an undergraduate research assistant. I made the Dean’s List in fall 2025 and spring 2026.",
+    "2024.01 – 02 · 2024.07 – 08 · Ningbo Jiayin Technology · Across two algorithm internships, I wrote Python and Java tools to clean CSV and JSON logs and compare model predictions. The team could rerun the same evaluation and review the differences in a report.",
+    "2023 — Present · Wenzhou-Kean University · Computer science undergraduate (enrolled 2023)"
+  ],
+  "projects": [
+    "AI Poker Arena — Language-model agents compete in a Texas hold’em tournament. Human players can join and follow the agents’ reads and decisions in real time.",
+    "TOTP multifactor authentication — A time-based one-time password system with QR enrollment, recovery codes, temporary login lockouts and audit logs.",
+    "WeChatBot Assistant — A conversational assistant prototype for answering questions and helping with tasks inside WeChat.",
+    "Gym management system — Separate interfaces give gym staff and members access to the tasks relevant to their roles."
+  ]
+}

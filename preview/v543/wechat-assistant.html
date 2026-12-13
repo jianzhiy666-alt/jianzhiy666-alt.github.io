@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
+  <title>WeChatBot Assistant · Zhiyuan Jiang</title>
+  <meta name="description" content="A conversational assistant prototype for answering questions and helping with tasks inside WeChat.">
+  <link rel="icon" type="image/svg+xml" href="./assets/ai.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script src="./script.js" defer></script>
+  <script src="./studio.js" defer></script>
+  <link rel="stylesheet" href="./assistant.css">
+  <link rel="stylesheet" href="./folio.css">
+  <link rel="stylesheet" href="./edition.css">
+  <link rel="stylesheet" href="./print.css">
+  <link rel="stylesheet" href="./journal.css">
+  <script src="./journal.js" defer></script>
+  <link rel="stylesheet" href="./directory.css">
+  <script src="./directory.js" defer></script>
+  <link rel="stylesheet" href="./personal.css">
+  <script src="./personal.js" defer></script>
+  <script src="./assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Zhiyuan Jiang · Home">
+        <span class="signature" aria-hidden="true"><span>Zhiyu</span><span class="extract first-a">a</span><span>n J</span><span class="extract last-i">i</span><span>ang</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a><div class="branch"><a href="./research.html">Research</a><button aria-expanded="false" aria-label="Research · Overview" aria-controls="menu-research"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-research" hidden><a href="./research.html" class="">Overview</a><a href="./tone-matters.html" class="">Tone Matters</a><a href="./metahuman.html" class="">MetaHuman-Anything</a><a href="./llm-judge.html" class="">LLM-as-Judge</a><a href="./momat.html" class="">MOMAT</a></div></div><div class="branch"><a href="./experience.html">Experience</a><button aria-expanded="false" aria-label="Experience · Overview" aria-controls="menu-experience"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-experience" hidden><a href="./experience.html" class="">Overview</a><a href="./experience.html#casia" class="">Institute of Automation, Chinese Academy of Sciences</a><a href="./experience.html#bjca" class="">Beijing Certificate Authority</a><a href="./experience.html#kean" class="">Kean University</a><a href="./experience.html#jiayin" class="">Ningbo Jiayin Technology</a><a href="./experience.html#wku" class="">Wenzhou-Kean University</a></div></div><div class="branch"><a aria-current="page" href="./projects.html">Projects</a><button aria-expanded="false" aria-label="Projects · Overview" aria-controls="menu-projects"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-projects" hidden><a href="./projects.html" class="">Overview</a><a href="./ai-poker-arena.html" class="">AI Poker Arena</a><a href="./totp.html" class="">TOTP multifactor authentication</a><a href="./wechat-assistant.html" class="current">WeChatBot Assistant</a><a href="./gym.html" class="">Gym management system</a></div></div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lookup" aria-haspopup="dialog" aria-controls="index-dialog" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="m12.4 12.4 5.5 5.5"/></svg>
+        </button>
+        <a class="cv-link" href="./assets/Zhiyuan-Jiang-CV.pdf" download aria-label="Download CV" title="Download CV">CV
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1v10m-4-4 4 4 4-4M2 14h12"/></svg>
+        </a>
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Switch language (current: English)">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">EN</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="./zh/wechat-assistant.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="./zh-tw/wechat-assistant.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="en" lang="en" href="./wechat-assistant.html" aria-current="true">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ja" lang="ja" href="./ja/wechat-assistant.html">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="./ko/wechat-assistant.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="./fr/wechat-assistant.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="./de/wechat-assistant.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="./es/wechat-assistant.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog id="index-dialog" aria-label="Search">
+        <form method="dialog" aria-label="Search"><input type="search" placeholder="Search…" aria-label="Search" autofocus>
+        <button aria-label="Close" value="close">×</button></form>
+        <div class="catalogue"><section><h3>Research</h3><a href="./tone-matters.html">Tone Matters<span aria-hidden="true">↗</span></a><a href="./metahuman.html">MetaHuman-Anything<span aria-hidden="true">↗</span></a><a href="./llm-judge.html">LLM-as-Judge<span aria-hidden="true">↗</span></a><a href="./momat.html">MOMAT<span aria-hidden="true">↗</span></a></section><section><h3>Experience</h3><a href="./experience.html#casia">Institute of Automation, Chinese Academy of Sciences<span aria-hidden="true">↗</span></a><a href="./experience.html#bjca">Beijing Certificate Authority<span aria-hidden="true">↗</span></a><a href="./experience.html#kean">Kean University<span aria-hidden="true">↗</span></a><a href="./experience.html#jiayin">Ningbo Jiayin Technology<span aria-hidden="true">↗</span></a><a href="./experience.html#wku">Wenzhou-Kean University<span aria-hidden="true">↗</span></a></section><section><h3>Projects</h3><a href="./ai-poker-arena.html">AI Poker Arena<span aria-hidden="true">↗</span></a><a href="./totp.html">TOTP multifactor authentication<span aria-hidden="true">↗</span></a><a href="./wechat-assistant.html">WeChatBot Assistant<span aria-hidden="true">↗</span></a><a href="./gym.html">Gym management system<span aria-hidden="true">↗</span></a></section><p hidden role="status">No results</p></div></dialog>
+<main id="main" tabindex="-1" class="case container" data-project="chat">
+      <h1 class="chapter-title"><strong>WeChatBot Assistant&nbsp;<svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M2 4h22v13H12l-7 6v-6H2zM15 20h12v-5h7v14h-4v6l-7-6h-8z"/></svg></strong> A conversational assistant prototype for answering questions and helping with tasks inside WeChat.</h1>
+      <div class="chapter-notes"><nav><a href="./projects.html">← Projects</a><a href="#demo">Interactive demo ↓</a></nav><section><h2>Reading a paper</h2><p>Ask for a short summary of an abstract. The reply separates the method, data and results.</p></section><section><h2>Remembering a task</h2><p>A request to submit a report at 9 p.m. follows a different path. The assistant interprets the time and schedules a reminder.</p></section></div>
+      <section class="showpiece" id="demo">
+        <div><small>AI application</small><h2>WeChatBot Assistant</h2>
+        <div class="product-cover simulation sim-chat" data-kind="chat">
+      <img alt="" src="./assets/print-chat.webp">
+      <button type="button" class="run" aria-expanded="false" aria-controls="play-chat" data-start="Preview" data-stop="Close" hidden>▶ Preview</button>
+      <section hidden class="play" id="play-chat" aria-label="Simulation">
+        <small>Simulation</small><div class="play-inner"><div class="messages"><p>Remind me to submit my report at 9 tonight.</p><p aria-live="polite">Done. I’ll remind you at 9 pm.</p></div></div>
+        <button class="restart" aria-label="Replay" title="Replay">↻</button>
+      </section></div></div>
+        <div class="case-stage"><h2>Interactive demo</h2>          <div class="proj-stage" data-proj-kind="chat">
+            <div class="proj-tabs">
+              <button type="button" class="proj-tab is-selected" data-user="Summarize this arXiv abstract in 3 takeaways" data-bot="Extracted core method, dataset scale, and key benchmark gains—want the BibTeX entry too?" data-route="WeChat Webhook → Context Router → LLM Reply">Paper Digest</button>
+              <button type="button" class="proj-tab" data-user="Remind me at 9 PM to submit the lab report" data-bot="Scheduled a 21:00 WeChat notification with your submission checklist." data-route="WeChat Msg → Intent Parser → Job Queue">Reminder</button>
+            </div>
+            <div class="chat-window">
+              <div class="chat-bubble is-user">Summarize this arXiv abstract in 3 takeaways</div>
+              <div class="chat-bubble is-bot">Extracted core method, dataset scale, and key benchmark gains—want the BibTeX entry too?</div>
+              <div class="chat-route">WeChat Webhook → Context Router → LLM Reply</div>
+            </div>
+          </div></div>
+      </section>
+      <nav class="cycle"><a href="./projects.html">← Projects</a>
+        <a href="./gym.html">Next project · Gym management system →</a></nav>
+    </main>
+<footer class="colophon">
+    <div class="container">
+      <a href="./index.html" class="imprint">Zhiyuan Jiang</a>
+      <div class="sitemap"><details><summary>Research</summary><a href="./tone-matters.html">Tone Matters</a><a href="./metahuman.html">MetaHuman-Anything</a><a href="./llm-judge.html">LLM-as-Judge</a><a href="./momat.html">MOMAT</a></details><details><summary>Experience</summary><a href="./experience.html#casia">Institute of Automation, Chinese Academy of Sciences</a><a href="./experience.html#bjca">Beijing Certificate Authority</a><a href="./experience.html#kean">Kean University</a><a href="./experience.html#jiayin">Ningbo Jiayin Technology</a><a href="./experience.html#wku">Wenzhou-Kean University</a></details><details><summary>Projects</summary><a href="./ai-poker-arena.html">AI Poker Arena</a><a href="./totp.html">TOTP multifactor authentication</a><a href="./wechat-assistant.html">WeChatBot Assistant</a><a href="./gym.html">Gym management system</a></details></div>
+      <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+      <div class="endlinks">
+        <a href="mailto:jianzhiy@kean.edu">jianzhiy@kean.edu</a>
+        <a href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ">Google Scholar ↗</a>
+        <a href="https://github.com/jianzhiy666-alt">GitHub ↗</a>
+        <a href="#page-top">Back to top ↑</a>
+        
+      </div>
+    </div></footer>
+</body>
+</html>

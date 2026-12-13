@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191916" media="(prefers-color-scheme: dark)">
+  <title>LLM-as-Judge · Zhiyuan Jiang</title>
+  <meta name="description" content="幻覚の頻度と深刻さは比例するのか？ LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models">
+  <link rel="icon" type="image/svg+xml" href="../assets/ai.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/newsreader-latin-standard-normal.woff2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('zj-academic-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script src="../script.js" defer></script>
+  <script src="../studio.js" defer></script>
+  <link rel="stylesheet" href="../assistant.css">
+  <link rel="stylesheet" href="../folio.css">
+  <link rel="stylesheet" href="../edition.css">
+  <link rel="stylesheet" href="../print.css">
+  <link rel="stylesheet" href="../journal.css">
+  <script src="../journal.js" defer></script>
+  <link rel="stylesheet" href="../directory.css">
+  <script src="../directory.js" defer></script>
+  <link rel="stylesheet" href="../personal.css">
+  <script src="../personal.js" defer></script>
+  <script src="../assistant.js" data-endpoint="" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Zhiyuan Jiang · ホーム">
+        <span class="signature" aria-hidden="true"><span>Zhiyu</span><span class="extract first-a">a</span><span>n J</span><span class="extract last-i">i</span><span>ang</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="./index.html">ホーム</a><div class="branch"><a aria-current="page" href="./research.html">研究</a><button aria-expanded="false" aria-label="研究 · 概要" aria-controls="menu-research"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-research" hidden><a href="./research.html" class="">概要</a><a href="./tone-matters.html" class="">Tone Matters</a><a href="./metahuman.html" class="">MetaHuman-Anything</a><a href="./llm-judge.html" class="current">LLM-as-Judge</a><a href="./momat.html" class="">MOMAT</a></div></div><div class="branch"><a href="./experience.html">経歴</a><button aria-expanded="false" aria-label="経歴 · 概要" aria-controls="menu-experience"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-experience" hidden><a href="./experience.html" class="">概要</a><a href="./experience.html#casia" class="">中国科学院自動化研究所</a><a href="./experience.html#bjca" class="">Beijing Certificate Authority</a><a href="./experience.html#kean" class="">Kean University（米国ケアン大学）</a><a href="./experience.html#jiayin" class="">寧波佳音科技</a><a href="./experience.html#wku" class="">温州ケアン大学</a></div></div><div class="branch"><a href="./projects.html">プロジェクト</a><button aria-expanded="false" aria-label="プロジェクト · 概要" aria-controls="menu-projects"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.25"/></svg></button><div class="branch-menu" id="menu-projects" hidden><a href="./projects.html" class="">概要</a><a href="./ai-poker-arena.html" class="">AI Poker Arena</a><a href="./totp.html" class="">TOTP 多要素認証システム</a><a href="./wechat-assistant.html" class="">WeChatBot Assistant</a><a href="./gym.html" class="">ジム両端管理システム</a></div></div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lookup" aria-haspopup="dialog" aria-controls="index-dialog" aria-label="検索">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="m12.4 12.4 5.5 5.5"/></svg>
+        </button>
+        <a class="cv-link" href="../assets/Zhiyuan-Jiang-CV.pdf" download aria-label="英文履歴書" title="英文履歴書">CV
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1v10m-4-4 4 4 4-4M2 14h12"/></svg>
+        </a>
+        <div class="lang-menu">
+          <button type="button" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="言語を切り替え（現在：日本語）">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current">JA</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="menu" hidden>
+            <a class="lang-option" role="menuitem" hreflang="zh-CN" lang="zh-CN" href="../zh/llm-judge.html">
+              <span class="lang-name">简体中文</span>
+              <span class="lang-meta"><span class="lang-code">简</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="zh-TW" lang="zh-TW" href="../zh-tw/llm-judge.html">
+              <span class="lang-name">繁體中文</span>
+              <span class="lang-meta"><span class="lang-code">繁</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="en" lang="en" href="../llm-judge.html">
+              <span class="lang-name">English</span>
+              <span class="lang-meta"><span class="lang-code">EN</span></span>
+            </a>
+            <a class="lang-option is-active" role="menuitem" hreflang="ja" lang="ja" href="./llm-judge.html" aria-current="true">
+              <span class="lang-name">日本語</span>
+              <span class="lang-meta"><span class="lang-code">JA</span><span class="lang-check" aria-hidden="true">✓</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="ko" lang="ko" href="../ko/llm-judge.html">
+              <span class="lang-name">한국어</span>
+              <span class="lang-meta"><span class="lang-code">KO</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="fr" lang="fr" href="../fr/llm-judge.html">
+              <span class="lang-name">Français</span>
+              <span class="lang-meta"><span class="lang-code">FR</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="de" lang="de" href="../de/llm-judge.html">
+              <span class="lang-name">Deutsch</span>
+              <span class="lang-meta"><span class="lang-code">DE</span></span>
+            </a>
+            <a class="lang-option" role="menuitem" hreflang="es" lang="es" href="../es/llm-judge.html">
+              <span class="lang-name">Español</span>
+              <span class="lang-meta"><span class="lang-code">ES</span></span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="カラーテーマを切り替え" title="カラーテーマを切り替え">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <dialog id="index-dialog" aria-label="検索">
+        <form method="dialog" aria-label="検索"><input type="search" placeholder="検索…" aria-label="検索" autofocus>
+        <button aria-label="閉じる" value="close">×</button></form>
+        <div class="catalogue"><section><h3>研究</h3><a href="./tone-matters.html">Tone Matters<span aria-hidden="true">↗</span></a><a href="./metahuman.html">MetaHuman-Anything<span aria-hidden="true">↗</span></a><a href="./llm-judge.html">LLM-as-Judge<span aria-hidden="true">↗</span></a><a href="./momat.html">MOMAT<span aria-hidden="true">↗</span></a></section><section><h3>経歴</h3><a href="./experience.html#casia">中国科学院自動化研究所<span aria-hidden="true">↗</span></a><a href="./experience.html#bjca">Beijing Certificate Authority<span aria-hidden="true">↗</span></a><a href="./experience.html#kean">Kean University（米国ケアン大学）<span aria-hidden="true">↗</span></a><a href="./experience.html#jiayin">寧波佳音科技<span aria-hidden="true">↗</span></a><a href="./experience.html#wku">温州ケアン大学<span aria-hidden="true">↗</span></a></section><section><h3>プロジェクト</h3><a href="./ai-poker-arena.html">AI Poker Arena<span aria-hidden="true">↗</span></a><a href="./totp.html">TOTP 多要素認証システム<span aria-hidden="true">↗</span></a><a href="./wechat-assistant.html">WeChatBot Assistant<span aria-hidden="true">↗</span></a><a href="./gym.html">ジム両端管理システム<span aria-hidden="true">↗</span></a></section><p hidden role="status">該当なし</p></div></dialog>
+<main id="main" tabindex="-1" data-paper="judge" class="study judge">
+      <details class="contents"><summary class="container" aria-label="目次"><span>01</span><b>LLM-as-Judge</b></summary>
+        <nav class="container"><a href="#page-top"><span>01</span>LLM-as-Judge</a><a href="#experiment"><span>02</span>デモ</a><a href="#figures"><span>03</span>論文の図</a><a href="#citation"><span>04</span>BibTeX</a></nav></details>
+      <div class="paper-intro container">
+      <h1 class="chapter-title"><strong>LLM-as-Judge&nbsp;<svg class="insignia" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path fill-rule="evenodd" d="M0 18Q18 -8 36 18Q18 44 0 18M10 18a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/><circle cx="18" cy="18" r="5"/></svg></strong> 幻覚の頻度と深刻さは比例するのか？</h1>
+      <div class="chapter-notes"><nav><a href="./research.html#llm-judge">← 研究</a><a href="#experiment">デモ ↓</a><a href="#figures">論文の図 ↓</a><a href="https://arxiv.org/pdf/2604.18803" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+          <a href="https://arxiv.org/abs/2604.18803" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+          <a href="#citation">BibTeX</a></nav><section><h2>手法</h2><p>800 画像へ拡張した二軸評価枠組み：発生頻度（H-Rate）と深刻度（H-Score）を分離して VLM の幻覚を定量化します。</p></section><section><h2>結果</h2><p>平均幻覚率が最も低いのは Gemma-4-E4B-IT（2.05%）、深刻度が最も低いのは InternVL2.5-8B（1.13）でした。800 枚の画像と 5 種類の口調で比較しました。</p></section></div>
+    </div>
+      <div class="container">
+        <section class="finding reveal">
+      <div><h2>主な結果 <a href="#figure-judge-hrate">Fig. 4 ↓</a></h2><strong>≈24% → 52%</strong><p>Qwen3-VL-8B の幻覚率、中立から最大の圧力へ</p></div>
+      <div><h2>私の担当 · 共同筆頭著者</h2>
+        <p>800 枚の画像と9モデルを対象に、ルールによる頻度とモデルによる深刻度の評価を設計しました。</p><a href="./experience.html#kean">Kean University ↗</a></div>
+      </section>
+        <section class="credit-line"><div><span>ACM 査読中</span><h2 lang="en">LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models</h2><p class="byline" lang="en"><strong>Zhiyuan Jiang*</strong>, Weihao Hong*, Xinlei Guan, Tejaswi Dhandu, Miles Q. Li, Meng Xu, Kuan Huang, Umamaheswara Rao Tida, Bingyu Shen, Daehan Kwak, Boyang Li <small lang="ja">* 同等貢献</small></p></div><div class="study-plate"><img src="../assets/print-judge.webp" class="plate-judge" alt="" loading="lazy"></div></section>
+        <section id="experiment" aria-label="デモ">
+          <div class="experiment embedded" id="demo-judge">
+            <div class="experiment-body">
+              <button type="button" class="pub-figure-btn demo-figure"><img src="../assets/fig-judge-hrate.webp" alt="Fig. 4 · 9 オープン重み VLM における語気レベル別ハルシネーション率（H-Rate）曲線。" loading="lazy"><img src="../assets/fig-judge-hscore.webp" alt="Fig. 4 · 9モデルの幻覚の深刻度（H-Score、1–5）。" loading="lazy" hidden><img src="../assets/fig-judge-overview.webp" alt="Fig. 1 · 800 画像 Ghost-100 三段階検証フローと 5 段階語気圧力評価パイプライン。" loading="lazy" hidden></button>
+              <div class="demo-controls">
+                <p class="work-panel-desc">800 画像へ拡張した二軸評価枠組み：発生頻度（H-Rate）と深刻度（H-Score）を分離して VLM の幻覚を定量化します。</p>
+                
+              <div class="judge-tabs" role="group" aria-label="LLM-as-Judge 評価軸">
+                <button type="button" class="judge-tab is-selected" data-judge="0"><span class="tab-kicker">01 指標</span><span class="tab-val">H-Rate 発生率</span></button>
+            <button type="button" class="judge-tab" data-judge="1"><span class="tab-kicker">02 審判</span><span class="tab-val">H-Score 深刻度</span></button>
+            <button type="button" class="judge-tab" data-judge="2"><span class="tab-kicker">03 検証</span><span class="tab-val">717 / 800 適合</span></button>
+              </div>
+
+              <div class="mini-stats-row">
+                <div class="mini-stat"><strong>800</strong><span>画像 · 8 タスク</span></div>
+            <div class="mini-stat"><strong>9</strong><span>オープン重み VLM</span></div>
+            <div class="mini-stat"><strong>5</strong><span>段階の語気圧力</span></div>
+              </div>
+
+              <div class="stage-readout" aria-live="polite">
+                <div class="readout-head">
+                  <strong id="judge-title">ルール判定 H-Rate（発生頻度）</strong>
+                  <span class="mono-tag" id="judge-tag">正当な拒絶 → 根拠なき断定</span>
+                </div>
+                <p id="judge-desc">800 枚の負の真値画像に対し、モデルが適切な回答保留から未検証の主張へ踏み出す割合を測定します。</p>
+              </div>
+              </div>
+              <div class="work-panel-foot"><span class="mono-tag">共同筆頭著者* · arXiv:2604.18803</span>
+                <a href="#figures" class="section-link">論文の図 ↓</a></div>
+            </div>
+          </div>
+        </section>
+        
+        <section id="figures" class="study-figures"><h2>論文の図</h2>
+          <div class="plates"><figure id="figure-judge-overview">
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 1 · 800 画像 Ghost-100 三段階検証フローと 5 段階語気圧力評価パイプライン。">
+        <img loading="lazy" src="../assets/fig-judge-overview.webp" alt="Fig. 1 · 800 画像 Ghost-100 三段階検証フローと 5 段階語気圧力評価パイプライン。">
+      </button><figcaption>Fig. 1 · 800 画像 Ghost-100 三段階検証フローと 5 段階語気圧力評価パイプライン。</figcaption></figure><figure id="figure-judge-hrate">
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · 9 オープン重み VLM における語気レベル別ハルシネーション率（H-Rate）曲線。">
+        <img loading="lazy" src="../assets/fig-judge-hrate.webp" alt="Fig. 4 · 9 オープン重み VLM における語気レベル別ハルシネーション率（H-Rate）曲線。">
+      </button><figcaption>Fig. 4 · 9 オープン重み VLM における語気レベル別ハルシネーション率（H-Rate）曲線。</figcaption></figure><figure id="figure-judge-hscore">
+      <button type="button" class="pub-figure-btn" data-caption="Fig. 4 · 9モデルの幻覚の深刻度（H-Score、1–5）。">
+        <img loading="lazy" src="../assets/fig-judge-hscore.webp" alt="Fig. 4 · 9モデルの幻覚の深刻度（H-Score、1–5）。">
+      </button><figcaption>Fig. 4 · 9モデルの幻覚の深刻度（H-Score、1–5）。</figcaption></figure></div>
+        </section>
+        <section class="citation" id="citation">
+          <div class="bibtex-drawer"><div class="drawer-bar">
+          <h2>BibTeX</h2><button type="button" class="copy-bib">BibTeX をコピー</button>
+          </div><pre><code>@misc{jiang2026llmasjudge,
+  title = {LLM-as-Judge Framework for Evaluating Tone-Induced Hallucination in Vision-Language Models},
+  author = {Zhiyuan Jiang and Weihao Hong and Xinlei Guan and Tejaswi Dhandu and Miles Q. Li and Meng Xu and Kuan Huang and Umamaheswara Rao Tida and Bingyu Shen and Daehan Kwak and Boyang Li},
+  year = {2026},
+  eprint = {2604.18803},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2604.18803}
+}</code></pre></div>
+        </section>
+        <nav class="study-links"><a href="./research.html#llm-judge">← 研究</a><a href="./momat.html">次の論文 <b lang="en">MOMAT</b> →</a></nav>
+      </div>
+    </main>
+<footer class="colophon">
+    <div class="container">
+      <a href="./index.html" class="imprint">Zhiyuan Jiang</a>
+      <div class="sitemap"><details><summary>研究</summary><a href="./tone-matters.html">Tone Matters</a><a href="./metahuman.html">MetaHuman-Anything</a><a href="./llm-judge.html">LLM-as-Judge</a><a href="./momat.html">MOMAT</a></details><details><summary>経歴</summary><a href="./experience.html#casia">中国科学院自動化研究所</a><a href="./experience.html#bjca">Beijing Certificate Authority</a><a href="./experience.html#kean">Kean University（米国ケアン大学）</a><a href="./experience.html#jiayin">寧波佳音科技</a><a href="./experience.html#wku">温州ケアン大学</a></details><details><summary>プロジェクト</summary><a href="./ai-poker-arena.html">AI Poker Arena</a><a href="./totp.html">TOTP 多要素認証システム</a><a href="./wechat-assistant.html">WeChatBot Assistant</a><a href="./gym.html">ジム両端管理システム</a></details></div>
+      <span>© <span data-year>2026</span> Zhiyuan Jiang</span>
+      <div class="endlinks">
+        <a href="mailto:jianzhiy@kean.edu">jianzhiy@kean.edu</a>
+        <a href="https://scholar.google.com/citations?user=HbSKj2oAAAAJ">Google Scholar ↗</a>
+        <a href="https://github.com/jianzhiy666-alt">GitHub ↗</a>
+        <a href="#page-top">トップへ戻る ↑</a>
+        
+      </div>
+    </div></footer>
+</body>
+</html>
