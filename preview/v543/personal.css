@@ -49,18 +49,24 @@
  .opening-spread .profile-heading img {width:45px;height:45px}
  .opening-spread .profile-heading strong {font-size:1.06rem}
 }
-@media(max-width:920px) {
+@media(min-width:761px) and (max-width:920px) {
  .opening-line:lang(en) {text-wrap:balance}
 }
 @media(max-width:760px) {
  .front.container {padding-top:22px}
  .opening-spread {grid-template-columns:minmax(0,1fr);gap:20px;margin-bottom:22px}
- .opening-line,.opening-line:lang(en) {font-size:clamp(1.45rem,6.5vw,1.96rem);line-height:1.18}
+ .opening-line,.opening-line:lang(en) {font-size:clamp(1.38rem,6.5vw,1.96rem);line-height:1.18}
  .opening-line:is(:lang(zh),:lang(ja),:lang(ko)) {font-size:clamp(1.32rem,5.86vw,1.84rem);line-height:1.39}
- .opening-spread .byline {gap:8px}
+ /* Let mobile lines use the whole measure, including in WebKit. */
+ .front .opening-line,.front .opening-line :is(h1,p),.opening-spread .profile-heading p,.opening-spread .profile-focus {text-wrap:wrap}
+ .opening-spread .byline {gap:8px;align-items:stretch}
+ .opening-spread .profile-heading>div {flex:1;min-width:0}
+ .opening-spread .networks {justify-content:space-between;column-gap:.5rem}
+ .opening-spread .profile-focus:lang(zh),.opening-line:lang(zh) {text-align:justify}
  .opening-spread .profile-heading img {width:44px;height:44px}
  .opening-spread .profile-heading strong {font-size:1.04rem}
- .opening-spread .profile-focus {font-size:.95rem}
+ .opening-spread .profile-focus {font-size:clamp(.92rem,4.13vw,1.115rem)}
+ .opening-spread .profile-focus:lang(zh) {font-size:clamp(1rem,4.52vw,1.16rem)}
  .opening-spread .networks :is(a,button) {font-size:.78rem}
 }
 .bulletin,.finding {display:grid;grid-template-columns:4fr 6fr;gap:9%;margin-top:clamp(60px,6vw,110px)}
